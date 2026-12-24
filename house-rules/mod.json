@@ -1,0 +1,6 @@
+{
+  "name": "House rules",
+  "description": "Changes the numbers of a battle. The owner of a Hidden Melee turns it on and sets them.",
+  "enabled": false,
+  "rooms": "off"
+}

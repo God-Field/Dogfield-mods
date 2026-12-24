@@ -1,0 +1,34 @@
+{
+  "strings": {
+    "strike": "Lightning strikes {{name}}!",
+    "call": "Call lightning",
+    "waiting": "{{count}} of {{players}} players",
+    "description": "Thunder cards, the Static curse and the guardian Raijin.",
+    "settings.strikeEvery": "Lightning every … G.F. (0: never)",
+    "settings.staticDamage": "Damage added by Static",
+    "records": "Storm Records",
+    "wins": "Battles won with Storm: {{count}}"
+  },
+  "cards": {
+    "storm/thunder-rod": "Thunder Rod",
+    "storm/lightning-jar": "Lightning Jar",
+    "storm/rubber-boots": "Rubber Boots",
+    "storm/spark": "Spark",
+    "storm/thunderclap": "Thunderclap",
+    "storm/static-field": "Static Field"
+  },
+  "reference": {"gadgets": "Gadgets"},
+  "modeNames": {"thunderstorm": "Thunderstorm", "storm-royale": "Storm Royale"},
+  "modeDescriptions": {"thunderstorm": "Lightning every 4 G.F.", "storm-royale": "Ranked, 3 players"},
+  "curseNames": {"static": "Static"},
+  "curseDescriptions": {"static": "Take more damage"},
+  "elementNames": {"thunder": "Thunder"},
+  "elementDescriptions": {"thunder": "Attacks of {{thunder}} can only be defended by {{stone}}."},
+  "guardianNames": {"raijin": "Raijin"},
+  "guardianDescriptions": {"raijin": "Governs Thunder"},
+  "abilities": {
+    "stormShock": "Static on damage",
+    "stormChain": "{{value}} damage, then<br>half to another enemy",
+    "stormGround": "Cures Static"
+  }
+}

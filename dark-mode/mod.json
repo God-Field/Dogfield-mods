@@ -1,0 +1,6 @@
+{
+  "name": "Dark mode",
+  "description": "Example mod: a global client mod that adds a switch to the settings page.",
+  "enabled": false,
+  "rooms": "always"
+}

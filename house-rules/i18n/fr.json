@@ -1,0 +1,18 @@
+{
+  "strings": {
+    "name": "Règles maison",
+    "description": "Change les valeurs d'une bataille.",
+    "settings.startingHp": "HP au départ",
+    "settings.maxStats": "HP, MP et argent maximum",
+    "settings.initialItems": "Objets au départ",
+    "settings.maxItems": "Objets maximum",
+    "settings.maxPlayers": "Joueurs maximum",
+    "settings.maxTeams": "Équipes",
+    "settings.turnSeconds": "Secondes par tour",
+    "settings.illness": "Maladie",
+    "settings.illness.usual": "Normale",
+    "settings.illness.deadly": "Mortelle",
+    "settings.illness.harmless": "Inoffensive",
+    "settings.busyGuardians": "Gardiens actifs"
+  }
+}

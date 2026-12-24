@@ -1,0 +1,16 @@
+{
+  "strings": {
+    "settings.startingHp": "Starting HP",
+    "settings.maxStats": "Highest HP, MP and money",
+    "settings.initialItems": "Starting items",
+    "settings.maxItems": "Most items",
+    "settings.maxPlayers": "Most players",
+    "settings.maxTeams": "Teams",
+    "settings.turnSeconds": "Seconds per turn",
+    "settings.illness": "Illness",
+    "settings.illness.usual": "Usual",
+    "settings.illness.deadly": "Deadly",
+    "settings.illness.harmless": "Harmless",
+    "settings.busyGuardians": "Busy guardians"
+  }
+}

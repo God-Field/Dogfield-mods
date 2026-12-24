@@ -1,0 +1,43 @@
+/* Turns light colors dark but keeps their hue. Art is turned back. */
+.dark,
+.dark body {
+  background: #111111;
+}
+
+.dark #container {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+
+.dark #container img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.dark-mode-switch {
+  position: absolute;
+  top: 120px;
+  left: 390px;
+  box-sizing: border-box;
+  width: 250px;
+  height: 40px;
+  border: 2px solid #aaaa66;
+  border-radius: 10px;
+  background: none;
+  color: #008f6f;
+  font: 25px Roboto, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.dark-mode-switch[aria-checked="true"] {
+  background: #008f6f;
+  color: #eeffee;
+}
+
+.mobile-settings-screen .dark-mode-switch {
+  position: static;
+  flex: none;
+  order: -1;
+  width: min(280px, 100%);
+  height: 60px;
+  margin-bottom: 60px;
+  font-size: 32px;
+}
