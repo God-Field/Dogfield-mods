@@ -113,7 +113,7 @@
           },
           "ability": {
             "type": "string",
-            "description": "What it does besides its numbers: an original ability or an added one",
+            "description": "What it does besides its numbers: an original ability, an added one, or \"\" for nothing",
             "examples": [
               "discard",
               "sacrifice",
@@ -174,7 +174,8 @@
               "attackSomebody",
               "collectCPOfEverybody",
               "shuffleItemsOfEverybody",
-              "setGuardianOfEverybody"
+              "setGuardianOfEverybody",
+              ""
             ],
             "x-reference": "abilities"
           },
@@ -426,7 +427,7 @@
               },
               "ability": {
                 "type": "string",
-                "description": "What it does besides its numbers: an original ability or an added one",
+                "description": "What it does besides its numbers: an original ability, an added one, or \"\" for nothing",
                 "examples": [
                   "discard",
                   "sacrifice",
@@ -487,7 +488,8 @@
                   "attackSomebody",
                   "collectCPOfEverybody",
                   "shuffleItemsOfEverybody",
-                  "setGuardianOfEverybody"
+                  "setGuardianOfEverybody",
+                  ""
                 ],
                 "x-reference": "abilities"
               },
@@ -730,7 +732,7 @@
                 },
                 "ability": {
                   "type": "string",
-                  "description": "What it does besides its numbers: an original ability or an added one",
+                  "description": "What it does besides its numbers: an original ability, an added one, or \"\" for nothing",
                   "examples": [
                     "discard",
                     "sacrifice",
@@ -791,7 +793,8 @@
                     "attackSomebody",
                     "collectCPOfEverybody",
                     "shuffleItemsOfEverybody",
-                    "setGuardianOfEverybody"
+                    "setGuardianOfEverybody",
+                    ""
                   ],
                   "x-reference": "abilities"
                 },
@@ -3213,7 +3216,22 @@
         },
         "addCurse": {
           "type": "string",
-          "description": "Gives a curse",
+          "description": "Gives a curse. An illness that the player has gets worse",
+          "examples": [
+            "cold",
+            "fever",
+            "hell",
+            "heaven",
+            "fog",
+            "flash",
+            "dream",
+            "darkcloud"
+          ],
+          "x-reference": "curses"
+        },
+        "setCurse": {
+          "type": "string",
+          "description": "Gives a curse, and replaces an illness without making it worse",
           "examples": [
             "cold",
             "fever",
@@ -3974,10 +3992,11 @@
         "cards": {
           "enum": [
             "held",
-            "performed"
+            "performed",
+            "all"
           ],
           "type": "string",
-          "description": "For `removeCards`: cards in the hand (default) or miracles in use"
+          "description": "For `removeCards`: cards in the hand (default), miracles in use, or both"
         },
         "atk": {
           "description": "For `attackWith`: the strength instead of that of the card",
@@ -4042,6 +4061,11 @@
         {
           "required": [
             "addCurse"
+          ]
+        },
+        {
+          "required": [
+            "setCurse"
           ]
         },
         {
