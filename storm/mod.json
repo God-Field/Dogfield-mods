@@ -1,5 +1,6 @@
 {
+  "$schema": "../mod.schema.json",
   "name": "Storm",
-  "description": "Example mod: cards with a category, a curse, an element, a guardian, two modes, settings, player records, a Bible page, a battle button, a waiting screen, sound and translations.",
+  "description": "Thunder cards, the Static curse, the guardian Raijin and two modes.",
   "enabled": false
 }

@@ -1,0 +1,45 @@
+{
+  "$schema": "../data.schema.json",
+  "settings": {
+    "strength": { "name": "HP that Poison takes", "default": 3, "min": 1, "max": 20 }
+  },
+  "curses": {
+    "poison": {
+      "name": "Poison",
+      "text": "Lose HP each turn",
+      "color": "#558800",
+      "mild": true,
+      "effects": {
+        "turnEnd": [
+          { "damage": "settings.strength" },
+          { "if": "chance(20)", "removeCurse": "poison" }
+        ]
+      }
+    }
+  },
+  "cards": {
+    "poison-dagger": {
+      "name": "Poison Dagger",
+      "text": "Poison on damage",
+      "imageName": "/images/items/weapons/flash-dagger.webp",
+      "category": "weapons",
+      "atk": 4,
+      "price": 12,
+      "giftRate": 4,
+      "effects": { "hit": { "addCurse": "poison" } }
+    },
+    "antidote": {
+      "name": "Antidote",
+      "text": "Cures Poison,<br>then restores {{value}} HP",
+      "imageName": "/images/items/sundries/heaven-herb.webp",
+      "category": "sundries",
+      "abilityValue": 5,
+      "price": 8,
+      "giftRate": 4,
+      "effects": { "use": [{ "removeCurse": "poison" }, { "addHp": "value" }] }
+    }
+  },
+  "patches": {
+    "weapons/cobra": { "text": "Poison on damage", "effects": { "hit": { "addCurse": "poison" } } }
+  }
+}

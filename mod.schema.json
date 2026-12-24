@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "mod.json of a Dogfield mod",
+  "type": "object",
+  "description": "What the server and the Mods screen know about a mod",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "This file"
+    },
+    "name": {
+      "type": "string",
+      "description": "Its name in English"
+    },
+    "description": {
+      "type": "string",
+      "description": "What it does, in English"
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "False leaves it out unless MODS names it"
+    },
+    "rooms": {
+      "enum": [
+        "always",
+        "on",
+        "off"
+      ],
+      "type": "string",
+      "description": "on: everywhere, but the owner of a Hidden Melee can turn it off. off: only where they turn it on. always: everywhere"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of mods that have to load first"
+    }
+  }
+}
