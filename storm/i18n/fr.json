@@ -24,7 +24,7 @@
   "guardianDescriptions": {"raijin": "Gardien de la foudre"},
   "abilities": {
     "stormShock": "Statique si dégâts",
-    "storm/lightning-jar": "{{value}} dégâts, puis la<br>moitié à un autre ennemi",
+    "storm/lightning-jar": "{{value}} dégâts, moitié<br>à un autre ennemi",
     "storm/rubber-boots": "Soigne Statique"
   }
 }

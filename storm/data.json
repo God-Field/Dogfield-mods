@@ -32,7 +32,7 @@
     },
     "lightning-jar": {
       "name": "Lightning Jar", "category": "gadgets", "targeted": true, "abilityValue": 8, "price": 10, "giftRate": 3,
-      "text": "{{value}} damage, then<br>half to another enemy",
+      "text": "{{value}} damage, then half<br>to another enemy",
       "effects": { "use": [{ "damage": "value" }, { "damage": "value / 2", "to": "otherEnemies", "pick": 1 }] }
     },
     "rubber-boots": {
