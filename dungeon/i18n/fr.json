@@ -1,0 +1,13 @@
+{
+  "strings": {
+    "name": "Donjon",
+    "description": "Un mode pour un à huit amis dans la même équipe, contre des vagues de monstres et un boss.",
+    "settings.waves": "Vagues, la dernière avec le boss",
+    "settings.rest": "PV rendus après une vague",
+    "wave": "Vague {{wave}} / {{waves}}",
+    "boss": "Le boss est là"
+  },
+  "private": {"solo": "Rejoindre"},
+  "modeNames": {"dungeon": "Donjon"},
+  "modeDescriptions": {"dungeon": "ensemble contre des monstres"}
+}

@@ -1148,11 +1148,11 @@
               ]
             },
             "minPlayers": {
-              "description": "Originally 2. From 2 to 16",
+              "description": "Originally 2. From 1 to 16",
               "anyOf": [
                 {
                   "type": "integer",
-                  "minimum": 2,
+                  "minimum": 1,
                   "maximum": 16
                 },
                 {
@@ -1176,11 +1176,11 @@
               ]
             },
             "maxTeams": {
-              "description": "Originally 4. From 2 to 8",
+              "description": "Originally 4. From 0 to 8",
               "anyOf": [
                 {
                   "type": "integer",
-                  "minimum": 2,
+                  "minimum": 0,
                   "maximum": 8
                 },
                 {
@@ -1604,11 +1604,11 @@
                 ]
               },
               "minPlayers": {
-                "description": "Originally 2. From 2 to 16",
+                "description": "Originally 2. From 1 to 16",
                 "anyOf": [
                   {
                     "type": "integer",
-                    "minimum": 2,
+                    "minimum": 1,
                     "maximum": 16
                   },
                   {
@@ -1632,11 +1632,11 @@
                 ]
               },
               "maxTeams": {
-                "description": "Originally 4. From 2 to 8",
+                "description": "Originally 4. From 0 to 8",
                 "anyOf": [
                   {
                     "type": "integer",
-                    "minimum": 2,
+                    "minimum": 0,
                     "maximum": 8
                   },
                   {
@@ -2354,11 +2354,11 @@
                     ]
                   },
                   "minPlayers": {
-                    "description": "Originally 2. From 2 to 16",
+                    "description": "Originally 2. From 1 to 16",
                     "anyOf": [
                       {
                         "type": "integer",
-                        "minimum": 2,
+                        "minimum": 1,
                         "maximum": 16
                       },
                       {
@@ -2382,11 +2382,11 @@
                     ]
                   },
                   "maxTeams": {
-                    "description": "Originally 4. From 2 to 8",
+                    "description": "Originally 4. From 0 to 8",
                     "anyOf": [
                       {
                         "type": "integer",
-                        "minimum": 2,
+                        "minimum": 0,
                         "maximum": 8
                       },
                       {
@@ -2810,11 +2810,11 @@
                       ]
                     },
                     "minPlayers": {
-                      "description": "Originally 2. From 2 to 16",
+                      "description": "Originally 2. From 1 to 16",
                       "anyOf": [
                         {
                           "type": "integer",
-                          "minimum": 2,
+                          "minimum": 1,
                           "maximum": 16
                         },
                         {
@@ -2838,11 +2838,11 @@
                       ]
                     },
                     "maxTeams": {
-                      "description": "Originally 4. From 2 to 8",
+                      "description": "Originally 4. From 0 to 8",
                       "anyOf": [
                         {
                           "type": "integer",
-                          "minimum": 2,
+                          "minimum": 0,
                           "maximum": 8
                         },
                         {
@@ -3304,6 +3304,18 @@
         },
         "removeCards": {
           "description": "Takes this many random cards away. `cards` chooses the kind",
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string",
+              "description": "A formula, for example \"value / 2\""
+            }
+          ]
+        },
+        "addBots": {
+          "description": "This many bots join the battle, on the team of the target. Never more players than `maxPlayers` are alive",
           "anyOf": [
             {
               "type": "integer"
@@ -4156,6 +4168,11 @@
         {
           "required": [
             "removeCards"
+          ]
+        },
+        {
+          "required": [
+            "addBots"
           ]
         },
         {

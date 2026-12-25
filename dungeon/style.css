@@ -1,0 +1,17 @@
+/* Like the banner that starts a battle. */
+.dungeon-wave {
+  top: 135px;
+  left: 20px;
+  display: grid;
+  align-content: center;
+  width: calc(2 * var(--half) - 40px);
+  height: 150px;
+  padding: 0 10px;
+  border-radius: 25px;
+  background: var(--brand);
+  color: var(--mint);
+  font-size: 48px;
+  line-height: 60px;
+}
+.dungeon-wave[data-boss="true"] { background: var(--ink); color: var(--orange-dark); }
+.dungeon-wave[data-boss="true"] .fit:last-child { color: var(--pink-light); }

@@ -1,0 +1,4 @@
+{
+  "strings": {"wave": "Wave {{wave}} / {{waves}}", "boss": "The boss is here"},
+  "private": {"solo": "Join"}
+}

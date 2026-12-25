@@ -1,0 +1,17 @@
+{
+  "$schema": "../data.schema.json",
+  "settings": {
+    "bots": { "name": "Bots that join per card", "default": 1, "min": 1, "max": 5 }
+  },
+  "cards": {
+    "bot-spawner": {
+      "name": "Bot Spawner",
+      "text": "A bot joins, on<br>your team if you have one",
+      "imageName": "/images/items/sundries/spiritual-doll.webp",
+      "category": "sundries",
+      "price": 15,
+      "giftRate": 3,
+      "effects": { "use": { "addBots": "settings.bots" } }
+    }
+  }
+}
