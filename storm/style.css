@@ -8,7 +8,7 @@
   background: #ffffdd;
   color: #3377dd;
   font-size: 60px;
-  animation: storm-flash 250ms 4 alternate;
+  animation: storm-flash var(--fast) 4 alternate;
 }
 @keyframes storm-flash { to { opacity: 0.2; } }
 

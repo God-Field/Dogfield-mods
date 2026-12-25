@@ -1159,6 +1159,20 @@
                 }
               ]
             },
+            "animationPercent": {
+              "description": "Originally 100. From 10 to 200",
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 10,
+                  "maximum": 200
+                },
+                {
+                  "type": "string",
+                  "description": "A formula, for example \"value / 2\""
+                }
+              ]
+            },
             "maxChatLength": {
               "description": "Originally 50. From 1 to 200",
               "anyOf": [
@@ -1594,6 +1608,20 @@
                     "type": "integer",
                     "minimum": 5,
                     "maximum": 3600
+                  },
+                  {
+                    "type": "string",
+                    "description": "A formula, for example \"value / 2\""
+                  }
+                ]
+              },
+              "animationPercent": {
+                "description": "Originally 100. From 10 to 200",
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 10,
+                    "maximum": 200
                   },
                   {
                     "type": "string",
@@ -2337,6 +2365,20 @@
                       }
                     ]
                   },
+                  "animationPercent": {
+                    "description": "Originally 100. From 10 to 200",
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 10,
+                        "maximum": 200
+                      },
+                      {
+                        "type": "string",
+                        "description": "A formula, for example \"value / 2\""
+                      }
+                    ]
+                  },
                   "maxChatLength": {
                     "description": "Originally 50. From 1 to 200",
                     "anyOf": [
@@ -2772,6 +2814,20 @@
                           "type": "integer",
                           "minimum": 5,
                           "maximum": 3600
+                        },
+                        {
+                          "type": "string",
+                          "description": "A formula, for example \"value / 2\""
+                        }
+                      ]
+                    },
+                    "animationPercent": {
+                      "description": "Originally 100. From 10 to 200",
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 10,
+                          "maximum": 200
                         },
                         {
                           "type": "string",

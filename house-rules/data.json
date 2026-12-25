@@ -8,6 +8,7 @@
     "maxPlayers": { "name": "Most players", "default": 9, "min": 2, "max": 16 },
     "maxTeams": { "name": "Teams", "default": 4, "min": 2, "max": 8 },
     "turnSeconds": { "name": "Seconds per turn", "default": 60, "min": 10, "max": 300 },
+    "animations": { "name": "Animations", "default": "usual", "options": ["usual", "fast", "fastest"] },
     "illness": { "name": "Illness", "default": "usual", "options": ["usual", "deadly", "harmless"] },
     "busyGuardians": { "name": "Busy guardians", "default": false }
   },
@@ -22,6 +23,7 @@
       "maxPlayers": "settings.maxPlayers",
       "maxTeams": "settings.maxTeams",
       "turnSeconds": "settings.turnSeconds",
+      "animationPercent": "settings.animations == 'fast' ? 50 : settings.animations == 'fastest' ? 10 : rules.animationPercent",
       "guardianActionPercent": "settings.busyGuardians ? 75 : rules.guardianActionPercent"
     },
     {
