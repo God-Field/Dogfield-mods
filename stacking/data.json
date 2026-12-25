@@ -1,0 +1,10 @@
+{
+  "$schema": "../data.schema.json",
+  "settings": {
+    "miracles": { "name": "All miracles, not only <Meteor>", "default": true }
+  },
+  "patches": [
+    { "miracles/meteor": { "combinesWith": ["miracles/meteor"] } },
+    { "if": "settings.miracles", "miracles/*": { "combinesWith": ["miracles/*"] } }
+  ]
+}
