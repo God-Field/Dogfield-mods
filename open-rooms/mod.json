@@ -1,0 +1,7 @@
+{
+  "$schema": "../mod.schema.json",
+  "name": "Open Rooms",
+  "description": "A mode with a list of rooms that anybody can join.",
+  "enabled": false,
+  "rooms": "always"
+}

@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "name": "Salons ouverts",
+    "description": "Un mode avec une liste de salons ouverts à tous.",
+    "room": "Salon de {{name}}",
+    "roomName": "Nom du salon",
+    "create": "Créer",
+    "none": "Aucun salon",
+    "waiting": "Joueurs : {{count}}",
+    "battle": "En combat : {{count}}",
+    "closed": "Fermé"
+  },
+  "modeNames": { "open-rooms": "Salons ouverts" },
+  "modeDescriptions": { "open-rooms": "Contre n'importe qui" }
+}

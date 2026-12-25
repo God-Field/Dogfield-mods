@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "room": "{{name}}'s room",
+    "roomName": "Room Name",
+    "create": "Create",
+    "none": "No rooms yet",
+    "waiting": "Players: {{count}}",
+    "battle": "In battle: {{count}}",
+    "closed": "Closed"
+  }
+}

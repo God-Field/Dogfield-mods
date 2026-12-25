@@ -1,0 +1,17 @@
+/* In the pixels of the stage: 660 wide on upright phones, otherwise 1080 wide. */
+.open-rooms { display: flex; flex-direction: column; align-items: center; gap: 20px; height: 100%; padding-top: 30px; }
+.new-room { --field-width: 100%; display: flex; align-items: flex-end; gap: 10px; }
+.new-room, .room-list { width: min(700px, 94%); }
+.new-room .text-field { flex: 1; min-width: 0; }
+.open-rooms .new-room .text-submit { flex: none; align-self: stretch; width: 160px; height: auto; border-radius: 15px; font-size: 35px; }
+
+.room-list { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 0; padding-bottom: 20px; overflow: hidden auto; scrollbar-width: none; }
+.open-room {
+  display: grid; flex: none; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: center;
+  height: 70px; padding: 0 20px; border-radius: 15px; background: var(--brand); color: var(--mint); font-size: 32px;
+}
+.open-room > :first-child { font-weight: 700; text-align: start; }
+.open-room > :last-child { text-align: end; }
+.open-room[data-state="battle"] { background: var(--pink); color: var(--rose-whisper); }
+.open-room[data-state="closed"] { background: var(--gray); color: var(--neutral); }
+.no-rooms { color: var(--brand); font-size: 32px; text-align: center; }
