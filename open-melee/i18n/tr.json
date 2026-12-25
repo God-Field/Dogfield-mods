@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "name": "Açık Oyun",
+    "room": "{{name}} odası",
+    "roomName": "Oda Adı",
+    "newRoom": "Yeni Oda",
+    "create": "Oluştur",
+    "none": "Henüz oda yok",
+    "waiting": "Katılıma açık",
+    "battle": "Savaşta",
+    "closed": "Kapalı"
+  },
+  "modeNames": {
+    "open-melee": "Açık Oyun"
+  },
+  "modeDescriptions": {
+    "open-melee": "Yabancılara karşı"
+  }
+}

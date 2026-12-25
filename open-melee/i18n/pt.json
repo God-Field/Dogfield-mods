@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "name": "Partida Aberta",
+    "room": "Sala de {{name}}",
+    "roomName": "Nome da Sala",
+    "newRoom": "Nova Sala",
+    "create": "Criar",
+    "none": "Nenhuma sala ainda",
+    "waiting": "Aberta",
+    "battle": "Em batalha",
+    "closed": "Fechada"
+  },
+  "modeNames": {
+    "open-melee": "Partida Aberta"
+  },
+  "modeDescriptions": {
+    "open-melee": "vs Desconhecidos"
+  }
+}

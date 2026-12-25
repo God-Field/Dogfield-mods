@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "name": "公衆乱闘",
+    "room": "{{name}}の部屋",
+    "roomName": "部屋の名前",
+    "newRoom": "新しい部屋",
+    "create": "作る",
+    "none": "部屋がありません",
+    "waiting": "参加受付中",
+    "battle": "対戦中",
+    "closed": "入室不可"
+  },
+  "modeNames": {
+    "open-melee": "公衆乱闘"
+  },
+  "modeDescriptions": {
+    "open-melee": "他人と対戦"
+  }
+}

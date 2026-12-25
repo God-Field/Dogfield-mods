@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "name": "Mêlée publique",
+    "room": "Salon de {{name}}",
+    "roomName": "Nom du salon",
+    "newRoom": "Nouveau salon",
+    "create": "Créer",
+    "none": "Aucun salon",
+    "waiting": "Ouvert",
+    "battle": "En combat",
+    "closed": "Fermé"
+  },
+  "modeNames": {
+    "open-melee": "Mêlée publique"
+  },
+  "modeDescriptions": {
+    "open-melee": "contre des inconnus"
+  }
+}

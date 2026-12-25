@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "name": "公眾亂鬥",
+    "room": "{{name}}的房間",
+    "roomName": "房間名稱",
+    "newRoom": "新房間",
+    "create": "建立",
+    "none": "還沒有房間",
+    "waiting": "招募中",
+    "battle": "對戰中",
+    "closed": "禁止進入"
+  },
+  "modeNames": {
+    "open-melee": "公眾亂鬥"
+  },
+  "modeDescriptions": {
+    "open-melee": "陌生人對戰"
+  }
+}

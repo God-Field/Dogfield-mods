@@ -8,7 +8,7 @@
 | `house-rules` | Data | Rules that room owners set, with conditions |
 | `comeback` | Code | Changing which cards are dealt |
 | `storm` | Data and code | An element, a guardian, a category, modes, and lightning that remembers whom it struck. In the interface: a button, a picture in battles, a waiting room, a page of the Bible |
-| `open-rooms` | Data and code | A mode with a screen of its own: a list of rooms that anybody can join or watch |
+| `open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
 | `dark-mode` | Interface | New colors, and a switch in the settings |
 
 The images in `storm/public/` and `poison/public/` are simple placeholders. To replace one, save the new art under the same name and size.

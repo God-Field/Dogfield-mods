@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "name": "Открытый Бой",
+    "room": "Комната {{name}}",
+    "roomName": "Название комнаты",
+    "newRoom": "Новая комната",
+    "create": "Создать",
+    "none": "Комнат пока нет",
+    "waiting": "Набор игроков",
+    "battle": "Идёт бой",
+    "closed": "Закрыта"
+  },
+  "modeNames": {
+    "open-melee": "Открытый Бой"
+  },
+  "modeDescriptions": {
+    "open-melee": "против Незнакомцев"
+  }
+}
