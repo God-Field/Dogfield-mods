@@ -1,0 +1,42 @@
+/* Placed in the pixels of the stage, which fits itself to every window. `--half` is where the right side of the board starts. */
+.storm-strike {
+  inset: 0;
+  display: grid;
+  place-content: center;
+  width: var(--half);
+  margin-left: var(--side-x);
+  background: #ffffdd;
+  color: #3377dd;
+  font-size: 60px;
+  animation: storm-flash 250ms 4 alternate;
+}
+@keyframes storm-flash { to { opacity: 0.2; } }
+
+.storm-call {
+  position: absolute;
+  z-index: 1;
+  top: 340px;
+  left: calc(var(--half) + 10px);
+  width: 180px;
+  height: 60px;
+  padding: 0 15px;
+  border-radius: 20px;
+  background: #3377dd;
+  color: #ffffff;
+  font-size: 30px;
+}
+
+.storm-waiting {
+  display: grid;
+  gap: 10px;
+  align-self: start;
+  width: min(400px, 80%);
+  margin: 120px auto;
+  padding: 20px;
+  border-radius: 20px;
+  background: #3377dd;
+  color: #ffffff;
+  font-size: 30px;
+  text-align: center;
+}
+.storm-wins { margin: 20px; font-size: 25px; }

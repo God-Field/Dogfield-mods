@@ -1,0 +1,30 @@
+/* The colors of the interface have names, which modern/src/design/tokens.css lists. */
+:root[data-dark] {
+  --page: #0c1a16;
+  --text: #d8e0dc;
+  --slate: #9ab4b4;
+  --gray: #777777;
+
+  /* Pairs that write on each other: both change, so they stay readable either way around. */
+  --brand: #4fb598;       --mint: #12241f;
+  --brand-blue: #5fb0d0;  --lavender: #141f2b;
+  --pink: #e07ba7;        --rose-whisper: #2b1620;
+  --blue: #6fb4e4;        --blue-light: #355c86;
+  --indigo: #8f8fff;
+  --leaf: #8cc84f;        --cream: #171a12;
+  --tan: #8a7c50;         --cream-yellow: #3a321c;
+
+  --input: #24301a;       --olive: #a9b87a;
+  --chat-green: #1a2413;  --note-green: #1b2a20;
+  --mint-pale: #1c3329;   --yellow-whisper: #2b2a18;
+  --yellow-pale: #3a381c; --neutral: #232a2a;
+
+  --team-0-ground: #2c3030; --team-1-ground: #1d3a1d; --team-2-ground: #40201f;
+  --team-3-ground: #38361b; --team-4-ground: #26264a;
+  --team-5-ground: #42301c; --team-6-ground: #1b3c3c;
+  --team-7-ground: #40203a; --team-8-ground: #222222;
+}
+:root[data-dark] .backdrop { filter: brightness(.35) saturate(.8); }
+
+.dark-switch { align-self: center; margin-block: 0 30px; }
+:root:not([data-layout="desktop"]) .dark-switch { margin-top: 30px; }
