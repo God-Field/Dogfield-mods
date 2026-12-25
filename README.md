@@ -7,7 +7,8 @@
 | `poison` | Data | A curse with effects, cards, a changed original card, a setting |
 | `house-rules` | Data | Rules that room owners set, with conditions |
 | `comeback` | Code | Changing which cards are dealt |
-| `storm` | Data and code | An element, a guardian, a category, modes, and lightning that remembers whom it struck |
+| `storm` | Data and code | An element, a guardian, a category, modes, and lightning that remembers whom it struck. In the interface: a button, a picture in battles, a waiting room, a page of the Bible |
+| `dark-mode` | Interface | New colors, and a switch in the settings |
 
 The images in `storm/public/` and `poison/public/` are simple placeholders. To replace one, save the new art under the same name and size.
 
