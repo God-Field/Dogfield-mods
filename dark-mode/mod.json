@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/mod.schema.json",
+  "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Dark mode",
   "description": "Dark colors.",
   "enabled": false

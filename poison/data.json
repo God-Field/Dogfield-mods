@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/data.schema.json",
+  "$schema": "../../dist/schemas/data.schema.json",
   "settings": {
     "strength": { "name": "HP that Poison takes", "default": 3, "min": 1, "max": 20 }
   },

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/data.schema.json",
+  "$schema": "../../dist/schemas/data.schema.json",
   "settings": {
     "miracles": { "name": "All miracles, not only <Meteor>", "default": true }
   },
