@@ -191,7 +191,7 @@ const OverviewButton = () => isGame.value && cup.value && (
 export default {
   barButtons: [OverviewButton],
   views: [
-    wrap(Lobby, (Original) => (props) => cup.value ? <Stage page="lobby"><Bracket all={cup.value} /></Stage> : <Original {...props} />),
+    wrap(Lobby, (Original) => (props) => cup.value ? <Stage><Bracket all={cup.value} /></Stage> : <Original {...props} />),
     // Back shows the bracket, and the game goes on.
     wrap(BattlePage, (Original) => (props) => {
       useEffect(() => isGame.value ? handleBack(() => { open(hub.peek()!); return true; }) : undefined, [props.battle, isGame.value]);

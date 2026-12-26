@@ -34,7 +34,7 @@ export const ReplayPage = ({ replay }: { replay: Replay }) => {
   return <>
     <div class="backdrop" style={{ backgroundImage: `url(${screenImage('room')})` }} />
     <BattleBackdrops battle={battle} />
-    <Stage class="battle" page="battle" vars={isCompact.value ? compactVars(battle.fighters.all.length) : undefined}>
+    <Stage class="battle" vars={isCompact.value ? compactVars(battle.fighters.all.length) : undefined}>
       <div class="battle-arena">
         <BoardView battle={battle} />
         <EffectsView battle={battle} />
