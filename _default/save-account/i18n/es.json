@@ -1,0 +1,14 @@
+{
+  "strings": {
+    "saveAccount": "Guardar cuenta",
+    "loadAccount": "Cargar cuenta",
+    "copy": "Copiar",
+    "download": "Descargar",
+    "chooseFile": "Elegir archivo",
+    "load": "Cargar",
+    "savedAccount": "Cuenta guardada",
+    "keepSecret": "Sigue con esto en otro dispositivo. Mantenlo en secreto: quien lo tenga puede jugar como tú.",
+    "replaces": "Esto reemplaza la cuenta de este navegador. Guárdala antes si quieres conservarla.",
+    "unknownAccount": "Este servidor no conoce esta cuenta."
+  }
+}

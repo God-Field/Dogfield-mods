@@ -28,6 +28,7 @@ The mods in [`_default/`](_default/README.md) are on from the start. The owner o
 | `same-luck` | Code | Replacing the random numbers of a battle, with a secret that no player can read |
 | `dark-mode` | Interface | New colors, which players turn on in Settings |
 | `_default/replays` | Code | Recording every game on the server, routes and files of its own, pages with their own bars, and a battle that the mod plays by itself. [More](_default/replays/README.md) |
+| `_default/save-account` | Interface | Buttons and windows in Settings, to go on with an account in another browser. No menu lists the mod, so players cannot turn it off |
 | `_default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |
 
 `bot-spawner` borrows the picture of the Spiritual Doll. The images in `storm/public/` and `poison/public/` are simple placeholders. To replace one, save the new art under the same name and size.

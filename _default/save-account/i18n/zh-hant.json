@@ -1,0 +1,14 @@
+{
+  "strings": {
+    "saveAccount": "儲存帳號",
+    "loadAccount": "載入帳號",
+    "copy": "複製",
+    "download": "下載",
+    "chooseFile": "選擇檔案",
+    "load": "載入",
+    "savedAccount": "已儲存的帳號",
+    "keepSecret": "可以用它在其他裝置上繼續遊戲。請勿外流：拿到它的人都能以你的身分遊戲。",
+    "replaces": "這會取代此瀏覽器中的帳號。如需保留，請先儲存。",
+    "unknownAccount": "此伺服器沒有這個帳號。"
+  }
+}

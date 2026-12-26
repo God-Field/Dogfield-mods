@@ -1,0 +1,14 @@
+{
+  "strings": {
+    "saveAccount": "Save Account",
+    "loadAccount": "Load Account",
+    "copy": "Copy",
+    "download": "Download",
+    "chooseFile": "Choose file",
+    "load": "Load",
+    "savedAccount": "Saved account",
+    "keepSecret": "Continue on another device with this. Keep it secret: whoever has it can play as you.",
+    "replaces": "This replaces the account in this browser. Save that one first if you want to keep it.",
+    "unknownAccount": "This server does not know this account."
+  }
+}

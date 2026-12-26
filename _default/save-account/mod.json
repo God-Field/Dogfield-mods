@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../dist/schemas/mod.schema.json",
+  "name": "Save account",
+  "description": "Buttons in Settings to go on with an account in another browser.",
+  "listed": false
+}
