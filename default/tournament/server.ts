@@ -124,9 +124,19 @@ export default {
     /** Whoever gives up a game, or runs out of time, leaves the tournament. They can come back like into any room. */
     override removeMember(room: Room, mode: string, userId: string) {
       const player = room.game?.players.find((other) => other.userId === userId);
-      const place = !room.game?.isOver && player && !player.isBot && !player.dead ? gameOf(room) : undefined;
+      // Whoever lost the connection is still in the tournament, until its own room drops them.
+      const isLeaving = !room.game?.isOver && player && !player.isBot && !player.dead && !room.droppedUserIds?.includes(userId);
+      const place = isLeaving ? gameOf(room) : undefined;
       super.removeMember(room, mode, userId);
       if (place) this.store.get(this.path(ID, place.hub)) && this.invoke('leave-room', userId, { mode: ID, roomId: place.hub });
+    }
+
+    /** Who was dropped from the tournament too is back in it, or `tidyGame` would remove them again. */
+    override joinRoom(...args: Parameters<InstanceType<typeof Base>['joinRoom']>) {
+      super.joinRoom(...args);
+      const [room, , userId, { userName }] = args, hub = gameOf(room)?.hub;
+      const isDropped = hub && this.store.get<Room>(this.path(ID, hub))?.droppedUserIds?.includes(userId);
+      if (isDropped) this.invoke('join-room', userId, { mode: ID, roomId: hub, userName });
     }
 
     private tidyGame(path: string, { users, game }: Room, { hub, round, match }: GameOfCup): void {

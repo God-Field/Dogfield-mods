@@ -54,12 +54,10 @@ describe('Open Melee', {concurrency: 4}, () => {
     await ares.getByRole('button', {name: 'Start Battle'}).waitFor();
     assert.deepEqual([...store.roomDocuments()].map(([, room]) => room.password), ["Prophet's room", "Prophet's room 2"]);
 
-    // Whoever has been away for long leaves, and empty rooms are not in the list.
-    for (const [path] of [...store.roomDocuments()]) {
-      const room = store.getRoomForUpdate(path);
-      for (const user of room.users) user.updatedAt = '2020-01-01T00:00:00.000Z';
-      store.set(path, room);
-    }
+    // Whoever closed the game is dropped, and empty rooms are not in the list.
+    for (const player of players) await player.page.close();
+    await becomes(() => [...store.roomDocuments()].every(([path, {users}]) => users.every(({id}) => app.rooms.presence.absence(path, id) > 0)), true);
+    app.rooms.checkPresence(Date.now() + 60_000);
     const zeus = await join('Zeus');
     await zeus.locator('.no-rooms').waitFor();
     await zeus.locator('.back').click();

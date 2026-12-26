@@ -221,3 +221,27 @@ test('bots fill a tournament, and it ends without the people who went away', asy
   assert.equal(store.get(path(mine.roomId)), null);
   assert.equal(console.error.mock.callCount(), 0);
 });
+
+test('whoever loses the connection comes back into the tournament and the game', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const { store, rooms, send, hub, gameOf, next, path } = await openTournament(t, [...'AB']);
+  send('start-game', 'a');
+  const [match] = next(), hubPath = [...store.roomDocuments()].map(([path]) => path).find((other) => other !== path(match.roomId));
+  const seat = () => gameOf(match).game.players.find(({ userId }) => userId === 'a').isBot === true;
+  const pass = (seconds) => { t.mock.timers.tick(seconds * 1000); rooms.checkPresence(); };
+  const watch = (user) => [hubPath, path(match.roomId)].map((room) => rooms.presence.connect(room, user));
+  watch('b');
+  const pages = watch('a');
+  pages.forEach((close) => close());
+  pass(30);
+  assert.equal(seat(), true, 'a bot takes over');
+  assert.equal(hub().users.length, 2, 'the tournament waits longer');
+  pass(30);
+  assert.deepEqual(hub().users.map(({ name }) => name), ['B']);
+  watch('a');
+  send('join-room', 'a', { userName: 'A' }, match.roomId);
+  assert.equal(seat(), false);
+  assert.deepEqual(hub().users.map(({ name }) => name), ['B', 'A']);
+  next();
+  assert.ok(gameOf(match).users.some(({ id }) => id === 'a'), 'and they stay');
+});
