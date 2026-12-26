@@ -142,12 +142,7 @@ export default {
     private tidyGame(path: string, { users, game }: Room, { hub, round, match }: GameOfCup): void {
       const room = this.store.get<Room>(this.path(ID, hub)), isDecided = cupOf(room)?.rounds[round]?.[match]?.winner !== undefined;
       // The second game of a pair still needs the luck of the first one.
-      if (users.length === 0 && (isDecided || !cupOf(room) || !room?.users.length)) {
-        this.store.rooms.delete(path);
-        this.store.delete(path);
-        this.store.delete(`${path}/messages/all`);
-        return;
-      }
+      if (users.length === 0 && (isDecided || !cupOf(room) || !room?.users.length)) return this.deleteRoom(path);
       const gone = users.find(({ id }) => game?.players.some(({ userId }) => userId === id) && !room?.users.some((user) => user.id === id));
       if (gone) this.invoke('leave-room', gone.id, { mode: ID, roomId: path.split('/')[3] });
     }
