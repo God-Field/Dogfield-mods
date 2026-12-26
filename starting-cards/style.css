@@ -1,0 +1,27 @@
+.picker-top { display: flex; align-items: center; justify-content: space-between; gap: .6em; }
+.picker-shown { width: 300px; height: 90px; color: var(--text); }
+.picker-count { font-size: 1.6em; white-space: nowrap; }
+.picker-clear { width: 6em; height: 2em; border: 2px solid var(--mint); border-radius: 1em; background: none; color: inherit; font-size: 1em; font-weight: 700; }
+.picker-clear:disabled { opacity: .35; }
+.picker-hand, .picker-category { --tile: 3.2em; display: flex; flex-wrap: wrap; gap: 4px; }
+.picker-hand { box-sizing: content-box; min-height: var(--tile); padding: .3em; border-radius: .6em; background: var(--input); }
+.picker-category + .picker-category { margin-top: .6em; padding-top: .6em; border-top: 1px solid rgb(from var(--mint) r g b / 35%); }
+.picker-card { width: var(--tile); height: var(--tile); padding: 0; background: none; }
+.picker-card img { width: 100%; height: 100%; object-fit: contain; }
+.picker-card:disabled { opacity: .45; }
+
+/* Below the button of the mods. */
+.training > .cards-button { margin-top: -40px; }
+:root[data-layout="portrait"] .lobby .cards-button { margin-top: -10px; }
+:root:not([data-layout="portrait"]) .lobby .cards-button { top: 490px; }
+:root[data-layout][data-compact] {
+  .training:has(.cards-button) { gap: 42px; }
+  .lobby:has(.cards-button) { grid-template-rows: repeat(5, auto); }
+  .lobby:has(.cards-button) > .lobby-teams { grid-row-end: 6; }
+  .lobby .cards-button { grid-row: 5; }
+  .dialog-host > .card-picker form { grid-template: auto auto minmax(0, 1fr) / 1fr 260px; }
+  .dialog-host > .card-picker .picker-top { grid-area: 1 / 1; }
+  .dialog-host > .card-picker h2 { display: none; }
+  .dialog-host > .card-picker .picker-hand { grid-area: 2 / 1 / auto / -1; }
+  .dialog-host > .card-picker .mod-list { grid-area: 3 / 1 / auto / -1; }
+}

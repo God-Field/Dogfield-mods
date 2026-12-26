@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "name": "Cartes de départ",
+    "description": "Chacun choisit des cartes pour commencer, en entraînement et en mêlée secrète. Qui en choisit moins que d’habitude reçoit le reste au hasard.",
+    "settings.cards": "Cartes à choisir",
+    "settings.bots": "Les bots reçoivent les cartes de qui lance le combat",
+    "button": "Cartes ({{count}})",
+    "title": "Cartes de départ",
+    "clear": "Vider"
+  }
+}

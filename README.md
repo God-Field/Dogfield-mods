@@ -13,6 +13,7 @@
 | `open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
 | `dungeon` | Data and code | A mode for friends on one team against waves of monsters: who plays, players who join later, and a banner in battles |
 | `spectator` | Data and code | Watching a battle through the eyes of its players: another hand in the place of the own one, buttons on names, and settings for the dead |
+| `starting-cards` | Code | A page to pick cards on, a choice that the server keeps for each player, and other opening hands |
 | `dark-mode` | Interface | New colors, which players turn on in Settings |
 | `default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |
 
