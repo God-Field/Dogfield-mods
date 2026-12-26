@@ -10,7 +10,7 @@ git clone https://github.com/God-Field/Dogfield-mods mods
 npm run server
 ```
 
-That loads the mods in [`default/`](default/README.md), which are on from the start. To load others as well, name all of them: `MODS=replays,tournament,storm npm run server`. The owner of a room then turns those others on, and players add their modes to the menu in Settings. The [modding guide](https://github.com/God-Field/Dogfield/blob/master/docs/MODDING.md) explains all of it, and how to make a mod.
+That loads the mods in [`_default/`](_default/README.md), which are on from the start. To load others as well, name all of them: `MODS=replays,tournament,storm npm run server`. The owner of a room then turns those others on, and players add their modes to the menu in Settings. The [modding guide](https://github.com/God-Field/Dogfield/blob/master/docs/MODDING.md) explains all of it, and how to make a mod.
 
 | Mod | Made of | Shows |
 | --- | --- | --- |
@@ -20,15 +20,15 @@ That loads the mods in [`default/`](default/README.md), which are on from the st
 | `bot-spawner` | Data | A card that lets bots join a battle that is going on |
 | `comeback` | Code | Changing which cards are dealt |
 | `storm` | Data and code | An element, a guardian, a category, modes, and lightning that remembers whom it struck. In the interface: a button, a picture in battles, a waiting room, a page of the Bible |
-| `default/open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
+| `_default/open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
 | `dungeon` | Data and code | A mode for friends on one team against waves of monsters: who plays, players who join later, and a banner in battles |
-| `default/tournament` | Data and code | A mode whose room shows a bracket and opens a room for every game, games with the same luck and switched seats, and a game that opens by itself for its players when both are ready or the time is up, one chat for all of them that can also be limited to contestants or watchers, and a button in the top bar |
+| `_default/tournament` | Data and code | A mode whose room shows a bracket and opens a room for every game, games with the same luck and switched seats, and a game that opens by itself for its players when both are ready or the time is up, one chat for all of them that can also be limited to contestants or watchers, and a button in the top bar |
 | `spectator` | Data and code | Watching a battle through the eyes of its players: another hand in the place of the own one, buttons on names, and settings for the dead |
 | `starting-cards` | Code | A page to pick cards on, a choice that the server keeps for each player, and other opening hands |
 | `same-luck` | Code | Replacing the random numbers of a battle, with a secret that no player can read |
 | `dark-mode` | Interface | New colors, which players turn on in Settings |
-| `default/replays` | Code | Recording every game on the server, routes and files of its own, pages with their own bars, and a battle that the mod plays by itself. [More](default/replays/README.md) |
-| `default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |
+| `_default/replays` | Code | Recording every game on the server, routes and files of its own, pages with their own bars, and a battle that the mod plays by itself. [More](_default/replays/README.md) |
+| `_default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |
 
 `bot-spawner` borrows the picture of the Spiritual Doll. The images in `storm/public/` and `poison/public/` are simple placeholders. To replace one, save the new art under the same name and size.
 

@@ -2,7 +2,7 @@
 
 The server keeps every finished game of all modes but Flash. Everybody with an account can watch them, from the button Replays in the menu or after a battle. Those who played can download the file, which "Open file" in the list plays again. A game with mods needs the same mods to be loaded.
 
-The mod is on because it is in `mods/default`. With `MODS=storm` only what is named is loaded, so add it: `MODS=storm,replays`. Players can hide its buttons in Settings, and their games are still recorded.
+The mod is on because it is in `mods/_default`. With `MODS=storm` only what is named is loaded, so add it: `MODS=storm,replays`. Players can hide its buttons in Settings, and their games are still recorded.
 
 ## On the server
 

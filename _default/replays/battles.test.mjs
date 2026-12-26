@@ -45,7 +45,7 @@ async function loadClient(name, content) {
     `},
     bundle: true, format: 'esm', platform: 'browser', target: 'es2022', outfile, logLevel: 'error',
     jsx: 'automatic', jsxImportSource: 'preact', external: ['/fonts/*', '/images/*'], loader: {'.woff2': 'empty', '.css': 'empty'},
-    alias: {'#replays': join(root, 'mods/default/replays')},
+    alias: {'#replays': join(root, 'mods/_default/replays')},
   });
   pretendBrowser(content);
   const client = await import(outfile);

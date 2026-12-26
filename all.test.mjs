@@ -12,7 +12,7 @@ const readJson = async (url) => JSON.parse(await readFile(url, 'utf8'));
 
 test('every mod works, alone and together, and bots finish games with them', async () => {
   const defaults = findMods(undefined, undefined), others = (await readdir(folder, { withFileTypes: true }))
-    .filter((entry) => entry.isDirectory() && entry.name !== 'default' && !entry.name.startsWith('.')).map(({ name }) => name);
+    .filter((entry) => entry.isDirectory() && entry.name !== '_default' && !entry.name.startsWith('.')).map(({ name }) => name);
   const names = [...others, ...defaults.map(({ id }) => id)];
   assert.deepEqual(defaults.map(({ id, isDefault }) => [id, isDefault]), [['no-store-buttons', true], ['open-melee', true], ['replays', true], ['tournament', true]], 'the others start off');
   for (const chosen of [...names.map((id) => [id]), names]) {
