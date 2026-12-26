@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import Ajv from 'ajv';
 import { startBattle } from '#server/battle/battle.ts';
 import { findMods } from '#server/mod-files.ts';
+import { loadMods } from '#server/mods.ts';
 import { Random } from '#server/random.ts';
 import { loadDefaults } from '#server/tests/mod-fixtures.mjs';
 
@@ -11,9 +12,10 @@ const folder = new URL('./', import.meta.url);
 const readJson = async (url) => JSON.parse(await readFile(url, 'utf8'));
 
 test('every mod works, alone and together, and bots finish games with them', async () => {
-  const defaults = findMods(undefined, undefined), names = (await readdir(folder, { withFileTypes: true }))
+  const defaults = findMods(undefined, undefined), others = (await readdir(folder, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory() && entry.name !== 'default' && !entry.name.startsWith('.')).map(({ name }) => name);
-  assert.deepEqual(defaults.map(({ id, isDefault }) => [id, isDefault]), [['no-store-buttons', true], ['replays', true]], 'the others start off');
+  const names = [...others, ...defaults.map(({ id }) => id)];
+  assert.deepEqual(defaults.map(({ id, isDefault }) => [id, isDefault]), [['no-store-buttons', true], ['open-melee', true], ['replays', true], ['tournament', true]], 'the others start off');
   for (const chosen of [...names.map((id) => [id]), names]) {
     const mods = await loadDefaults(undefined, chosen.join());
     for (let seed = 1; seed <= 10; seed++) {
@@ -29,6 +31,11 @@ test('every mod works, alone and together, and bots finish games with them', asy
       assert.equal(game.isOver, true, `${chosen} ${seed}`);
     }
   }
+});
+
+test('what is on by default leaves the original modes alone', async () => {
+  const mods = await loadMods(findMods(undefined, undefined));
+  for (const mode of ['training', 'private', 'duel']) assert.equal(mods.variant(mode).isVanilla, true, mode);
 });
 
 test('editors accept the files of every mod', async () => {

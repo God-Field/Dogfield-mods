@@ -1,7 +1,6 @@
 {
-  "$schema": "../../schemas/mod.schema.json",
+  "$schema": "../../../schemas/mod.schema.json",
   "name": "Tournament",
   "description": "A mode for up to 16 players: one against one, and whoever loses is out.",
-  "enabled": false,
   "onlyInOwnModes": true
 }

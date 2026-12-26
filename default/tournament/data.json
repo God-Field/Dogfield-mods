@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/data.schema.json",
+  "$schema": "../../../schemas/data.schema.json",
   "settings": {
     "twoWay": { "name": "Two games with the same luck and switched seats", "default": false },
     "players": { "name": "Bots join until there are this many players", "default": 4, "min": 2, "max": 16 },

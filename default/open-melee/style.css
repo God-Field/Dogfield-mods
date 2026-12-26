@@ -2,8 +2,8 @@
 :root[data-layout] .mode-card[data-key="open-melee"] { --ground: var(--mint); --ink-tone: var(--brand); --frame-inset: 0px; --frame-width: 4px; }
 .mode-card[data-key="training"] { order: -2; }
 .mode-card[data-key="open-melee"] { order: -1; }
-:root:not([data-compact]) .menu:has(> :nth-child(4):last-child) > :is([data-key="training"], [data-key="duel"]) { grid-column: 1 / -1; justify-self: center; }
-:root[data-layout][data-compact] .menu[data-crowded="true"]:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, 335px); }
+:root:not([data-compact]) .menu:has(> [data-key="open-melee"]):has(> :nth-child(4):last-child) > :is([data-key="training"], [data-key="duel"]) { grid-column: 1 / -1; justify-self: center; }
+:root[data-layout][data-compact] .menu[data-crowded="true"]:has(> [data-key="open-melee"]):has(> :nth-child(4):last-child) { width: 685px; }
 
 /* The list, in the pixels of the stage: 660 wide on upright phones, otherwise 1080 wide. */
 .open-rooms {
