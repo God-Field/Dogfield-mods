@@ -20,7 +20,7 @@ const chosenHere = () => {
 
 const Card = ({ card, press, disabled, show }: { card: ItemDefinition; press: () => void; disabled?: boolean; show: (card: ItemDefinition) => void }) => (
   <Button class="picker-card" aria-label={card.name} disabled={disabled} onMouseOver={() => show(card)} action={() => { show(card); press(); }}>
-    <img src={itemImage(card)} alt="" draggable={false} />
+    <img src={itemImage(card)} alt="" draggable={false} loading="lazy" />
   </Button>
 );
 
