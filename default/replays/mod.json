@@ -1,0 +1,5 @@
+{
+  "$schema": "../../mod.schema.json",
+  "name": "Replays",
+  "description": "Finished games can be watched again. Those who played can download them."
+}

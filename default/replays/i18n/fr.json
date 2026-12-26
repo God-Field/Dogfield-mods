@@ -1,0 +1,30 @@
+{
+  "strings": {
+    "name": "Rediffusions",
+    "description": "Les parties terminées peuvent être revues. Ceux qui ont joué peuvent les télécharger.",
+    "replays": "Rediffusions",
+    "watchAgain": "Revoir",
+    "watch": "Revoir la partie",
+    "download": "Télécharger",
+    "allGames": "Toutes les parties",
+    "myGames": "Mes parties",
+    "openFile": "Ouvrir un fichier",
+    "more": "Plus",
+    "none": "Aucune rediffusion pour l’instant. Les parties sont gardées ici quand elles se terminent.",
+    "listFailed": "Les rediffusions n’ont pas pu être chargées.",
+    "loadFailed": "La rediffusion n’a pas pu être chargée.",
+    "notAReplay": "Ce fichier n’est pas une rediffusion.",
+    "otherVersion": "Cette rediffusion vient d’une autre version du jeu.",
+    "damaged": "Cette rediffusion est endommagée.",
+    "needsMods": "Cette rediffusion a besoin des mods avec lesquels elle a été jouée.",
+    "needsTheseMods": "Cette rediffusion a besoin des mods avec lesquels elle a été jouée : {{mods}}.",
+    "previousTurn": "Tour précédent",
+    "nextTurn": "Tour suivant",
+    "play": "Lire",
+    "pause": "Pause",
+    "position": "Position",
+    "speed": "Vitesse",
+    "whoseHand": "Quelle main montrer",
+    "noHand": "Aucune main"
+  }
+}

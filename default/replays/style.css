@@ -1,0 +1,72 @@
+/* The list, in the colours of the menu. */
+.replays { display: flex; flex-direction: column; gap: 10px; width: 800px; margin: 0 auto; padding: 15px 0; color: var(--text); font-size: 20px; }
+.replays-tools { display: flex; flex: none; flex-wrap: wrap; gap: 10px; }
+.replays-tools > button { white-space: nowrap; }
+.replays-tools > button, .replays-more { padding: 0 1em; border-radius: 1em; background: var(--lavender); color: var(--brand-blue); font-size: 1.1em; font-weight: 700; line-height: 2em; }
+.replays-tools > button[aria-pressed="true"] { background: var(--brand-blue); color: var(--lavender); }
+.replays-tools > .replays-open { margin-inline-start: auto; background: var(--mint); color: var(--brand); }
+.replays-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.replays-note { padding: 1em; border-radius: var(--radius-m); background: var(--lavender); text-align: center; }
+.replays-more { width: 100%; }
+.replay-row { display: flex; flex: none; gap: 8px; }
+.replay-watch { flex: 1; min-width: 0; padding: .5em .8em; border-radius: var(--radius-m); background: var(--lavender); color: inherit; font-size: inherit; line-height: 1.4; text-align: start; }
+.replay-about { display: flex; flex-wrap: wrap; column-gap: 1em; }
+.replay-about > b { color: var(--brand-blue); }
+.replay-about > :last-child { margin-inline-start: auto; }
+.replay-players { display: flex; flex-wrap: wrap; column-gap: .9em; }
+.replay-players > span { display: inline-flex; align-items: center; gap: .25em; color: var(--brand); overflow-wrap: anywhere; }
+.replay-players > [data-bot] { color: var(--indigo); }
+.replay-players > [data-won] { font-weight: 700; text-decoration: underline 2px var(--hot-pink); text-underline-offset: .2em; }
+.replay-players .team-icon { position: static; flex: none; }
+.replay-download { flex: none; display: grid; place-items: center; width: 3em; border-radius: var(--radius-m); background: var(--mint); color: var(--brand); font-size: inherit; }
+.replay-download .icon { width: 1.8em; height: 1.8em; }
+:root[data-layout="desktop"] {
+  & .replays { height: 100%; }
+  & .replays-list { min-height: 0; overflow: hidden auto; scrollbar-width: thin; }
+  & .to-replays { position: absolute; top: 0; left: calc(50% - 100px); }
+}
+:root[data-layout="portrait"] .replays { width: 640px; font-size: 28px; }
+:root[data-layout="portrait"] .replays-tools > button { padding: 0 .7em; font-size: 1em; }
+:root[data-layout="landscape"] .replays { width: 960px; font-size: 24px; }
+
+.replay-message { width: 480px; margin: 0; padding: 40px 30px; border-radius: var(--radius-l); background: var(--mint); color: var(--text); font-size: 26px; line-height: 1.4; text-align: center; }
+
+/* What a battle offers when it is over: on both sides of the names of the winners. */
+.replay-actions { position: absolute; z-index: 1; top: 180px; left: 20px; display: flex; justify-content: space-between; width: calc(2 * var(--half) - 40px); }
+.replay-actions[data-draw="true"] { top: 270px; }
+.replay-actions > button { display: flex; align-items: center; gap: 6px; width: 170px; height: 40px; padding: 0 14px; border-radius: 20px; background: var(--mint); color: var(--brand); font-size: 22px; font-weight: 700; line-height: 40px; }
+.replay-actions .icon { flex: none; width: 26px; height: 26px; }
+.replay-actions .fit { flex: 1; min-width: 0; text-align: center; }
+:root:not([data-layout="desktop"]) {
+  & .replay-actions > button { height: 56px; border-radius: 28px; font-size: 24px; line-height: 56px; }
+}
+:root[data-layout="portrait"] .replay-actions { left: 10px; }
+
+/* One row in the bottom bar. */
+.replay-controls {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 100%; color: var(--mint); font-size: 20px;
+  & > button { display: grid; flex: none; place-items: center; width: 36px; height: 100%; border-radius: var(--radius-s); color: inherit; font-size: inherit; font-weight: 700; }
+  & > button:disabled { opacity: .4; }
+  & .icon { width: 28px; height: 28px; }
+  & > input { flex: 1; min-width: 40px; margin: 0; accent-color: var(--mint); cursor: pointer; }
+  & > select { flex: none; width: 160px; height: 24px; border: 0; border-radius: var(--radius-s); background: var(--mint); color: var(--brand); font: inherit; font-size: 16px; }
+}
+.replay-position { flex: none; min-width: 3.5em; text-align: center; font-variant-numeric: tabular-nums; }
+:root[data-layout="desktop"] .bottom-bar .bar-action:has(> .replay-controls) { position: absolute; left: 210px; width: 620px; height: 100%; }
+:root:not([data-layout="desktop"]) {
+  & .bottom-bar .bar-action:has(> .replay-controls) { width: 100%; height: 100%; padding-inline: 8px; }
+  & .replay-controls > button { width: 44px; }
+  & .replay-controls > select { height: 36px; }
+}
+:root[data-layout="portrait"] {
+  & .replay-controls { gap: 2px; font-size: 16px; }
+  & .replay-controls > button { width: 36px; }
+  & .replay-controls > select { width: 84px; }
+}
+:root[data-layout="landscape"] .bottom-bar:has(.replay-controls) .bar-name { display: none; }
+/* A sideways phone: the strip on the left has no room for the row, so it goes under the page. */
+:root[data-layout][data-compact] .shell:has(.replay-controls) {
+  & .shell-body { grid-area: 1 / 2; }
+  & .bottom-bar { grid-area: 2 / 1 / 3 / 3; height: 40px; padding: 0; }
+  & .bar-action { width: 100%; }
+}
