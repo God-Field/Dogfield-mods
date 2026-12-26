@@ -1,8 +1,7 @@
-import { Button, Fit, after, closeDialog, effect, modTools, openDialog, room, signal, state, useSignal, type ClientMod } from '#modern/mods/api.ts';
+import { Button, Fit, RoomButton, closeDialog, effect, modTools, openDialog, room, signal, state, useSignal, type ClientMod } from '#modern/mods/api.ts';
 import { ItemBubble } from '#modern/cards/Bubble.tsx';
 import { itemImage } from '#modern/design/artwork.ts';
 import { allCategories, itemGroups, type ItemDefinition } from '#modern/platform.ts';
-import { ModsButton } from '#modern/rooms/Mods.tsx';
 import { cardKey } from '#src/domain/mod-content.ts';
 import { useEffect } from 'preact/hooks';
 
@@ -61,10 +60,10 @@ const Picker = () => {
 const CardsButton = () => {
   useEffect(() => { void mod.playerData().then(({ cards = [] }) => { chosen.value = cards; }); }, []);
   return (
-    <Button class="mods-button cards-button framed" action={() => openDialog({ label: mod.text('title'), keepUnderBible: true, content: () => <Picker /> })}>
-      <Fit>{mod.text('button', { count: chosenHere().length })}</Fit>
-    </Button>
+    <RoomButton action={() => openDialog({ label: mod.text('title'), keepUnderBible: true, content: () => <Picker /> })}>
+      {mod.text('button', { count: chosenHere().length })}
+    </RoomButton>
   );
 };
 
-export default { views: [after(ModsButton, CardsButton)] } satisfies ClientMod;
+export default { roomButtons: [CardsButton] } satisfies ClientMod;

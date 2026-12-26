@@ -10,15 +10,7 @@
 .picker-card img { width: 100%; height: 100%; object-fit: contain; }
 .picker-card:disabled { opacity: .45; }
 
-/* Below the button of the mods. */
-.training > .cards-button { margin-top: -40px; }
-:root[data-layout="portrait"] .lobby .cards-button { margin-top: -10px; }
-:root:not([data-layout="portrait"]) .lobby .cards-button { top: 490px; }
 :root[data-layout][data-compact] {
-  .training:has(.cards-button) { gap: 42px; }
-  .lobby:has(.cards-button) { grid-template-rows: repeat(5, auto); }
-  .lobby:has(.cards-button) > .lobby-teams { grid-row-end: 6; }
-  .lobby .cards-button { grid-row: 5; }
   .dialog-host > .card-picker form { grid-template: auto auto minmax(0, 1fr) / 1fr 260px; }
   .dialog-host > .card-picker .picker-top { grid-area: 1 / 1; }
   .dialog-host > .card-picker h2 { display: none; }
