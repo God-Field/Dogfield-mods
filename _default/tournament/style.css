@@ -1,4 +1,12 @@
+/* The card in the menu, and the rooms, which are the only place with the settings of the mod. */
 :root[data-layout] .mode-card[data-key="tournament"] { --ground: var(--cream-yellow); --ink-tone: var(--orange-dark); --frame-inset: 0px; --frame-width: 4px; }
+:root[data-tournament-players] {
+  --page: #f8b878; --brand: #cc5a00; --brand-blue: #b85000;
+  --mint: #fff6ec; --cream: #fffaf4; --input: #ffe6c8;
+  --leaf: #e08a3c; --olive: #a5835c; --orange-dark: #8a3800;
+}
+/* The picture keeps its clouds and takes this color. */
+:root[data-tournament-players] .backdrop:not([data-fog], [data-darkness]) { background-color: #ffb050; background-blend-mode: luminosity; }
 /* Sixteen people need three columns in the corner. */
 :root[data-layout="desktop"] .lobby-start { left: 120px; }
 
@@ -13,7 +21,7 @@
 .cup-player > b { color: var(--orange-dark); }
 .cup-player[data-own="true"] { background: var(--yellow-whisper); }
 .cup-player[data-result="won"] { background: var(--brand); color: var(--mint); }
-.cup-player[data-result="won"] > b { color: var(--orange); }
+.cup-player[data-result="won"] > b { color: var(--yellow-pale); }
 .cup-player[data-result="lost"] { opacity: .75; }
 .cup-label { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 70px; color: var(--mint); text-align: center; }
 /* The champion, or when the next game starts. */
@@ -56,4 +64,4 @@
 
 /* Like the banner that starts a battle. */
 .cup-banner { top: 135px; left: 20px; display: grid; align-content: center; width: calc(2 * var(--half) - 40px); height: 150px; padding: 0 10px; border-radius: 25px; background: var(--brand); color: var(--mint); font-size: 40px; line-height: 46px; }
-.cup-banner b { color: var(--orange); }
+.cup-banner b { color: var(--yellow-pale); }
