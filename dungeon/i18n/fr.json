@@ -5,7 +5,8 @@
     "settings.waves": "Vagues (boss à la dernière)",
     "settings.rest": "Soin entre les vagues",
     "wave": "Vague {{wave}} / {{waves}}",
-    "boss": "Combat de boss !"
+    "boss": "Combat de boss !",
+    "defeat": "Défaite"
   },
   "private": {"solo": "Rejoindre"},
   "modeNames": {"dungeon": "Donjon"},

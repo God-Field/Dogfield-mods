@@ -1,7 +1,7 @@
 import {describe, test} from 'node:test';
 import assert from 'node:assert/strict';
 import {becomes, both, choose, open, press, real, rest, seen, userId} from '#modern-tests/helpers.mjs';
-import {load} from '#server/tests/mod-fixtures.mjs';
+import {load, ownPlayer} from '#server/tests/mod-fixtures.mjs';
 import {joiningActions} from '../joining-actions.mjs';
 
 describe('Dungeon', {concurrency: 4}, () => {
@@ -41,8 +41,28 @@ describe('Dungeon', {concurrency: 4}, () => {
       }
       rooms.invoke('dungeon:clear', userId(app, path), {mode: 'dungeon', roomId: path.split('/')[3]});
     }
-    await page.locator('.ending').waitFor();
+    assert.equal(await page.locator('.ending-banner').textContent(), 'Victory');
     assert.equal(store.get(path).game.tiebreakGF, undefined, 'the Apocalypse would come long before the boss');
+    assert.deepEqual(app.errors.concat(app.logs.filter(text => !text.includes('404'))), []);
+  });
+
+  for (const [name, window] of both) test(`a lost Dungeon (${name})`, async t => {
+    const mods = await load('dungeon'), app = await open(t, window, {mods, speed: 4}), {page, store, rooms} = app;
+    mods.mods.get('dungeon').actions = {fall: context => ownPlayer(context, (battle, player) => {
+      player.items = [];
+      battle.applyDamage(player, player.hp, true);
+      battle.resolveDeaths();
+    })};
+    await choose(page, 'Dungeon');
+    await press(page, 'Chant');
+    await press(page, 'Join');
+    const [[path]] = [...store.roomDocuments()];
+    await becomes(() => store.get(path).entries?.length, 1);
+    await press(page, 'Start Battle');
+    await page.locator('.fighter').first().waitFor();
+    rooms.invoke('dungeon:fall', userId(app, path), {mode: 'dungeon', roomId: path.split('/')[3]});
+    assert.equal(await page.locator('.ending-banner').textContent(), 'Defeat');
+    assert.equal(await page.locator('.ending .name-badge').count(), 0, 'the monsters are not celebrated');
     assert.deepEqual(app.errors.concat(app.logs.filter(text => !text.includes('404'))), []);
   });
 });
