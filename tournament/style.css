@@ -41,6 +41,10 @@
   & .cup > :is(.cup-panel, .main-action) { align-self: center; width: 480px; zoom: 1; }
 }
 
+/* The same over a game, on a plate of its own. */
+.cup-overview { --stage-height: 600px; width: 1000px; border-radius: 20px; background: var(--page); }
+:root[data-layout="portrait"] .cup-overview { width: 660px; }
+
 /* Like the banner that starts a battle. */
 .cup-banner { top: 135px; left: 20px; display: grid; align-content: center; width: calc(2 * var(--half) - 40px); height: 150px; padding: 0 10px; border-radius: 25px; background: var(--brand); color: var(--mint); font-size: 40px; line-height: 46px; }
 .cup-banner b { color: var(--orange); }

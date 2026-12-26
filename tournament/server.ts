@@ -131,10 +131,22 @@ export default {
       if (users.length === 0 && (isDecided || !cupOf(room) || !room?.users.length)) {
         this.store.rooms.delete(path);
         this.store.delete(path);
+        this.store.delete(`${path}/messages/all`);
         return;
       }
       const gone = users.find(({ id }) => game?.players.some(({ userId }) => userId === id) && !room?.users.some((user) => user.id === id));
       if (gone) this.invoke('leave-room', gone.id, { mode: ID, roomId: path.split('/')[3] });
+    }
+
+    /** Everybody in a tournament hears each other, whatever game they are in. */
+    override postMessage(...args: Parameters<InstanceType<typeof Base>['postMessage']>) {
+      super.postMessage(...args);
+      const [path, room, userId] = args, [, mode, , id] = path.split('/'), hub = gameOf(room)?.hub ?? id;
+      if (mode !== ID) return;
+      const message = { ...this.store.get(`${path}/messages/all`), name: room.users.find((user) => user.id === userId)!.name };
+      for (const [other, stored] of this.store.roomDocuments()) {
+        if (other !== path && (other === this.path(ID, hub) || gameOf(stored)?.hub === hub)) this.store.set(`${other}/messages/all`, message);
+      }
     }
 
     /** The server gives the place of whoever runs out of time to a bot, also when nobody else is there to report it. */

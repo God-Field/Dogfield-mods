@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { BattlePage, ResultAction } from '#modern/battle/BattlePage.tsx';
 import { handleBack } from '#modern/app/navigation.ts';
-import { Button, Fit, Stage, computed, effect, modTools, ms, openMode, playSound, room, signal, sounds, untracked, wrap, type ClientMod } from '#modern/mods/api.ts';
-import { callCloudFunction, firestoreDocument, getFirebaseUserId, roomAction, subscribeToFirestoreDocument, toInteropObject } from '#modern/platform.ts';
+import { bibleOpen, dialog } from '#modern/app/store.ts';
+import type { Chat } from '#modern/chat/chat.ts';
+import { BarButton, Button, Fit, Stage, closeDialog, computed, effect, modTools, ms, openDialog, openMode, playSound, room, signal, sounds, untracked, wrap, type ClientMod } from '#modern/mods/api.ts';
+import { callCloudFunction, firestoreDocument, getFirebaseUserId, icons, roomAction, subscribeToFirestoreDocument, toInteropObject } from '#modern/platform.ts';
 import { Lobby } from '#modern/rooms/Lobby.tsx';
 import { championOf, currentRound, waitsForAnother, type Cup, type Match } from './cup.ts';
 
@@ -47,6 +49,18 @@ function open(roomId: string): void {
   if (!stays) void callCloudFunction(roomAction.leaveRoom, new Map([['mode', MODE], ['roomId', last!.id]])).catch(() => {});
 }
 
+/** The chat goes on in the next room, with what was said and what somebody was writing. */
+let chat: Chat | null = null;
+effect(() => {
+  const last = chat, next = chat = inTournament.value?.chat ?? null;
+  if (!last || !next || last === next) return;
+  untracked(() => {
+    next.log.value = last.log.value.map((entry, index, { length }) => ({ ...entry, id: index - length }));
+    next.draft.value = last.draft.value;
+    next.isHidden.value = last.isHidden.value;
+  });
+});
+
 let overAt = 0;
 effect(() => { if (inTournament.value?.battle.value?.isOver.value) overAt = Date.now(); });
 /** The own game opens by itself, but only once. For that one and those of others there is the bracket to press. */
@@ -81,10 +95,10 @@ const NextGame = ({ all, onlyOwn }: { all: Cup; onlyOwn?: boolean }) => {
   return <div class="cup-panel" role="timer"><Fit>{mod.text(own ? 'yourGame' : 'nextGame')}</Fit><strong>{seconds}</strong></div>;
 };
 
-const MatchBox = ({ all, match }: { all: Cup; match: Match }) => {
+const MatchBox = ({ all, match, isFixed }: { all: Cup; match: Match; isFixed?: boolean }) => {
   const { players, wins, winner, isPlaying, roomId } = match, isBye = winner !== undefined && players.includes(null);
   return (
-    <Button class="cup-match" data-playing={!!isPlaying} data-bye={isBye} disabled={!isPlaying} action={() => open(roomId!)}>
+    <Button class="cup-match" data-playing={!!isPlaying} data-bye={isBye} disabled={!isPlaying || isFixed} action={() => open(roomId!)}>
       {players.map((player, index) => (
         <span key={index} class="cup-player" data-result={winner === undefined ? 'open' : winner === index ? 'won' : 'lost'}
           data-own={player !== null && all.entrants[player].userId === getFirebaseUserId()}>
@@ -92,32 +106,44 @@ const MatchBox = ({ all, match }: { all: Cup; match: Match }) => {
           {!isBye && player !== null && <b>{wins[index]}</b>}
         </span>
       ))}
-      {isPlaying && <Fit class="cup-label">{mod.text(playsIn(all, match) ? 'play' : 'watch')}</Fit>}
+      {isPlaying && <Fit class="cup-label">{mod.text(isFixed ? 'now' : playsIn(all, match) ? 'play' : 'watch')}</Fit>}
     </Button>
   );
 };
 
-const Bracket = ({ all }: { all: Cup }) => {
+/** With `isFixed` it only shows how things stand. */
+const Bracket = ({ all, isFixed }: { all: Cup; isFixed?: boolean }) => {
   const champion = championOf(all);
   return (
-    <Stage page="lobby">
-      <section class="cup" style={{ '--rounds': all.rounds.length }}>
-        {champion ? <div class="cup-panel"><Fit>{mod.text('champion')}</Fit><strong><Fit>{champion.name}</Fit></strong></div> : <NextGame all={all} />}
-        {champion && room.value?.isOwner && <Button class="main-action" action={() => mod.action('again')}><Fit>{mod.text('again')}</Fit></Button>}
-        {all.rounds.map((round, index) => (
-          <div key={round.length} class="cup-round" style={{ '--column': index + 1 }} data-current={round === currentRound(all)}>
-            <strong><Fit>{roundName(round.length)}</Fit></strong>
-            <div>{round.map((match, index) => <MatchBox key={index} all={all} match={match} />)}</div>
-          </div>
-        ))}
-      </section>
-    </Stage>
+    <section class="cup" style={{ '--rounds': all.rounds.length }}>
+      {champion ? <div class="cup-panel"><Fit>{mod.text('champion')}</Fit><strong><Fit>{champion.name}</Fit></strong></div> : <NextGame all={all} />}
+      {champion && !isFixed && room.value?.isOwner && <Button class="main-action" action={() => mod.action('again')}><Fit>{mod.text('again')}</Fit></Button>}
+      {all.rounds.map((round, index) => (
+        <div key={round.length} class="cup-round" style={{ '--column': index + 1 }} data-current={round === currentRound(all)}>
+          <strong><Fit>{roundName(round.length)}</Fit></strong>
+          <div>{round.map((match, index) => <MatchBox key={index} all={all} match={match} isFixed={isFixed} />)}</div>
+        </div>
+      ))}
+    </section>
   );
 };
 
+/** During a game, over it. */
+const Overview = () => <section class="cup-overview" role="dialog" aria-label={mod.text('bracket')}>{cup.value && <Bracket all={cup.value} isFixed />}</section>;
+const OverviewButton = () => isGame.value && cup.value && (
+  <BarButton class="to-cup" label={mod.text('bracket')} icon={icons.RANKING_ICON} action={() => {
+    playSound(sounds.click);
+    const isOpen = dialog.value?.content === Overview && !bibleOpen.value;
+    bibleOpen.value = false;
+    if (isOpen) closeDialog();
+    else openDialog({ label: mod.text('bracket'), keepUnderBible: true, content: Overview });
+  }} />
+);
+
 export default {
+  barButtons: [OverviewButton],
   views: [
-    wrap(Lobby, (Original) => (props) => cup.value ? <Bracket all={cup.value} /> : <Original {...props} />),
+    wrap(Lobby, (Original) => (props) => cup.value ? <Stage page="lobby"><Bracket all={cup.value} /></Stage> : <Original {...props} />),
     // Back shows the bracket, and the game goes on.
     wrap(BattlePage, (Original) => (props) => {
       useEffect(() => isGame.value ? handleBack(() => { open(hub.peek()!); return true; }) : undefined, [props.battle, isGame.value]);
