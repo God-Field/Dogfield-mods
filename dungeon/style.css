@@ -1,3 +1,13 @@
+/* The card in the menu, and the rooms, which are the only place with the settings of the mod. */
+:root[data-layout] .mode-card[data-key="dungeon"] { --ground: #eee4ff; --ink-tone: #7744bb; --frame-inset: 0px; --frame-width: 4px; }
+:root[data-dungeon-waves] {
+  --page: #a98bd6; --brand: #6a3fa5; --brand-blue: #7744bb;
+  --mint: #f7f1ff; --cream: #fcf9ff; --input: #eadcff;
+  --leaf: #9966cc; --olive: #8a74a8;
+}
+/* The picture keeps its clouds and takes this color. */
+:root[data-dungeon-waves] .backdrop:not([data-fog], [data-darkness]) { background-color: #a98bd6; background-blend-mode: luminosity; }
+
 /* Like the banner that starts a battle. */
 .dungeon-wave {
   top: 135px;
@@ -13,5 +23,5 @@
   font-size: 48px;
   line-height: 60px;
 }
-.dungeon-wave[data-boss="true"] { background: var(--ink); color: var(--orange-dark); }
+.dungeon-wave[data-boss="true"] { background: #2b1645; color: #c9a6ff; }
 .dungeon-wave[data-boss="true"] .fit:last-child { color: var(--pink-light); }
