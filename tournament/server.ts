@@ -7,7 +7,7 @@ import { Random } from '#server/random.ts';
 import { ownerOnlyActions } from '#server/rooms/requests.ts';
 import { createTrainingBots } from '#server/rooms/training-bots.ts';
 import type { GameEvent, Room, RoomPayload, StartUser } from '#server/types.ts';
-import { currentRound, drawCup, isForEverybody, win, type Cup, type GameOfCup } from './cup.ts';
+import { currentRound, drawCup, waitsForAnother, win, type Cup, type GameOfCup } from './cup.ts';
 
 const ID = 'tournament';
 const cupOf = (room: Room | null) => { const cup = room?.mods?.[ID] as Cup | undefined; return cup?.rounds && cup; };
@@ -50,9 +50,8 @@ export default {
     private advanceCup(id: string, room: Room): void {
       const cup = cupOf(room)!, round = currentRound(cup);
       if (!round || room.users.length === 0) return;
-      const open = round.filter(({ winner }) => winner === undefined);
-      for (const match of isForEverybody(round) ? open.slice(0, 1) : open) {
-        if (match.isPlaying || Date.now() < match.startsAt) continue;
+      for (const match of round) {
+        if (match.winner !== undefined || match.isPlaying || Date.now() < match.startsAt || waitsForAnother(cup, round, match)) continue;
         match.roomId = this.openGame(id, room, cup, cup.rounds.indexOf(round), round.indexOf(match));
         match.isPlaying = true;
         this.publish(ID, id, room);
@@ -105,14 +104,16 @@ export default {
       const round = cup.rounds[place.round], match = round[place.match], { settings } = this.variant(ID, hub).setup;
       const survivor = room.game.players.find(({ dead }) => !dead);
       const winner = match.players.findIndex((player) => cup.entrants[player!].name === survivor?.name);
+      const blocked = round.filter((other) => waitsForAnother(cup, round, other));
       match.isPlaying = false;
       match.games++;
       if (winner >= 0) match.wins[winner]++;
       const [first, second] = match.wins, isPairOver = !settings[ID].twoWay || match.games % 2 === 0;
       // Otherwise they play again, until somebody has won more.
       if (first !== second && isPairOver) win(cup, place.round, place.match, first > second ? 0 : 1);
-      const waiting = [match, cup.rounds[place.round + 1]?.[place.match >> 1], ...(isForEverybody(round) ? round : [])];
-      for (const other of waiting) if (other) other.startsAt = Date.now() + settings[ID].pause * 1000;
+      // Whoever waited for this game, or plays the winner, also gets a moment.
+      const next = [match, cup.rounds[place.round + 1]?.[place.match >> 1], ...round.filter((other) => blocked.includes(other) && !waitsForAnother(cup, round, other))];
+      for (const other of next) if (other) other.startsAt = Date.now() + settings[ID].pause * 1000;
       this.publish(ID, place.hub, hub);
     }
 
@@ -154,6 +155,11 @@ export default {
       const game = this.game.mods?.[ID] as Omit<GameEvent, 'action'> | undefined;
       if (game) this.emit('tournament:game', game);
     }
+  },
+
+  queries: {
+    /** Clocks differ, and pages count down to the next game. */
+    time: () => ({ now: Date.now() }),
   },
 
   actions: {

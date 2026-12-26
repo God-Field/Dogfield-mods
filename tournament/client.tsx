@@ -1,10 +1,10 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { BattlePage, ResultAction } from '#modern/battle/BattlePage.tsx';
 import { handleBack } from '#modern/app/navigation.ts';
 import { Button, Fit, Stage, computed, effect, modTools, ms, openMode, playSound, room, signal, sounds, untracked, wrap, type ClientMod } from '#modern/mods/api.ts';
 import { callCloudFunction, firestoreDocument, getFirebaseUserId, roomAction, subscribeToFirestoreDocument, toInteropObject } from '#modern/platform.ts';
 import { Lobby } from '#modern/rooms/Lobby.tsx';
-import { championOf, currentRound, isForEverybody, type Cup, type Match } from './cup.ts';
+import { championOf, currentRound, waitsForAnother, type Cup, type Match } from './cup.ts';
 
 const mod = modTools('tournament');
 const MODE = 'tournament';
@@ -31,6 +31,13 @@ effect(() => {
   });
 });
 
+/** How far the clock of the server is ahead. */
+let ahead = 0;
+effect(() => {
+  const asked = Date.now();
+  if (hub.value) void mod.query('time').then(({ now }) => { ahead = now - (asked + Date.now()) / 2; }, () => {});
+});
+
 const playsIn = ({ entrants }: Cup, { players }: Match) => players.some((player) => player !== null && entrants[player].userId === getFirebaseUserId());
 
 function open(roomId: string): void {
@@ -40,23 +47,39 @@ function open(roomId: string): void {
   if (!stays) void callCloudFunction(roomAction.leaveRoom, new Map([['mode', MODE], ['roomId', last!.id]])).catch(() => {});
 }
 
-/** The own game opens by itself, and so does one for everybody, but only once. After that there is the bracket to press. */
+let overAt = 0;
+effect(() => { if (inTournament.value?.battle.value?.isOver.value) overAt = Date.now(); });
+/** The own game opens by itself, but only once. For that one and those of others there is the bracket to press. */
 const opened = new Set<string>();
 effect(() => {
   const current = inTournament.value, all = cup.value, battle = current?.battle.value;
-  const round = all && currentRound(all), playing = round?.filter(({ isPlaying }) => isPlaying) ?? [];
-  if (!current || !all || !round) return;
-  const own = playing.find((match) => playsIn(all, match)), match = own ?? (isForEverybody(round) ? playing[0] : undefined), next = match?.roomId;
-  if (!next || opened.has(next)) return;
+  const next = all && currentRound(all)?.find((match) => match.isPlaying && playsIn(all, match))?.roomId;
+  if (!current || !next || opened.has(next)) return;
   if (next === current.id) return void opened.add(next);
-  if (battle && !battle.isOver.value && (battle.self || !own)) return;
-  const timer = setTimeout(() => { opened.add(next); open(next); }, battle?.isOver.value ? END_MS : 0);
+  if (battle?.self && !battle.isOver.value) return;
+  const timer = setTimeout(() => { opened.add(next); open(next); }, battle?.self ? Math.max(0, overAt + END_MS - Date.now()) : 0);
   return () => clearTimeout(timer);
 });
 // Nobody owns the room of a game.
 effect(() => { if (isGame.value) Object.defineProperty(inTournament.value, 'isOwner', { value: false }); });
 
 const roundName = (matches: number) => mod.text(({ 1: 'final', 2: 'semiFinals', 4: 'quarterFinals' } as Record<number, string>)[matches] ?? 'firstRound');
+
+/** When the next game starts: the own one, or for whoever has none the first one. */
+const NextGame = ({ all, onlyOwn }: { all: Cup; onlyOwn?: boolean }) => {
+  const [now, tick] = useState(Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => tick(Date.now()), 200);
+    return () => clearInterval(timer);
+  }, []);
+  const round = currentRound(all) ?? [], open = round.filter(({ winner }) => winner === undefined), own = open.find((match) => playsIn(all, match));
+  if (own?.isPlaying || !own && onlyOwn) return null;
+  if (own && waitsForAnother(all, round, own)) return <div class="cup-panel"><Fit>{mod.text('after')}</Fit><strong><Fit>{mod.text('otherSemiFinal')}</Fit></strong></div>;
+  const starts = (own ? [own] : open.filter((match) => !match.isPlaying && !waitsForAnother(all, round, match))).map(({ startsAt }) => startsAt);
+  if (starts.length === 0) return null;
+  const seconds = Math.max(0, Math.round((Math.min(...starts) - now - ahead) / 1000));
+  return <div class="cup-panel" role="timer"><Fit>{mod.text(own ? 'yourGame' : 'nextGame')}</Fit><strong>{seconds}</strong></div>;
+};
 
 const MatchBox = ({ all, match }: { all: Cup; match: Match }) => {
   const { players, wins, winner, isPlaying, roomId } = match, isBye = winner !== undefined && players.includes(null);
@@ -78,15 +101,13 @@ const Bracket = ({ all }: { all: Cup }) => {
   const champion = championOf(all);
   return (
     <Stage page="lobby">
-      <section class="cup">
-        {all.rounds.map((round) => (
-          <div key={round.length} class="cup-round" data-current={round === currentRound(all)}>
+      <section class="cup" style={{ '--rounds': all.rounds.length }}>
+        {champion ? <div class="cup-panel"><Fit>{mod.text('champion')}</Fit><strong><Fit>{champion.name}</Fit></strong></div> : <NextGame all={all} />}
+        {champion && room.value?.isOwner && <Button class="main-action" action={() => mod.action('again')}><Fit>{mod.text('again')}</Fit></Button>}
+        {all.rounds.map((round, index) => (
+          <div key={round.length} class="cup-round" style={{ '--column': index + 1 }} data-current={round === currentRound(all)}>
             <strong><Fit>{roundName(round.length)}</Fit></strong>
             <div>{round.map((match, index) => <MatchBox key={index} all={all} match={match} />)}</div>
-            {champion && round.length === 1 && <>
-              <div class="cup-champion"><Fit>{mod.text('champion')}</Fit><strong><Fit>{champion.name}</Fit></strong></div>
-              {room.value?.isOwner && <Button class="main-action" action={() => mod.action('again')}><Fit>{mod.text('again')}</Fit></Button>}
-            </>}
           </div>
         ))}
       </section>
@@ -102,9 +123,10 @@ export default {
       useEffect(() => isGame.value ? handleBack(() => { open(hub.peek()!); return true; }) : undefined, [props.battle, isGame.value]);
       return <Original {...props} />;
     }),
-    wrap(ResultAction, (Original) => (props) => !isGame.value ? <Original {...props} /> : props.battle.isOver.value && (
+    wrap(ResultAction, (Original) => (props) => !isGame.value ? <Original {...props} /> : props.battle.isOver.value && <>
       <Button class="main-action reset-button" action={() => open(hub.peek()!)}><Fit>{mod.text('bracket')}</Fit></Button>
-    )),
+      {cup.value && <NextGame all={cup.value} onlyOwn />}
+    </>),
   ],
   events: {
     'tournament:game': ({ data }, { effects }) => {

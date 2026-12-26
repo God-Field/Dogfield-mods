@@ -8,6 +8,10 @@
     "watch": "Watch",
     "bracket": "Bracket",
     "switched": "Same luck, switched seats",
+    "yourGame": "Your game starts in",
+    "nextGame": "The next game starts in",
+    "after": "Your game comes after",
+    "otherSemiFinal": "The other semi-final",
     "champion": "Champion",
     "again": "New Tournament"
   },

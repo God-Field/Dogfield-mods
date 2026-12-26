@@ -12,7 +12,7 @@
 | `storm` | Data and code | An element, a guardian, a category, modes, and lightning that remembers whom it struck. In the interface: a button, a picture in battles, a waiting room, a page of the Bible |
 | `open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
 | `dungeon` | Data and code | A mode for friends on one team against waves of monsters: who plays, players who join later, and a banner in battles |
-| `tournament` | Data and code | A mode whose room shows a bracket and opens a room for every game, games with the same luck and switched seats, and pages that open by themselves |
+| `tournament` | Data and code | A mode whose room shows a bracket and opens a room for every game, games with the same luck and switched seats, and a game that opens by itself for its players |
 | `spectator` | Data and code | Watching a battle through the eyes of its players: another hand in the place of the own one, buttons on names, and settings for the dead |
 | `starting-cards` | Code | A page to pick cards on, a choice that the server keeps for each player, and other opening hands |
 | `same-luck` | Code | Replacing the random numbers of a battle, with a secret that no player can read |

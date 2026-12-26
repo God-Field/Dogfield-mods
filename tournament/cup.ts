@@ -19,8 +19,10 @@ export interface Cup {
 /** What the room of a game knows. */
 export interface GameOfCup { hub: string; round: number; match: number }
 
-/** The semi-finals and the final are played one after another, for everybody to watch. */
-export const isForEverybody = (round: readonly Match[]) => round.length <= 2;
+const hasPeople = ({ entrants }: Cup, { players }: Match) => players.some((player) => player !== null && entrants[player].userId);
+/** The semi-finals are played one after another, so that everybody can watch. Nobody waits for bots. */
+export const waitsForAnother = (cup: Cup, round: readonly Match[], match: Match) => round.length === 2 && hasPeople(cup, match)
+  && round.slice(0, round.indexOf(match)).some((other) => other.winner === undefined && hasPeople(cup, other));
 export const currentRound = ({ rounds }: Cup) => rounds.find((round) => round.some(({ winner }) => winner === undefined));
 export const championOf = ({ entrants, rounds }: Cup) => {
   const [{ players, winner }] = rounds.at(-1)!;

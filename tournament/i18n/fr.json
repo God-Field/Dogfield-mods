@@ -13,6 +13,10 @@
     "watch": "Regarder",
     "bracket": "Tableau",
     "switched": "Même chance, places échangées",
+    "yourGame": "Votre partie commence dans",
+    "nextGame": "La prochaine partie commence dans",
+    "after": "Votre partie vient après",
+    "otherSemiFinal": "L’autre demi-finale",
     "champion": "Vainqueur",
     "again": "Nouveau tournoi"
   },
