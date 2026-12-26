@@ -7,15 +7,15 @@ import { useEffect } from 'preact/hooks';
 
 const mod = modTools('starting-cards');
 
-/** The keys of the chosen cards, which the server keeps. */
-const chosen = signal<readonly string[]>([]);
+/** The keys of the chosen cards, which the server keeps. Null until it answers. */
+const chosen = signal<readonly string[] | null>(null);
 const most = () => Math.min(mod.settings.cards, state.rules.maxItems);
 /** The cards that this room deals, in the order of the Bible. */
 const choices = () => allCategories.map((category) => itemGroups(category, 'desktop')
   .map(({ items }) => items.filter(({ giftRate }) => giftRate > 0)).filter((items) => items.length > 0)).filter((groups) => groups.length > 0);
 const chosenHere = () => {
   const cards = new Map(choices().flat(2).map((card) => [cardKey(card), card]));
-  return chosen.value.flatMap((key) => cards.get(key) ?? []).slice(0, most());
+  return (chosen.value ?? []).flatMap((key) => cards.get(key) ?? []).slice(0, most());
 };
 
 const Card = ({ card, press, disabled, show }: { card: ItemDefinition; press: () => void; disabled?: boolean; show: (card: ItemDefinition) => void }) => (
@@ -58,7 +58,7 @@ const Picker = () => {
 };
 
 const CardsButton = () => {
-  useEffect(() => { void mod.playerData().then(({ cards = [] }) => { chosen.value = cards; }); }, []);
+  useEffect(() => { void mod.playerData().then(({ cards = [] }) => { chosen.value ??= cards; }); }, []);
   return (
     <RoomButton action={() => openDialog({ label: mod.text('title'), keepUnderBible: true, content: () => <Picker /> })}>
       {mod.text('button', { count: chosenHere().length })}
