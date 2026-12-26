@@ -1,5 +1,5 @@
 {
-  "$schema": "../data.schema.json",
+  "$schema": "../../schemas/data.schema.json",
   "settings": {
     "deadPlayers": { "name": "Dead players watch others too", "default": false },
     "teammatesOnly": { "name": "In teams, dead players only watch their team", "default": true }

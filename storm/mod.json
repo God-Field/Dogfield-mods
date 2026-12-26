@@ -1,5 +1,5 @@
 {
-  "$schema": "../mod.schema.json",
+  "$schema": "../../schemas/mod.schema.json",
   "name": "Storm",
   "description": "Thunder cards, the Static curse, the guardian Raijin and two modes.",
   "enabled": false

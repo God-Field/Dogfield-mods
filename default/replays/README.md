@@ -18,4 +18,4 @@ Replays are in `replays/` beside the saved state (`DATA_DIR`): one compressed fi
 - `replay.ts` moves through a recording. All waits in a battle are animations, so their playback rate is the speed of the replay, and 0 pauses it.
 - `ReplayList.tsx` and `ReplayPage.tsx` are the pages.
 
-`server/tests/replays.test.mjs`, `modern/tests/replay.test.mjs` and `modern/tests/replays.mjs` test it. The second one watches whole games as every player and compares each moment with what the server knew. Run them after changes to battles.
+`server.test.mjs`, `battles.test.mjs` and `client.browser.mjs` test it. The second one watches whole games as every player and compares each moment with what the server knew. Run them after changes to battles.

@@ -1,5 +1,5 @@
 {
-  "$schema": "../mod.schema.json",
+  "$schema": "../../schemas/mod.schema.json",
   "name": "Comeback",
   "description": "Whoever has little HP left is dealt the better of two cards.",
   "enabled": false

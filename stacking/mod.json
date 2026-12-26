@@ -1,5 +1,5 @@
 {
-  "$schema": "../mod.schema.json",
+  "$schema": "../../schemas/mod.schema.json",
   "name": "Stacking",
   "description": "Lets miracles be played together.",
   "enabled": false

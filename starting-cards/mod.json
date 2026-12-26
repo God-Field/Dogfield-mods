@@ -1,5 +1,5 @@
 {
-  "$schema": "../mod.schema.json",
+  "$schema": "../../schemas/mod.schema.json",
   "name": "Starting cards",
   "description": "Everybody chooses cards to start with, in Training and Hidden Melee. Whoever chooses fewer than usual gets random ones for the rest.",
   "enabled": false

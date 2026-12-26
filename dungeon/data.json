@@ -1,5 +1,5 @@
 {
-  "$schema": "../data.schema.json",
+  "$schema": "../../schemas/data.schema.json",
   "settings": {
     "waves": { "name": "Waves, the last one with the boss", "default": 5, "min": 1, "max": 20 },
     "rest": { "name": "HP restored after a wave", "default": 20, "max": 99 }
