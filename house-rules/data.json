@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/data.schema.json",
+  "$schema": "../../dist/schemas/data.schema.json",
   "settings": {
     "startingHp": { "name": "Starting HP", "default": 40, "min": 1, "max": 999 },
     "maxStats": { "name": "Highest HP, MP and money", "default": 99, "min": 10, "max": 999 },
