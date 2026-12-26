@@ -1,6 +1,5 @@
 /* The menu: Hidden Melee with its colors swapped, and beside it between Training and Royal Duel. */
 :root[data-layout] .mode-card[data-key="open-melee"] { --ground: var(--mint); --ink-tone: var(--brand); --frame-inset: 0px; --frame-width: 4px; }
-:root:not([data-layout="desktop"]) .mode-card[data-key="open-melee"] { box-shadow: inset 0 0 0 5px var(--ink-tone); }
 .mode-card[data-key="training"] { order: -2; }
 .mode-card[data-key="open-melee"] { order: -1; }
 :root:not([data-compact]) .menu:has(> :nth-child(4):last-child) > :is([data-key="training"], [data-key="duel"]) { grid-column: 1 / -1; justify-self: center; }
@@ -12,7 +11,7 @@
   display: flex; flex-direction: column; align-items: center; gap: 10px; height: 100%; padding: 10px 0;
   overflow: hidden auto; scrollbar-color: #bbb transparent; scrollbar-gutter: stable both-edges; scrollbar-width: thin;
 }
-.new-room { flex: none; width: 460px; height: 70px; padding: 0 20px; border: 4px solid var(--line); border-radius: 20px; background: var(--mint); color: var(--brand); font-size: 50px; font-weight: 700; line-height: 62px; }
+.new-room { flex: none; width: 460px; height: 70px; padding: 0 20px; border: 4px solid var(--line); border-radius: 20px; background: var(--mint); color: var(--brand); font-size: 50px; font-weight: 700; line-height: 70px; }
 .new-room::before { inset: -4px; }
 
 .open-room {
@@ -23,8 +22,8 @@
 .open-room[data-state="waiting"] .room-status { background: var(--yellow-whisper); color: #cc9944; }
 .open-room[data-state="closed"] .room-status { background: var(--neutral); color: var(--gray); }
 /* Reaches under the status. */
-.room-name { grid-area: 1 / 1 / auto / -1; padding: 0 6px 0 163px; border-radius: 6px; background: var(--mint); color: var(--brand); font-size: 24px; font-weight: 700; line-height: 30px; text-align: start; }
-.room-gf { justify-self: center; width: 116px; border-radius: 12px; background: var(--mint); color: var(--orange-dark); font-weight: 700; line-height: 24px; }
+.room-name { grid-area: 1 / 1 / auto / -1; padding: 0 6px 0 163px; border-radius: 6px; background: var(--mint); color: var(--brand); font-size: 24px; font-weight: 700; height: 30px; line-height: 32px; text-align: start; }
+.room-gf { justify-self: center; width: 116px; border-radius: 12px; background: var(--mint); color: var(--orange-dark); font-weight: 700; height: 24px; line-height: 27px; }
 .room-gf[data-limited="true"] { width: 154px; }
 .room-gf b { color: var(--pink-light); }
 .room-players { --icon: 28px; display: flex; }
@@ -32,12 +31,6 @@
 .room-players > .dead { opacity: .5; }
 .room-players > i::before { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); content: ""; }
 .room-users { padding: 0 6px; text-align: end; }
-/* The letters of the desktop sit high in their lines. */
-:root[data-layout="desktop"] {
-  & .new-room { line-height: 70px; }
-  & .room-name { height: 30px; line-height: 32px; }
-  & .room-gf { height: 24px; line-height: 27px; }
-}
 /* Upright phones have room for larger rows. */
 :root[data-layout="portrait"] :is(.new-room, .open-room) { zoom: 1.14; }
 .no-rooms { padding-top: 20px; color: var(--brand); font-size: 32px; text-align: center; }
