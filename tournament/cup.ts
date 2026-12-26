@@ -29,6 +29,14 @@ export const championOf = ({ entrants, rounds }: Cup) => {
   return winner === undefined ? undefined : entrants[players[winner]!];
 };
 
+/** Contestants can still win. Whoever is out watches, like those who never played. Nobody has a side before or after the tournament. */
+export function sideOf(cup: Cup | null | undefined, userId: string | null): 'contestants' | 'watchers' | null {
+  if (!cup || !currentRound(cup)) return null;
+  const isIn = cup.entrants.some((entrant, index) => entrant.userId === userId
+    && !cup.rounds.flat().some(({ players, winner }) => winner !== undefined && players.includes(index) && players[winner] !== index));
+  return isIn ? 'contestants' : 'watchers';
+}
+
 /** A match for every two players. When they do not fill the first round, some go on without playing. */
 export function drawCup(entrants: Cup['entrants'], startsAt: number): Cup {
   let size = 1;

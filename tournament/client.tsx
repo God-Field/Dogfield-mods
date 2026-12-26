@@ -4,9 +4,9 @@ import { handleBack } from '#modern/app/navigation.ts';
 import { bibleOpen, dialog } from '#modern/app/store.ts';
 import type { Chat } from '#modern/chat/chat.ts';
 import { BarButton, Button, Fit, Stage, closeDialog, computed, effect, modTools, ms, openDialog, openMode, playSound, room, signal, sounds, untracked, wrap, type ClientMod } from '#modern/mods/api.ts';
-import { callCloudFunction, firestoreDocument, getFirebaseUserId, icons, roomAction, subscribeToFirestoreDocument, toInteropObject } from '#modern/platform.ts';
+import { callCloudFunction, ChatMessage, firestoreDocument, getFirebaseUserId, icons, roomAction, subscribeToFirestoreDocument, toInteropObject } from '#modern/platform.ts';
 import { Lobby } from '#modern/rooms/Lobby.tsx';
-import { championOf, currentRound, waitsForAnother, type Cup, type Match } from './cup.ts';
+import { championOf, currentRound, sideOf, waitsForAnother, type Cup, type Match } from './cup.ts';
 
 const mod = modTools('tournament');
 const MODE = 'tournament';
@@ -25,12 +25,12 @@ effect(() => {
 });
 const cup = signal<Cup | null>(null);
 effect(() => {
-  const id = hub.value;
+  const id = hub.value, current = inTournament.value;
+  const show = (mods: { tournament?: Cup } | null) => { cup.value = mods?.tournament?.rounds ? mods.tournament : null; };
   if (!id) return void (cup.value = null);
-  return subscribeToFirestoreDocument(firestoreDocument.room(MODE, id), (data) => {
-    const saved = (toInteropObject(data.get('mods')) as { tournament?: Cup } | null)?.tournament;
-    cup.value = saved?.rounds ? saved : null;
-  });
+  // That room is on screen, and knows already.
+  if (current?.id === id) return show(current.mods.value);
+  return subscribeToFirestoreDocument(firestoreDocument.room(MODE, id), (data) => show(toInteropObject(data.get('mods')) as { tournament?: Cup } | null));
 });
 
 /** How far the clock of the server is ahead. */
@@ -58,6 +58,30 @@ effect(() => {
     next.log.value = last.log.value.map((entry, index, { length }) => ({ ...entry, id: index - length }));
     next.draft.value = last.draft.value;
     next.isHidden.value = last.isHidden.value;
+    next.group.value = last.group.value;
+    next.toTeam.value = last.toTeam.value;
+  });
+});
+/** Contestants can also talk among themselves, and so can those who watch. */
+const side = computed(() => cup.value && sideOf(cup.value, getFirebaseUserId()));
+effect(() => {
+  const current = inTournament.value?.chat;
+  if (!current) return;
+  const group = side.value ? { label: mod.text(side.value), send: (text: string) => mod.action('whisper', text).catch(() => {}) } : null;
+  untracked(() => {
+    current.group.value = group;
+    current.refreshAudience();
+  });
+});
+effect(() => {
+  if (!side.value) return;
+  // The first answer is the last message, which may be an old one.
+  let last: string | null | undefined;
+  return subscribeToFirestoreDocument(`playerData/${MODE}/${getFirebaseUserId()}`, (data) => {
+    const { message } = (toInteropObject(data) ?? {}) as { message?: { id: string; userId: string; name: string; text: string } };
+    const isNew = last !== undefined && !!message && message.id !== last;
+    last = message?.id ?? null;
+    if (isNew) untracked(() => chat?.receive(new ChatMessage(message.userId, message.text, message.name, true)));
   });
 });
 

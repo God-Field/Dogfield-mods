@@ -1,5 +1,5 @@
 import { startBattle } from '#server/battle/battle.ts';
-import { HttpError } from '#server/errors.ts';
+import { HttpError, requireValue } from '#server/errors.ts';
 import { createRandomId } from '#server/ids.ts';
 import type { ServerMod } from '#server/mods.ts';
 import { RepeatableLuck, type Luck } from '#server/mods/repeatable-luck.ts';
@@ -7,7 +7,7 @@ import { Random } from '#server/random.ts';
 import { ownerOnlyActions } from '#server/rooms/requests.ts';
 import { createTrainingBots } from '#server/rooms/training-bots.ts';
 import type { GameEvent, Room, RoomPayload, StartUser } from '#server/types.ts';
-import { currentRound, drawCup, waitsForAnother, win, type Cup, type GameOfCup } from './cup.ts';
+import { currentRound, drawCup, sideOf, waitsForAnother, win, type Cup, type GameOfCup } from './cup.ts';
 
 const ID = 'tournament';
 const cupOf = (room: Room | null) => { const cup = room?.mods?.[ID] as Cup | undefined; return cup?.rounds && cup; };
@@ -175,6 +175,15 @@ export default {
   },
 
   actions: {
+    /** A message to the own side, wherever they are. Each of them gets it as their own data. */
+    whisper({ rooms, room, mode, member, setup, data: text }) {
+      const hub = gameOf(room) ? rooms.store.get<Room>(rooms.path(mode, gameOf(room)!.hub)) : room, cup = cupOf(hub);
+      const side = sideOf(cup, member.id);
+      requireValue(side, 403);
+      requireValue(typeof text === 'string' && text === text.trim() && text.length > 0 && [...text].length <= setup.rules.maxChatLength);
+      const message = { id: createRandomId(20), userId: member.id, name: member.name, text };
+      for (const { id } of hub!.users) if (sideOf(cup, id) === side) rooms.playerData(ID, id, { message });
+    },
     /** Back to signing up. Whoever was in stays in. */
     again({ room, isOwner }) {
       if (!isOwner || !cupOf(room) || currentRound(cupOf(room)!)) throw new HttpError(403);
