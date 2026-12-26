@@ -12,6 +12,7 @@
 | `storm` | Data and code | An element, a guardian, a category, modes, and lightning that remembers whom it struck. In the interface: a button, a picture in battles, a waiting room, a page of the Bible |
 | `open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
 | `dungeon` | Data and code | A mode for friends on one team against waves of monsters: who plays, players who join later, and a banner in battles |
+| `spectator` | Data and code | Watching a battle through the eyes of its players: another hand in the place of the own one, buttons on names, and settings for the dead |
 | `dark-mode` | Interface | New colors, and a switch in the settings |
 
 `bot-spawner` borrows the picture of the Spiritual Doll. The images in `storm/public/` and `poison/public/` are simple placeholders. To replace one, save the new art under the same name and size.

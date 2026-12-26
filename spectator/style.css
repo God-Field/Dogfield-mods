@@ -1,0 +1,6 @@
+.watch { position: relative; width: fit-content; }
+/* The button lies under the row, whose curses and guardian still explain themselves. */
+.watch > .fighter { pointer-events: none; }
+.watch-button { position: absolute; top: 0; left: 0; width: calc(340 * var(--u)); height: 100%; border-radius: calc(20 * var(--u)) 0 0 calc(20 * var(--u)); }
+.roster[data-stacked="true"] .watch-button { width: calc(220 * var(--u)); }
+.watch[data-watched="true"] > .watch-button { box-shadow: 0 0 0 4px var(--orange); }

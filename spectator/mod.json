@@ -1,0 +1,7 @@
+{
+  "$schema": "../mod.schema.json",
+  "name": "Spectator",
+  "description": "Whoever only watches a battle sees the cards of a player by pressing their name.",
+  "enabled": false,
+  "rooms": "off"
+}
