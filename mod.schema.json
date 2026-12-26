@@ -27,6 +27,10 @@
         "type": "string"
       },
       "description": "IDs of mods that have to load first"
+    },
+    "onlyInOwnModes": {
+      "type": "boolean",
+      "description": "True for a mod that does nothing outside the modes it adds, so that other rooms do not list it"
     }
   }
 }
