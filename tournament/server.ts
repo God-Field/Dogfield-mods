@@ -7,7 +7,7 @@ import { Random } from '#server/random.ts';
 import { ownerOnlyActions } from '#server/rooms/requests.ts';
 import { createTrainingBots } from '#server/rooms/training-bots.ts';
 import type { GameEvent, Room, RoomPayload, StartUser } from '#server/types.ts';
-import { currentRound, drawCup, sideOf, waitsForAnother, win, type Cup, type GameOfCup } from './cup.ts';
+import { currentRound, drawCup, hasPeople, isReady, sideOf, waitingIn, win, type Cup, type GameOfCup } from './cup.ts';
 
 const ID = 'tournament';
 const cupOf = (room: Room | null) => { const cup = room?.mods?.[ID] as Cup | undefined; return cup?.rounds && cup; };
@@ -50,10 +50,15 @@ export default {
     private advanceCup(id: string, room: Room): void {
       const cup = cupOf(room)!, round = currentRound(cup);
       if (!round || room.users.length === 0) return;
-      for (const match of round) {
-        if (match.winner !== undefined || match.isPlaying || Date.now() < match.startsAt || waitsForAnother(cup, round, match)) continue;
+      for (const match of waitingIn(cup)) {
+        const here = match.players.filter((player) => room.users.some(({ id }) => id === cup.entrants[player!].userId));
+        // Bots let people begin the round.
+        const isEarly = here.length > 0 ? here.every((player) => isReady(cup, match, player!))
+          : round.some((other) => hasPeople(cup, other) && (other.isPlaying || other.games > 0));
+        if (!isEarly && Date.now() < match.startsAt) continue;
         match.roomId = this.openGame(id, room, cup, cup.rounds.indexOf(round), round.indexOf(match));
         match.isPlaying = true;
+        delete match.ready;
         this.publish(ID, id, room);
       }
     }
@@ -104,16 +109,15 @@ export default {
       const round = cup.rounds[place.round], match = round[place.match], { settings } = this.variant(ID, hub).setup;
       const survivor = room.game.players.find(({ dead }) => !dead);
       const winner = match.players.findIndex((player) => cup.entrants[player!].name === survivor?.name);
-      const blocked = round.filter((other) => waitsForAnother(cup, round, other));
+      const waiting = waitingIn(cup);
       match.isPlaying = false;
       match.games++;
       if (winner >= 0) match.wins[winner]++;
       const [first, second] = match.wins, isPairOver = !settings[ID].twoWay || match.games % 2 === 0;
       // Otherwise they play again, until somebody has won more.
       if (first !== second && isPairOver) win(cup, place.round, place.match, first > second ? 0 : 1);
-      // Whoever waited for this game, or plays the winner, also gets a moment.
-      const next = [match, cup.rounds[place.round + 1]?.[place.match >> 1], ...round.filter((other) => blocked.includes(other) && !waitsForAnother(cup, round, other))];
-      for (const other of next) if (other) other.startsAt = Date.now() + settings[ID].pause * 1000;
+      // Everybody gets a moment from when their game can begin, which may be after the games of others.
+      for (const next of waitingIn(cup)) if (!waiting.includes(next)) next.startsAt = Date.now() + settings[ID].pause * 1000;
       this.publish(ID, place.hub, hub);
     }
 
@@ -183,6 +187,16 @@ export default {
       requireValue(typeof text === 'string' && text === text.trim() && text.length > 0 && [...text].length <= setup.rules.maxChatLength);
       const message = { id: createRandomId(20), userId: member.id, name: member.name, text };
       for (const { id } of hub!.users) if (sideOf(cup, id) === side) rooms.playerData(ID, id, { message });
+    },
+    /** Whoever does not want to wait for the time. The game begins when everybody in it is ready. */
+    ready({ rooms, room, mode, member }) {
+      const place = gameOf(room), hub = place ? rooms.store.getRoomForUpdate(rooms.path(mode, place.hub)) : room, cup = cupOf(hub);
+      const player = cup?.entrants.findIndex(({ userId }) => userId === member.id) ?? -1;
+      const match = cup && waitingIn(cup).find(({ players }) => players.includes(player));
+      // It may just have begun.
+      if (!match || isReady(cup, match, player)) return;
+      (match.ready ??= []).push(player);
+      if (place) rooms.publish(mode, place.hub, hub!);
     },
     /** Back to signing up. Whoever was in stays in. */
     again({ room, isOwner }) {

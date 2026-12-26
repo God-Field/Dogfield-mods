@@ -6,7 +6,7 @@ import type { Chat } from '#modern/chat/chat.ts';
 import { BarButton, Button, Fit, Stage, closeDialog, computed, effect, modTools, ms, openDialog, openMode, playSound, room, signal, sounds, untracked, wrap, type ClientMod } from '#modern/mods/api.ts';
 import { callCloudFunction, ChatMessage, firestoreDocument, getFirebaseUserId, icons, roomAction, subscribeToFirestoreDocument, toInteropObject } from '#modern/platform.ts';
 import { Lobby } from '#modern/rooms/Lobby.tsx';
-import { championOf, currentRound, sideOf, waitsForAnother, type Cup, type Match } from './cup.ts';
+import { championOf, currentRound, isReady, sideOf, waitingIn, type Cup, type Match } from './cup.ts';
 
 const mod = modTools('tournament');
 const MODE = 'tournament';
@@ -103,6 +103,21 @@ effect(() => { if (isGame.value) Object.defineProperty(inTournament.value, 'isOw
 
 const roundName = (matches: number) => mod.text(({ 1: 'final', 2: 'semiFinals', 4: 'quarterFinals' } as Record<number, string>)[matches] ?? 'firstRound');
 
+/** The next game of this player, while it only waits for its time. */
+const ownWaiting = computed(() => cup.value && waitingIn(cup.value).find((match) => playsIn(cup.value!, match)));
+
+const ReadyButton = ({ class: name = '' }: { class?: string }) => {
+  const all = cup.value, match = ownWaiting.value;
+  if (!all || !match) return null;
+  const own = match.players.find((player) => all.entrants[player!].userId === getFirebaseUserId())!;
+  return (
+    <Button class={`main-action cup-ready ${name}`} disabled={isReady(all, match, own)} action={() => {
+      overAt = 0;
+      return mod.action('ready');
+    }}><Fit>{mod.text('ready')}</Fit></Button>
+  );
+};
+
 /** When the next game starts: the own one, or for whoever has none the first one. */
 const NextGame = ({ all, onlyOwn }: { all: Cup; onlyOwn?: boolean }) => {
   const [now, tick] = useState(Date.now());
@@ -110,13 +125,21 @@ const NextGame = ({ all, onlyOwn }: { all: Cup; onlyOwn?: boolean }) => {
     const timer = setInterval(() => tick(Date.now()), 200);
     return () => clearInterval(timer);
   }, []);
-  const round = currentRound(all) ?? [], open = round.filter(({ winner }) => winner === undefined), own = open.find((match) => playsIn(all, match));
-  if (own?.isPlaying || !own && onlyOwn) return null;
-  if (own && waitsForAnother(all, round, own)) return <div class="cup-panel"><Fit>{mod.text('after')}</Fit><strong><Fit>{mod.text('otherSemiFinal')}</Fit></strong></div>;
-  const starts = (own ? [own] : open.filter((match) => !match.isPlaying && !waitsForAnother(all, round, match))).map(({ startsAt }) => startsAt);
-  if (starts.length === 0) return null;
-  const seconds = Math.max(0, Math.round((Math.min(...starts) - now - ahead) / 1000));
-  return <div class="cup-panel" role="timer"><Fit>{mod.text(own ? 'yourGame' : 'nextGame')}</Fit><strong>{seconds}</strong></div>;
+  const round = currentRound(all) ?? [], waiting = waitingIn(all), own = ownWaiting.value;
+  if (round.some((match) => match.isPlaying && playsIn(all, match)) || onlyOwn && side.value !== 'contestants') return null;
+  if (!own && side.value === 'contestants') {
+    return <div class="cup-panel"><Fit>{mod.text('after')}</Fit><strong><Fit>{mod.text(round.length === 2 ? 'otherSemiFinal' : 'otherGames')}</Fit></strong></div>;
+  }
+  if (waiting.length === 0) return null;
+  const seconds = Math.max(0, Math.round((Math.min(...(own ? [own] : waiting).map(({ startsAt }) => startsAt)) - now - ahead) / 1000));
+  const other = own?.players.find((player) => all.entrants[player!].userId !== getFirebaseUserId());
+  const { userId, name } = all.entrants[other!] ?? {};
+  return (
+    <div class="cup-panel" role="timer">
+      <Fit>{mod.text(own ? 'yourGame' : 'nextGame')}</Fit><strong>{seconds}</strong>
+      {own && userId && <Fit class="cup-other">{mod.text(isReady(all, own, other!) ? 'isReady' : 'waitsFor', { name })}</Fit>}
+    </div>
+  );
 };
 
 const MatchBox = ({ all, match, isFixed }: { all: Cup; match: Match; isFixed?: boolean }) => {
@@ -141,6 +164,7 @@ const Bracket = ({ all, isFixed }: { all: Cup; isFixed?: boolean }) => {
   return (
     <section class="cup" style={{ '--rounds': all.rounds.length }}>
       {champion ? <div class="cup-panel"><Fit>{mod.text('champion')}</Fit><strong><Fit>{champion.name}</Fit></strong></div> : <NextGame all={all} />}
+      {!isFixed && <ReadyButton />}
       {champion && !isFixed && room.value?.isOwner && <Button class="main-action" action={() => mod.action('again')}><Fit>{mod.text('again')}</Fit></Button>}
       {all.rounds.map((round, index) => (
         <div key={round.length} class="cup-round" style={{ '--column': index + 1 }} data-current={round === currentRound(all)}>
@@ -174,7 +198,8 @@ export default {
       return <Original {...props} />;
     }),
     wrap(ResultAction, (Original) => (props) => !isGame.value ? <Original {...props} /> : props.battle.isOver.value && <>
-      <Button class="main-action reset-button" action={() => open(hub.peek()!)}><Fit>{mod.text('bracket')}</Fit></Button>
+      <ReadyButton class="reset-button" />
+      <Button class="main-action reset-button to-hub" action={() => open(hub.peek()!)}><Fit>{mod.text('bracket')}</Fit></Button>
       {cup.value && <NextGame all={cup.value} onlyOwn />}
     </>),
   ],

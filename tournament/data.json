@@ -3,7 +3,7 @@
   "settings": {
     "twoWay": { "name": "Two games with the same luck and switched seats", "default": false },
     "players": { "name": "Bots join until there are this many players", "default": 4, "min": 2, "max": 16 },
-    "pause": { "name": "Seconds between games", "default": 10, "max": 60 }
+    "pause": { "name": "Seconds between games", "default": 30, "max": 60 }
   },
   "modes": {
     "tournament": {

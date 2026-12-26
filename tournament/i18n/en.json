@@ -15,6 +15,10 @@
     "nextGame": "The next game starts in",
     "after": "Your game comes after",
     "otherSemiFinal": "The other semi-final",
+    "otherGames": "The other games",
+    "ready": "Ready",
+    "isReady": "{{name}} is ready",
+    "waitsFor": "Waiting for {{name}}",
     "champion": "Champion",
     "again": "New Tournament"
   },

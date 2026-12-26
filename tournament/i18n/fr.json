@@ -20,6 +20,10 @@
     "nextGame": "La prochaine partie commence dans",
     "after": "Votre partie vient après",
     "otherSemiFinal": "L’autre demi-finale",
+    "otherGames": "Les autres parties",
+    "ready": "Prêt",
+    "isReady": "{{name}} est prêt",
+    "waitsFor": "En attente de {{name}}",
     "champion": "Vainqueur",
     "again": "Nouveau tournoi"
   },

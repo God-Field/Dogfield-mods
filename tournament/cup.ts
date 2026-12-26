@@ -9,6 +9,8 @@ export interface Match {
   isPlaying?: boolean;
   /** When the next game may start, in milliseconds. */
   startsAt: number;
+  /** Entrants who do not want to wait until then. */
+  ready?: number[];
   winner?: 0 | 1;
 }
 export interface Cup {
@@ -19,11 +21,18 @@ export interface Cup {
 /** What the room of a game knows. */
 export interface GameOfCup { hub: string; round: number; match: number }
 
-const hasPeople = ({ entrants }: Cup, { players }: Match) => players.some((player) => player !== null && entrants[player].userId);
+export const hasPeople = ({ entrants }: Cup, { players }: Match) => players.some((player) => player !== null && entrants[player].userId);
 /** The semi-finals are played one after another, so that everybody can watch. Nobody waits for bots. */
 export const waitsForAnother = (cup: Cup, round: readonly Match[], match: Match) => round.length === 2 && hasPeople(cup, match)
   && round.slice(0, round.indexOf(match)).some((other) => other.winner === undefined && hasPeople(cup, other));
 export const currentRound = ({ rounds }: Cup) => rounds.find((round) => round.some(({ winner }) => winner === undefined));
+/** The games that can begin, and only wait for their time. */
+export function waitingIn(cup: Cup): Match[] {
+  const round = currentRound(cup) ?? [];
+  return round.filter((match) => match.winner === undefined && !match.isPlaying && !waitsForAnother(cup, round, match));
+}
+/** Nobody waits for bots. */
+export const isReady = ({ entrants }: Cup, { ready }: Match, player: number) => !entrants[player].userId || !!ready?.includes(player);
 export const championOf = ({ entrants, rounds }: Cup) => {
   const [{ players, winner }] = rounds.at(-1)!;
   return winner === undefined ? undefined : entrants[players[winner]!];
