@@ -1,4 +1,4 @@
 {
-  "strings": {"wave": "Wave {{wave}} / {{waves}}", "boss": "The boss is here"},
+  "strings": {"wave": "Wave {{wave}} / {{waves}}", "boss": "Boss fight!"},
   "private": {"solo": "Join"}
 }

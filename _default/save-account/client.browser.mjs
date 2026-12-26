@@ -33,7 +33,7 @@ test('an account moves to another browser by text or file', async t => {
     const field = other.getByLabel('Saved account'), load = button(other, 'Load', {exact: true});
     await field.fill('{"userName": "Thief", "token": "wrong"}');
     await load.click();
-    await other.getByText('This server does not know this account.').waitFor();
+    await other.getByText('Account not found on this server.').waitFor();
     assert.deepEqual(await identity(other), before, 'a wrong text changes nothing');
     if (way === 'text') await field.fill(text);
     else await other.locator('input[type="file"]').setInputFiles(await file.path());

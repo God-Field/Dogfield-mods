@@ -4,6 +4,6 @@
     "call": "Call lightning",
     "waiting": "{{count}} of {{players}} players",
     "records": "Records",
-    "wins": "Battles won with Storm: {{count}}"
+    "wins": "Storm wins: {{count}}"
   }
 }

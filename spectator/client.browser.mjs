@@ -17,7 +17,7 @@ describe('Spectator', {concurrency: 4}, () => {
     await becomes(() => store.get(path).users.length, 2);
     await press(page, 'Mods (0)');
     await page.locator('[data-mod="spectator"] input').check();
-    await page.getByRole('switch', {name: 'Dead players watch others too'}).check();
+    await page.getByRole('switch', {name: 'Dead players can spectate'}).check();
     await press(page, 'Update');
     await page.getByRole('button', {name: 'Mods (1)'}).waitFor();
     const buttons = page => page.locator('.watch-button').evaluateAll(all => all.map(button => button.getAttribute('aria-label')));

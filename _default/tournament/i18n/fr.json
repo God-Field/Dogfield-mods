@@ -1,10 +1,10 @@
 {
   "strings": {
     "name": "Tournoi",
-    "description": "Un mode pour 16 joueurs au plus : un contre un, et le perdant est éliminé.",
-    "settings.twoWay": "Deux parties avec la même chance et les places échangées",
-    "settings.players": "Des bots complètent jusqu’à ce nombre de joueurs",
-    "settings.pause": "Secondes entre les parties",
+    "description": "Des duels à élimination directe, jusqu’à 16 joueurs. Un combat perdu et c’est fini.",
+    "settings.twoWay": "Chaque match en deux parties, places échangées",
+    "settings.players": "Compléter avec des bots jusqu’à",
+    "settings.pause": "Pause entre les parties (secondes)",
     "final": "Finale",
     "semiFinals": "Demi-finales",
     "quarterFinals": "Quarts de finale",
@@ -15,10 +15,10 @@
     "watchers": "Aux spectateurs",
     "now": "En cours",
     "bracket": "Tableau",
-    "switched": "Même chance, places échangées",
-    "yourGame": "Votre partie commence dans",
-    "nextGame": "La prochaine partie commence dans",
-    "after": "Votre partie vient après",
+    "switched": "Revanche, places échangées",
+    "yourGame": "À vous dans",
+    "nextGame": "Prochaine partie dans",
+    "after": "Vous jouez après",
     "otherSemiFinal": "L’autre demi-finale",
     "otherGames": "Les autres parties",
     "ready": "Prêt",
@@ -29,5 +29,5 @@
   },
   "private": {"solo": "Rejoindre"},
   "modeNames": {"tournament": "Tournoi"},
-  "modeDescriptions": {"tournament": "élimination directe"}
+  "modeDescriptions": {"tournament": "jusqu’à 16 joueurs"}
 }

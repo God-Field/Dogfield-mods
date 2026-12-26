@@ -7,8 +7,8 @@
     "chooseFile": "Choisir un fichier",
     "load": "Charger",
     "savedAccount": "Compte sauvegardé",
-    "keepSecret": "Continuez avec ceci sur un autre appareil. Gardez-le secret : qui l’a peut jouer à votre place.",
-    "replaces": "Ceci remplace le compte de ce navigateur. Sauvegardez-le d’abord si vous voulez le garder.",
-    "unknownAccount": "Ce serveur ne connaît pas ce compte."
+    "keepSecret": "Utilisez ceci pour vous connecter sur un autre appareil. Ne le partagez pas : qui l’a peut jouer à votre place.",
+    "replaces": "Votre compte actuel sera remplacé. Sauvegardez-le d’abord si vous voulez le garder.",
+    "unknownAccount": "Compte introuvable sur ce serveur."
   }
 }

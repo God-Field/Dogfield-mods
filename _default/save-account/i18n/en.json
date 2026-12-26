@@ -7,8 +7,8 @@
     "chooseFile": "Choose file",
     "load": "Load",
     "savedAccount": "Saved account",
-    "keepSecret": "Continue on another device with this. Keep it secret: whoever has it can play as you.",
-    "replaces": "This replaces the account in this browser. Save that one first if you want to keep it.",
-    "unknownAccount": "This server does not know this account."
+    "keepSecret": "Use this to log in on another device. Don't share it, anyone who has it can play as you.",
+    "replaces": "This will replace your current account. Save it first if you want to keep it.",
+    "unknownAccount": "Account not found on this server."
   }
 }

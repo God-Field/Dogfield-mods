@@ -1,9 +1,9 @@
 {
   "strings": {
-    "settings.animations.usual": "Usual",
+    "settings.animations.usual": "Normal",
     "settings.animations.fast": "Fast",
     "settings.animations.fastest": "Fastest",
-    "settings.illness.usual": "Usual",
+    "settings.illness.usual": "Normal",
     "settings.illness.deadly": "Deadly",
     "settings.illness.harmless": "Harmless"
   }

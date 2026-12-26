@@ -1,7 +1,7 @@
 {
   "strings": {
     "name": "Même chance",
-    "description": "Tout le monde reçoit les mêmes cartes dans le même ordre, et a la même chance avec.",
-    "settings.everything": "Aussi la même chance de toucher, etc."
+    "description": "Tout le monde a les mêmes cartes et la même chance.",
+    "settings.everything": "Même chance pour toucher aussi"
   }
 }

@@ -10,8 +10,8 @@ type Chooser = Player & { startingCards?: number[] };
 
 export default {
   settings: {
-    cards: { name: 'Cards to choose', default: 18, min: 1, max: MOST },
-    bots: { name: 'Bots get the cards of whoever starts the battle', default: false },
+    cards: { name: 'Cards to pick', default: 18, min: 1, max: MOST },
+    bots: { name: "Bots copy the host's cards", default: false },
   },
 
   queries: {

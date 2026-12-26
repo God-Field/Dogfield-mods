@@ -7,8 +7,8 @@
     "chooseFile": "Dosya seç",
     "load": "Yükle",
     "savedAccount": "Kayıtlı hesap",
-    "keepSecret": "Bununla başka bir cihazda devam edebilirsin. Gizli tut: buna sahip olan herkes senin yerine oynayabilir.",
-    "replaces": "Bu tarayıcıdaki hesabın yerine geçer. Onu saklamak istiyorsan önce kaydet.",
-    "unknownAccount": "Bu sunucu bu hesabı tanımıyor."
+    "keepSecret": "Başka bir cihazda giriş yapmak için bunu kullan. Kimseyle paylaşma: buna sahip olan herkes senin yerine oynayabilir.",
+    "replaces": "Bu, şu anki hesabının yerine geçer. Saklamak istiyorsan önce kaydet.",
+    "unknownAccount": "Hesap bu sunucuda bulunamadı."
   }
 }

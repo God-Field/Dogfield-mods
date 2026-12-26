@@ -1,13 +1,13 @@
 {
   "$schema": "../../../dist/schemas/data.schema.json",
   "settings": {
-    "twoWay": { "name": "Two games with the same luck and switched seats", "default": false },
-    "players": { "name": "Bots join until there are this many players", "default": 4, "min": 2, "max": 16 },
-    "pause": { "name": "Seconds between games", "default": 30, "max": 60 }
+    "twoWay": { "name": "Play each match twice, seats swapped", "default": false },
+    "players": { "name": "Fill with bots up to", "default": 4, "min": 2, "max": 16 },
+    "pause": { "name": "Break between games (seconds)", "default": 30, "max": 60 }
   },
   "modes": {
     "tournament": {
-      "name": "Tournament", "text": "Knockout", "base": "private",
+      "name": "Tournament", "text": "Up to 16 players", "base": "private",
       "rules": { "minPlayers": 1, "maxPlayers": 16, "maxTeams": 0 }
     }
   }

@@ -28,7 +28,7 @@ describe('Dungeon', {concurrency: 4}, () => {
     await press(page, 'Start Battle');
     const same = message => becomes(async () => { await rest(page); return seen(page); }, real(store.get(path).game, catalog), message);
     for (let wave = 1; wave <= 5; wave++) {
-      await becomes(() => page.evaluate(() => window.banners.at(-1)), wave === 5 ? 'Wave 5 / 5The boss is here' : `Wave ${wave} / 5`);
+      await becomes(() => page.evaluate(() => window.banners.at(-1)), wave === 5 ? 'Wave 5 / 5Boss fight!' : `Wave ${wave} / 5`);
       assert.equal(store.get(path).game.mods.dungeon.wave, wave);
       await same(`wave ${wave}`);
       assert.equal(await page.locator('.fighter').count(), store.get(path).game.players.length, 'the dead of older waves are gone');

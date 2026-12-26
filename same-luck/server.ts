@@ -14,7 +14,7 @@ class SameLuck extends RepeatableLuck {
 }
 
 export default {
-  settings: { everything: { name: 'Also the same luck with hits and so on', default: true } },
+  settings: { everything: { name: 'Same luck for hits too', default: true } },
 
   extendBattle: (Base) => class extends Base {
     override readonly random: Random = new SameLuck(this as Battle);

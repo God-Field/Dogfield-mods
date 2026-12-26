@@ -1,12 +1,12 @@
 {
   "$schema": "../../dist/schemas/data.schema.json",
   "settings": {
-    "waves": { "name": "Waves, the last one with the boss", "default": 5, "min": 1, "max": 20 },
-    "rest": { "name": "HP restored after a wave", "default": 20, "max": 99 }
+    "waves": { "name": "Waves (boss on the last)", "default": 5, "min": 1, "max": 20 },
+    "rest": { "name": "Heal between waves", "default": 20, "max": 99 }
   },
   "modes": {
     "dungeon": {
-      "name": "Dungeon", "text": "Together vs Monsters", "base": "private",
+      "name": "Dungeon", "text": "Co-op vs Monsters", "base": "private",
       "rules": { "minPlayers": 1, "maxPlayers": 8, "maxTeams": 0, "tiebreakValues": [] }
     }
   }

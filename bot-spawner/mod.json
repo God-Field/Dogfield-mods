@@ -1,5 +1,5 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Bot Spawner",
-  "description": "A card that lets a bot join the battle."
+  "description": "Adds a card that calls a bot into the fight."
 }

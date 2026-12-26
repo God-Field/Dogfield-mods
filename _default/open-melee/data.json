@@ -1,6 +1,6 @@
 {
   "$schema": "../../../dist/schemas/data.schema.json",
   "modes": {
-    "open-melee": { "name": "Open Melee", "text": "vs Strangers", "base": "private" }
+    "open-melee": { "name": "Open Melee", "text": "vs Anyone", "base": "private" }
   }
 }

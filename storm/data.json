@@ -1,8 +1,8 @@
 {
   "$schema": "../../dist/schemas/data.schema.json",
   "settings": {
-    "strikeEvery": { "name": "Lightning every … G.F. (0: never)", "default": 0, "max": 20 },
-    "staticDamage": { "name": "Damage added by Static", "default": 2, "max": 20 }
+    "strikeEvery": { "name": "Lightning every … G.F. (0 = off)", "default": 0, "max": 20 },
+    "staticDamage": { "name": "Extra damage from Static", "default": 2, "max": 20 }
   },
   "elements": {
     "thunder": {
@@ -56,7 +56,7 @@
       "name": "Thunderstorm", "text": "Lightning every 4 G.F.", "base": "training", "rules": { "startingHp": 60, "initialItems": 12 }
     },
     "storm-royale": {
-      "name": "Storm Royale", "text": "Ranked, 3 players", "base": "duel",
+      "name": "Storm Royale", "text": "Solo 3 players", "base": "duel",
       "matchmaking": { "players": 3, "botsAfterSeconds": 8, "tiebreakGF": 60 },
       "rules": { "devilPercent": 50, "guardianActionPercent": 40 }
     }

@@ -1,7 +1,7 @@
 {
   "strings": {
     "name": "Cumul",
-    "description": "Permet de jouer des miracles ensemble.",
+    "description": "Jouez plusieurs miracles à la fois.",
     "settings.miracles": "Tous les miracles, pas seulement <Météore>"
   }
 }

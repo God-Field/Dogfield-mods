@@ -1,7 +1,7 @@
 {
   "$schema": "../../dist/schemas/data.schema.json",
   "settings": {
-    "deadPlayers": { "name": "Dead players watch others too", "default": false },
-    "teammatesOnly": { "name": "In teams, dead players only watch their team", "default": true }
+    "deadPlayers": { "name": "Dead players can spectate", "default": false },
+    "teammatesOnly": { "name": "Dead players only see their own team", "default": true }
   }
 }

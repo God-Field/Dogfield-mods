@@ -26,7 +26,7 @@ describe('Storm', {concurrency: 4}, () => {
 
     rooms.playerData('storm', userId(app, path), {wins: 3});
     await openBible(page, 'Records');
-    await page.getByText('Battles won with Storm: 3').waitFor();
+    await page.getByText('Storm wins: 3').waitFor();
     assert.deepEqual(app.errors, []);
   });
   test('a waiting room of its own', async t => {

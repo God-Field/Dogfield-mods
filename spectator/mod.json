@@ -1,5 +1,5 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Spectator",
-  "description": "Whoever only watches a battle sees the cards of a player by pressing their name."
+  "description": "Watching? Tap a name to see that player's cards."
 }

@@ -94,7 +94,7 @@ describe('Tournament', {concurrency: 4}, () => {
       // Also for Ben, who still looks at the end of the last game.
       await page.locator('.battle').waitFor();
       await press(cleo, /Watch$/);
-      await banners(/(Prophet 0 : 1 Ben|Ben 1 : 0 Prophet).*Same luck, switched seats$/);
+      await banners(/(Prophet 0 : 1 Ben|Ben 1 : 0 Prophet).*Rematch, seats swapped$/);
       assert.equal(await cleo.locator('.to-cup').count(), 1);
       end('Ben');
       for (const one of [page, ben, cleo]) await one.locator('.to-hub').click();
@@ -131,7 +131,7 @@ describe('Tournament', {concurrency: 4}, () => {
       await becomes(() => store.get(path).entries?.length, 1);
       assert.deepEqual(await list(), ['tournament', 'stacking']);
       await press(page, 'Start Battle');
-      const panel = page.locator('.cup-panel'), seconds = async () => Number((await panel.innerText()).match(/^Your game starts in\s+(\d+)$/)[1]);
+      const panel = page.locator('.cup-panel'), seconds = async () => Number((await panel.innerText()).match(/^You're up in\s+(\d+)$/)[1]);
       await panel.waitFor();
       const first = await seconds();
       assert.ok(first > 20 && first <= 30, String(first));
@@ -180,7 +180,7 @@ describe('Tournament', {concurrency: 4}, () => {
       Object.assign(room.game, {isOver: true, events: [{action: 'endGame'}], updateCount: room.game.updateCount + 1});
       rooms.finishGame(room, mode);
       rooms.publish(mode, semiFinals()[0].roomId, room);
-      await page.locator('.cup-panel').getByText('Your game starts in').waitFor();
+      await page.locator('.cup-panel').getByText("You're up in").waitFor();
       const other = store.get(path).mods[mode].entrants[semiFinals()[1].players.find(player => store.get(path).mods[mode].entrants[player].name !== 'Prophet')].name;
       await page.locator('.cup-panel').getByText(`Waiting for ${other}`).waitFor();
       rooms.invoke('tournament:ready', other, {mode, roomId});

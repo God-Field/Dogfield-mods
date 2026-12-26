@@ -1,14 +1,14 @@
 {
   "strings": {
     "name": "Orage",
-    "description": "Cartes de foudre, la malédiction Statique et le gardien Raijin.",
-    "settings.strikeEvery": "Foudre tous les … G.F. (0 : jamais)",
-    "settings.staticDamage": "Dégâts ajoutés par Statique",
+    "description": "Des cartes de foudre, une malédiction, un gardien et deux modes de plus.",
+    "settings.strikeEvery": "Foudre tous les … G.F. (0 = jamais)",
+    "settings.staticDamage": "Dégâts en plus avec Statique",
     "strike": "Foudre !",
     "call": "Appeler la foudre",
     "waiting": "{{count}} joueurs sur {{players}}",
     "records": "Exploits",
-    "wins": "Combats gagnés avec Orage : {{count}}"
+    "wins": "Victoires avec Orage : {{count}}"
   },
   "cards": {
     "storm/thunder-rod": "Bâton de tonnerre",

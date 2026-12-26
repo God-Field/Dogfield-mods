@@ -7,8 +7,8 @@
     "chooseFile": "Elegir archivo",
     "load": "Cargar",
     "savedAccount": "Cuenta guardada",
-    "keepSecret": "Sigue con esto en otro dispositivo. Mantenlo en secreto: quien lo tenga puede jugar como tú.",
-    "replaces": "Esto reemplaza la cuenta de este navegador. Guárdala antes si quieres conservarla.",
-    "unknownAccount": "Este servidor no conoce esta cuenta."
+    "keepSecret": "Úsalo para entrar en otro dispositivo. No lo compartas: quien lo tenga puede jugar como tú.",
+    "replaces": "Esto reemplazará tu cuenta actual. Guárdala antes si quieres conservarla.",
+    "unknownAccount": "No se encontró la cuenta en este servidor."
   }
 }

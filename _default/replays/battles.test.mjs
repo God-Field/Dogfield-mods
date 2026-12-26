@@ -171,7 +171,7 @@ test('a replay brings the cards and rules of its mods', async () => {
   assert.equal(rulesOf({animationPercent: undefined}).animationPercent, 100);
   assert.deepEqual(rulesOf({ruleOfAnotherVersion: 1}), replays[0].setup.rules);
   for (const animationPercent of [0, 1e9, null, '1ms']) assert.throws(() => rulesOf({animationPercent}), /damaged/);
-  assert.throws(() => client.readRecording({...replays[0], cards: ['m/other']}), /needs the mods .*: m\./);
+  assert.throws(() => client.readRecording({...replays[0], cards: ['m/other']}), /need the same mods .*: m\./);
 });
 
 test('a replay follows those who join and leave', async () => {
@@ -207,8 +207,8 @@ test('files that are not replays are refused in words', async () => {
   const client = await loadClient('files', (await loadNamed('replays')).content);
   const [replay] = await record([3], 'training');
   for (const [file, message] of [
-    [null, /not a replay/], [[], /not a replay/], [{updates: 1}, /not a replay/], [{...replay, format: 2}, /another version/],
-    [{...replay, mode: 'nowhere'}, /needs the mods/], [{...replay, updates: []}, /damaged/], [{...replay, updates: [{}]}, /damaged/],
+    [null, /not a replay file/], [[], /not a replay file/], [{updates: 1}, /not a replay file/], [{...replay, format: 2}, /different version/],
+    [{...replay, mode: 'nowhere'}, /need the same mods/], [{...replay, updates: []}, /damaged/], [{...replay, updates: [{}]}, /damaged/],
     [{...replay, setup: {mods: [], settings: {}, patches: [], hiddenCards: [], rules: {maxHp: '<img src=x>'}}, cards: []}, /damaged/],
   ]) assert.throws(() => client.readRecording(file), message);
   client.readRecording(replay);

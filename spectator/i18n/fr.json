@@ -1,8 +1,8 @@
 {
   "strings": {
     "name": "Spectateur",
-    "description": "Qui ne fait que regarder un combat voit les cartes d’un joueur en appuyant sur son nom.",
-    "settings.deadPlayers": "Les morts regardent aussi les autres",
-    "settings.teammatesOnly": "En équipes, les morts ne regardent que la leur"
+    "description": "Vous regardez ? Touchez un nom pour voir les cartes de ce joueur.",
+    "settings.deadPlayers": "Les morts peuvent regarder",
+    "settings.teammatesOnly": "Les morts ne voient que leur équipe"
   }
 }

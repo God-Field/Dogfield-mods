@@ -22,7 +22,7 @@ describe('Open Melee', {concurrency: 4}, () => {
     const [[path]] = [...store.roomDocuments()];
 
     const hera = await join('Hera');
-    await becomes(listOf(hera), ["Joinable | Prophet's room | G.F.0 /100 | 1 prophets"]);
+    await becomes(listOf(hera), ["Open | Prophet's room | G.F.0 /100 | 1 prophets"]);
     assert.equal(await hera.locator('.room-players > i').count(), 9);
     await hera.locator('.open-room').click();
     for (const player of [page, hera]) await press(player, 'Solo');

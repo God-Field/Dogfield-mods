@@ -1,7 +1,7 @@
 {
   "strings": {
     "name": "Règles maison",
-    "description": "Change les valeurs d'une bataille.",
+    "description": "Réglez vos HP, la taille de la main, la durée des tours et plus encore.",
     "settings.startingHp": "HP au départ",
     "settings.maxStats": "HP, MP et argent maximum",
     "settings.initialItems": "Objets au départ",

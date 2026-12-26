@@ -1,6 +1,6 @@
 {
   "$schema": "../../../dist/schemas/mod.schema.json",
   "name": "Open Melee",
-  "description": "The mode of the original that is gone: a list of rooms that anybody can join.",
+  "description": "Brings back Open Melee. Join any room, no password needed.",
   "onlyInOwnModes": true
 }

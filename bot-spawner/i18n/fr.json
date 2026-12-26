@@ -1,8 +1,8 @@
 {
   "strings": {
     "name": "Invocateur de bots",
-    "description": "Une carte qui fait entrer un bot dans le combat.",
-    "settings.bots": "Bots qui arrivent par carte"
+    "description": "Ajoute une carte qui appelle un bot en renfort.",
+    "settings.bots": "Bots par carte"
   },
   "cards": {"bot-spawner/bot-spawner": "Invocateur de bots"},
   "abilities": {"bot-spawner/bot-spawner": "Un bot arrive, dans<br>votre équipe si vous en avez une"}

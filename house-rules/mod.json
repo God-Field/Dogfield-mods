@@ -1,5 +1,5 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "House rules",
-  "description": "Changes the numbers of a battle. The owner of a Hidden Melee turns it on and sets them."
+  "description": "Set your own HP, hand size, turn time and more."
 }
