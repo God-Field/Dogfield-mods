@@ -1,6 +1,6 @@
 # Mods
 
-[docs/MODDING.md](../docs/MODDING.md) explains how to make one. Rooms start with the mods in [`default/`](default/README.md), and players can turn on the others.
+[docs/MODDING.md](../docs/MODDING.md) explains how to make one. The mods in [`default/`](default/README.md) are on, and players can turn on the others.
 
 | Example | Made of | Shows |
 | --- | --- | --- |
@@ -13,7 +13,8 @@
 | `open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
 | `dungeon` | Data and code | A mode for friends on one team against waves of monsters: who plays, players who join later, and a banner in battles |
 | `spectator` | Data and code | Watching a battle through the eyes of its players: another hand in the place of the own one, buttons on names, and settings for the dead |
-| `dark-mode` | Interface | New colors, and a switch in the settings |
+| `dark-mode` | Interface | New colors, which players turn on in Settings |
+| `default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |
 
 `bot-spawner` borrows the picture of the Spiritual Doll. The images in `storm/public/` and `poison/public/` are simple placeholders. To replace one, save the new art under the same name and size.
 

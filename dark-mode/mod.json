@@ -1,6 +1,6 @@
 {
   "$schema": "../mod.schema.json",
   "name": "Dark mode",
-  "description": "Dark colors, with a switch in the settings.",
+  "description": "Dark colors.",
   "enabled": false
 }

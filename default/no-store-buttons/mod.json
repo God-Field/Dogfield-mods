@@ -1,0 +1,5 @@
+{
+  "$schema": "../../mod.schema.json",
+  "name": "No store buttons",
+  "description": "Hides the buttons to the App Store and Google Play."
+}

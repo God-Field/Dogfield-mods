@@ -1,5 +1,5 @@
 /* The colors of the interface have names, which modern/src/design/tokens.css lists. */
-:root[data-dark] {
+:root {
   --page: #0c1a16;
   --text: #d8e0dc;
   --slate: #9ab4b4;
@@ -24,7 +24,4 @@
   --team-5-ground: #42301c; --team-6-ground: #1b3c3c;
   --team-7-ground: #40203a; --team-8-ground: #222222;
 }
-:root[data-dark] .backdrop { filter: brightness(.35) saturate(.8); }
-
-.dark-switch { align-self: center; margin-block: 0 30px; }
-:root:not([data-layout="desktop"]) .dark-switch { margin-top: 30px; }
+.backdrop { filter: brightness(.35) saturate(.8); }
