@@ -1,0 +1,22 @@
+{
+  "strings": {
+    "name": "Tournoi",
+    "description": "Un mode pour 16 joueurs au plus : un contre un, et le perdant est éliminé.",
+    "settings.twoWay": "Deux parties avec la même chance et les places échangées",
+    "settings.players": "Des bots complètent jusqu’à ce nombre de joueurs",
+    "settings.pause": "Secondes entre les parties",
+    "final": "Finale",
+    "semiFinals": "Demi-finales",
+    "quarterFinals": "Quarts de finale",
+    "firstRound": "Premier tour",
+    "play": "Jouer",
+    "watch": "Regarder",
+    "bracket": "Tableau",
+    "switched": "Même chance, places échangées",
+    "champion": "Vainqueur",
+    "again": "Nouveau tournoi"
+  },
+  "private": {"solo": "Rejoindre"},
+  "modeNames": {"tournament": "Tournoi"},
+  "modeDescriptions": {"tournament": "élimination directe"}
+}

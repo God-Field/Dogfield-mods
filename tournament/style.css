@@ -1,0 +1,44 @@
+:root[data-layout] .mode-card[data-key="tournament"] { --ground: var(--cream-yellow); --ink-tone: var(--orange-dark); --frame-inset: 0px; --frame-width: 4px; }
+/* Sixteen people need three columns in the corner. */
+:root[data-layout="desktop"] .lobby-start { left: 120px; }
+
+.cup-round { position: relative; min-width: 0; }
+.cup-round > strong { display: block; padding: 0 10px; border-radius: 10px; background: var(--brand); color: var(--mint); font-size: 26px; line-height: 40px; text-align: center; }
+.cup-round[data-current="true"] > strong { background: var(--orange-dark); }
+.cup-match { display: grid; flex: none; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 3px; padding: 3px; border-radius: 12px; background: var(--brand); color: var(--brand); font-size: 20px; font-weight: 700; }
+.cup-match[data-playing="true"] { background: var(--orange); }
+.cup-match[data-bye="true"] { opacity: .6; }
+.cup-player { display: flex; grid-column: 1; align-items: center; gap: 6px; min-width: 0; height: var(--row, 28px); padding: 0 8px; border-radius: 9px; background: var(--mint); }
+.cup-player > .fit { flex: 1; min-width: 0; text-align: start; }
+.cup-player > b { color: var(--orange-dark); }
+.cup-player[data-own="true"] { background: var(--yellow-whisper); }
+.cup-player[data-result="won"] { background: var(--brand); color: var(--mint); }
+.cup-player[data-result="won"] > b { color: var(--orange); }
+.cup-player[data-result="lost"] { opacity: .75; }
+.cup-label { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 70px; color: var(--mint); text-align: center; }
+.cup-champion { padding: 8px 14px; border-radius: 20px; background: var(--orange-dark); color: var(--mint); font-size: 24px; text-align: center; }
+.cup-champion strong { display: block; font-size: 40px; line-height: 48px; }
+
+/* A column for each round, whose matches stand between the two that lead to them. */
+:root:not([data-layout="portrait"]) {
+  & .cup { display: grid; grid-auto-columns: minmax(0, 300px); grid-auto-flow: column; justify-content: center; gap: 24px; height: var(--stage-height, 650px); padding: 15px 30px; }
+  & .cup-round { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+  & .cup-round > div:not(.cup-champion) { display: flex; flex: 1; flex-direction: column; justify-content: space-around; }
+  & .cup-champion { position: absolute; top: 60px; width: 100%; }
+  & .cup .main-action { position: absolute; top: 62%; width: 100%; height: 70px; font-size: 40px; line-height: 62px; }
+}
+:root[data-compact] .cup { --row: calc((var(--stage-height) - 130px) / 16); }
+/* Upright phones have the rounds below each other. */
+:root[data-layout="portrait"] {
+  & .cup { --row: 38px; display: flex; flex-direction: column; gap: 14px; padding: 16px 14px; }
+  & .cup-round:has(.cup-champion) { display: grid; gap: 14px; justify-items: center; order: -1; }
+  & .cup-round > strong { width: 100%; }
+  & .cup-round > div:not(.cup-champion) { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 8px; }
+  & .cup-match { width: 311px; font-size: 26px; }
+  & .cup-champion { width: 480px; }
+  & .cup .main-action { zoom: 1; }
+}
+
+/* Like the banner that starts a battle. */
+.cup-banner { top: 135px; left: 20px; display: grid; align-content: center; width: calc(2 * var(--half) - 40px); height: 150px; padding: 0 10px; border-radius: 25px; background: var(--brand); color: var(--mint); font-size: 40px; line-height: 46px; }
+.cup-banner b { color: var(--orange); }

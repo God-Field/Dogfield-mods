@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "final": "Final",
+    "semiFinals": "Semi-finals",
+    "quarterFinals": "Quarter-finals",
+    "firstRound": "First round",
+    "play": "Play",
+    "watch": "Watch",
+    "bracket": "Bracket",
+    "switched": "Same luck, switched seats",
+    "champion": "Champion",
+    "again": "New Tournament"
+  },
+  "private": { "solo": "Join" }
+}
