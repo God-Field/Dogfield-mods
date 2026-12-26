@@ -24,7 +24,7 @@ function pretendBrowser(content) {
   const define = values => { for (const [key, value] of Object.entries(values)) Object.defineProperty(globalThis, key, {value, configurable: true, writable: true}); };
   define({
     window: globalThis, location: {search: '', reload() { throw new Error('The page would reload'); }}, navigator: {language: 'en', languages: ['en']},
-    matchMedia: () => ({matches: false, ...target}), localStorage: {getItem: key => key === 'godfield.local.identity' ? '{"uid":"me","token":""}' : null, setItem() {}, removeItem() {}}, CSSStyleSheet: class { replaceSync() {} },
+    matchMedia: () => ({matches: false, ...target}), localStorage: {getItem: key => key === 'godfield.local.identity' ? '{"uid":"me","token":""}' : null, setItem() {}, removeItem() {}}, Worker: class { postMessage() {} }, CSSStyleSheet: class { replaceSync() {} },
     document: {body: {animate: () => ({finished: Promise.resolve()})}, documentElement: element(), createElement: element, ...target},
     godfieldLocalServer: true,
     fetch: async path => path.startsWith('/api') ? new Response('{}') : path === '/mods.json' ? new Response(JSON.stringify(content), {headers: {ETag: 'test'}})
