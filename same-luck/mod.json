@@ -1,6 +1,5 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Same luck",
-  "description": "Everybody gets the same cards in the same order, and the same luck with them.",
-  "enabled": false
+  "description": "Everybody gets the same cards in the same order, and the same luck with them."
 }

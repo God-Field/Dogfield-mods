@@ -1,6 +1,5 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Poison",
-  "description": "Poison takes HP each turn until it wears off or an Antidote removes it.",
-  "enabled": false
+  "description": "Poison takes HP each turn until it wears off or an Antidote removes it."
 }

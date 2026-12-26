@@ -2,6 +2,5 @@
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Dungeon",
   "description": "A mode for one to eight friends on one team, against waves of monsters and a boss.",
-  "enabled": false,
   "onlyInOwnModes": true
 }

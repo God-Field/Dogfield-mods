@@ -10,7 +10,7 @@ git clone https://github.com/God-Field/Dogfield-mods mods
 npm run server
 ```
 
-That loads the mods in [`_default/`](_default/README.md), which are on from the start. To load others as well, name all of them: `MODS=replays,tournament,storm npm run server`. The owner of a room then turns those others on, and players add their modes to the menu in Settings. The [modding guide](https://github.com/God-Field/Dogfield/blob/master/docs/MODDING.md) explains all of it, and how to make a mod.
+The mods in [`_default/`](_default/README.md) are on from the start. The owner of a room turns the others on, and players add their modes to the menu in Settings. An own `settings.json` in this folder changes what the settings of mods start with. The [modding guide](https://github.com/God-Field/Dogfield/blob/master/docs/MODDING.md) explains all of it, and how to make a mod.
 
 | Mod | Made of | Shows |
 | --- | --- | --- |
