@@ -3,7 +3,8 @@ import type { Fighter } from '#modern/battle/fighters.ts';
 import { Hand, HandCard } from '#modern/battle/hand.ts';
 import { HandView } from '#modern/battle/HandView.tsx';
 import { FighterRow } from '#modern/battle/RosterView.tsx';
-import { CurseFog, TeamSolo, type ItemSlot } from '#modern/platform.ts';
+import { CurseFog, type ItemSlot } from '#modern/platform.ts';
+import { canWatch } from './rule.ts';
 
 const mod = modTools('spectator');
 
@@ -14,10 +15,9 @@ const currentBattle = computed(() => {
 /** Whose name was pressed. Null is the own view. */
 const choice = signal<{ battle: Battle; id: number | null } | null>(null);
 
-function canWatch({ self }: Battle, fighter: Fighter): boolean {
-  if (!self) return true;
-  const { deadPlayers, teammatesOnly } = mod.settings;
-  return self !== fighter && self.dead.value && deadPlayers && (!teammatesOnly || self.team === TeamSolo || self.team === fighter.team);
+function canPick({ self }: Battle, fighter: Fighter): boolean {
+  const seat = ({ dead, team }: Fighter) => ({ dead: dead.value, team: team.key });
+  return !self || self !== fighter && canWatch(seat(self), seat(fighter), mod.settings);
 }
 
 /** Whose cards are shown. Somebody who never played starts with the first player. */
@@ -26,7 +26,7 @@ const watched = computed<Fighter | null>(() => {
   if (!battle) return null;
   const { all, alive, self } = battle.fighters, id = choice.value?.battle === battle ? choice.value.id : undefined;
   const fighter = id === null ? null : all.find((other) => other.id === id) ?? (self ? null : alive[0]);
-  return fighter && canWatch(battle, fighter) ? fighter : null;
+  return fighter && canPick(battle, fighter) ? fighter : null;
 });
 
 /** The cards of everybody, at the moment that the battle shows. */
@@ -81,7 +81,7 @@ export default {
   views: [
     wrap(FighterRow, (Original) => ({ battle, fighter }) => {
       const isWatched = watched.value === fighter;
-      const canPress = canWatch(battle, fighter) || fighter === battle.self && watched.value !== null;
+      const canPress = canPick(battle, fighter) || fighter === battle.self && watched.value !== null;
       if (!canPress) return <Original battle={battle} fighter={fighter} />;
       return (
         <div class="watch" data-watched={isWatched}>
