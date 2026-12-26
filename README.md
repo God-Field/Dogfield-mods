@@ -1,6 +1,6 @@
 # Mods
 
-[docs/MODDING.md](../docs/MODDING.md) explains how to make one.
+[docs/MODDING.md](../docs/MODDING.md) explains how to make one. Rooms start with the mods in [`default/`](default/README.md), and players can turn on the others.
 
 | Example | Made of | Shows |
 | --- | --- | --- |

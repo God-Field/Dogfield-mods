@@ -1,4 +1,4 @@
-import { Fit, modTools, ms, playSound, sounds, type ClientMod } from '../../modern/src/mods/api';
+import { Fit, modTools, ms, playSound, sounds, type ClientMod } from '#modern/mods/api.ts';
 
 const mod = modTools('dungeon');
 

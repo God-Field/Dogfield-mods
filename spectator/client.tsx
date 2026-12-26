@@ -1,9 +1,9 @@
-import { Button, computed, effect, modTools, playSound, room, signal, sounds, untracked, wrap, type Battle, type ClientMod } from '../../modern/src/mods/api';
-import type { Fighter } from '../../modern/src/battle/fighters';
-import { Hand, HandCard } from '../../modern/src/battle/hand';
-import { HandView } from '../../modern/src/battle/HandView';
-import { FighterRow } from '../../modern/src/battle/RosterView';
-import { CurseFog, TeamSolo, type ItemSlot } from '../../modern/src/platform';
+import { Button, computed, effect, modTools, playSound, room, signal, sounds, untracked, wrap, type Battle, type ClientMod } from '#modern/mods/api.ts';
+import type { Fighter } from '#modern/battle/fighters.ts';
+import { Hand, HandCard } from '#modern/battle/hand.ts';
+import { HandView } from '#modern/battle/HandView.tsx';
+import { FighterRow } from '#modern/battle/RosterView.tsx';
+import { CurseFog, TeamSolo, type ItemSlot } from '#modern/platform.ts';
 
 const mod = modTools('spectator');
 

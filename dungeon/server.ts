@@ -1,5 +1,5 @@
-import type { Battle } from '../../server/battle/battle.ts';
-import type { ServerMod } from '../../server/mods.ts';
+import type { Battle } from '#server/battle/battle.ts';
+import type { ServerMod } from '#server/mods.ts';
 
 const MODE = 'dungeon';
 const HEROES = 1, MONSTERS = 2;

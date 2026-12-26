@@ -1,8 +1,8 @@
-import type { Battle } from '../../server/battle/battle.ts';
-import { areEnemies } from '../../server/battle/targets.ts';
-import { requireValue } from '../../server/errors.ts';
-import type { ServerMod } from '../../server/mods.ts';
-import type { Player } from '../../server/types.ts';
+import type { Battle } from '#server/battle/battle.ts';
+import { areEnemies } from '#server/battle/targets.ts';
+import { requireValue } from '#server/errors.ts';
+import type { ServerMod } from '#server/mods.ts';
+import type { Player } from '#server/types.ts';
 
 const STRIKE_DAMAGE = 10;
 

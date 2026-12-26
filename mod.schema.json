@@ -19,16 +19,7 @@
     },
     "enabled": {
       "type": "boolean",
-      "description": "False leaves it out unless MODS names it"
-    },
-    "rooms": {
-      "enum": [
-        "always",
-        "on",
-        "off"
-      ],
-      "type": "string",
-      "description": "on: everywhere, but the owner of a Hidden Melee can turn it off. off: only where they turn it on. always: everywhere"
+      "description": "False leaves it out unless MODS names it or it is in mods/default"
     },
     "requires": {
       "type": "array",

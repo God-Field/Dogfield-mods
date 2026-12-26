@@ -1,4 +1,4 @@
-import type { ServerMod } from '../../server/mods.ts';
+import type { ServerMod } from '#server/mods.ts';
 
 export default {
   /**

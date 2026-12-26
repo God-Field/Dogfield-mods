@@ -2,6 +2,5 @@
   "$schema": "../mod.schema.json",
   "name": "Dark mode",
   "description": "Dark colors, with a switch in the settings.",
-  "enabled": false,
-  "rooms": "always"
+  "enabled": false
 }

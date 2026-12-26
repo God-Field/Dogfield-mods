@@ -2,6 +2,5 @@
   "$schema": "../mod.schema.json",
   "name": "Stacking",
   "description": "Lets miracles be played together.",
-  "enabled": false,
-  "rooms": "off"
+  "enabled": false
 }

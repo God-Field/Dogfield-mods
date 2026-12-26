@@ -1,7 +1,7 @@
 import { useEffect } from 'preact/hooks';
-import { Button, Fit, TextForm, createRoom, modTools, mode, openDialog, openMode, state, useSignal, userName, type ClientMod } from '../../modern/src/mods/api';
-import { TeamIcon } from '../../modern/src/design/teams';
-import { allTeams } from '../../modern/src/platform';
+import { Button, Fit, TextForm, createRoom, modTools, mode, openDialog, openMode, state, useSignal, userName, type ClientMod } from '#modern/mods/api.ts';
+import { TeamIcon } from '#modern/design/teams.tsx';
+import { allTeams } from '#modern/platform.ts';
 
 const mod = modTools('open-melee');
 const REFRESH_MS = 2000, NAME_LENGTH = 20;

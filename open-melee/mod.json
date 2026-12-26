@@ -2,6 +2,5 @@
   "$schema": "../mod.schema.json",
   "name": "Open Melee",
   "description": "The mode of the original that is gone: a list of rooms that anybody can join.",
-  "enabled": false,
-  "rooms": "always"
+  "enabled": false
 }

@@ -1,6 +1,6 @@
-import { CommandView } from '../../modern/src/battle/CommandViews';
-import { Button, Fit, Stage, after, modTools, mode, ms, playSound, room, sounds, useSignal, wrap, type Battle, type ClientMod } from '../../modern/src/mods/api';
-import { Matching } from '../../modern/src/rooms/Duel';
+import { CommandView } from '#modern/battle/CommandViews.tsx';
+import { Button, Fit, Stage, after, modTools, mode, ms, playSound, room, sounds, useSignal, wrap, type Battle, type ClientMod } from '#modern/mods/api.ts';
+import { Matching } from '#modern/rooms/Duel.tsx';
 import { useEffect } from 'preact/hooks';
 
 const mod = modTools('storm');

@@ -1,6 +1,6 @@
-import type { ItemDefinition } from '../../src/domain/models.ts';
-import type { ServerMod } from '../../server/mods.ts';
-import type { Player } from '../../server/types.ts';
+import type { ItemDefinition } from '#src/domain/models.ts';
+import type { ServerMod } from '#server/mods.ts';
+import type { Player } from '#server/types.ts';
 
 export default {
   settings: { hp: { name: 'Helps below this HP', default: 15, min: 1 } },

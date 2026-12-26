@@ -1,5 +1,5 @@
-import type { RoomService } from '../../server/rooms/service.ts';
-import type { ServerMod } from '../../server/mods.ts';
+import type { RoomService } from '#server/rooms/service.ts';
+import type { ServerMod } from '#server/mods.ts';
 
 const MODE = 'open-melee';
 /** The pages of players tell the server at least this often that they are still there. */

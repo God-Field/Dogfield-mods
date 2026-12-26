@@ -1,5 +1,5 @@
-import { Button, Fit, before, effect, modTools, signal, type ClientMod } from '../../modern/src/mods/api';
-import { LanguageControl } from '../../modern/src/screens/Settings';
+import { Button, Fit, before, effect, modTools, signal, type ClientMod } from '#modern/mods/api.ts';
+import { LanguageControl } from '#modern/screens/Settings.tsx';
 
 const mod = modTools('dark-mode');
 /** Kept in the browser, because it is up to each player. */
