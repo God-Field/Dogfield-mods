@@ -1,0 +1,6 @@
+{
+  "$schema": "../../dist/schemas/mod.schema.json",
+  "name": "Flash 2013",
+  "description": "The cards and rules of the Flash version in 2013: 10 cards at the start, guardians with 20 HP, and a new order every round.",
+  "onlyInOwnModes": true
+}

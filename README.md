@@ -25,6 +25,7 @@ The mods in [`_default/`](_default/README.md) are on from the start. The owner o
 | `dungeon` | Data and code | A mode for friends on one team against waves of monsters: who plays, players who join later, and a banner in battles |
 | `_default/tournament` | Data and code | A mode whose room shows a bracket and opens a room for every game, games with the same luck and switched seats, and a game that opens by itself for its players when both are ready or the time is up, one chat for all of them that can also be limited to contestants or watchers, and a button in the top bar |
 | `spectator` | Data and code | Watching a battle through the eyes of its players: another hand in the place of the own one, buttons on names, and settings for the dead |
+| `flash-2013` | Code | The Flash version of 2013 as modes of its own: its cards, 20 HP for guardians, a new order every round, and a secret turn order that no player can read |
 | `starting-cards` | Code | A page to pick cards on, a choice that the server keeps for each player, and other opening hands |
 | `same-luck` | Code | Replacing the random numbers of a battle, with a secret that no player can read |
 | `dark-mode` | Interface | New colors, which players turn on in Settings |
