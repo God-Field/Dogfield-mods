@@ -54,6 +54,7 @@
   & .mode-card[data-mode="training"] { --ground: var(--brand); --ink-tone: var(--mint); }
   & .mode-card[data-mode="private"] { --ground: var(--mint); --ink-tone: var(--brand); }
   & .mode-card[data-mode="duel"] { background: linear-gradient(#ff99d5, #ffeef8 35%, #ffbbe2); }
+  & .mode-card[data-key="flash-spirit"] { background: linear-gradient(#999999, white 35%, #cccccc); }
 
   /* Names and values */
   & .name-badge {
