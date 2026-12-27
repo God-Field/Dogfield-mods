@@ -30,6 +30,11 @@ function recordGames(rooms: RoomService, replays: ReplayStore): void {
     }
     publish(mode, roomId, room, ...rest);
   };
+  const { store } = rooms, deleteRoom = store.deleteRoom.bind(store);
+  store.deleteRoom = (path) => {
+    replays.discard(path);
+    deleteRoom(path);
+  };
 }
 
 export default {

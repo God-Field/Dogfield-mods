@@ -158,6 +158,11 @@ test('games without a beginning or an end leave nothing behind', async () => {
   assert.equal(replayOf(rooms, game), undefined);
   assert.deepEqual([running(directory), list(rooms, game.userId).replays], [[], []]);
 
+  const { roomId } = startTraining(rooms, 'somebody');
+  assert.equal(running(directory).length, 1);
+  rooms.invoke('leave-room', 'somebody', { mode: 'training', roomId });
+  assert.deepEqual(running(directory), [], 'an abandoned game is forgotten at once');
+
   startTraining(rooms, 'somebody else');
   assert.equal(running(directory).length, 1);
   // The rooms are gone, for example because the mods changed.

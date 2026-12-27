@@ -219,7 +219,8 @@ export class ReplayStore {
     this.prune();
   }
 
-  private discard(path: string): void {
+  /** Forgets a game that nobody will finish. */
+  discard(path: string): void {
     const recording = this.recordings.get(path);
     this.recordings.delete(path);
     if (recording) rmSync(this.runningFile(recording.id), { force: true });
