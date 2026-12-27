@@ -1,5 +1,6 @@
 import type { ItemDefinition } from '#src/domain/models.ts';
 import { engine } from '#server/engine.ts';
+import { areTeammates } from '#server/battle/targets.ts';
 import type { ServerMod } from '#server/mods.ts';
 import type { Attack, Command, Player, Slot } from '#server/types.ts';
 import { cards, patches } from './cards.ts';
@@ -41,7 +42,6 @@ export default {
   extendBattle: (Base) => class extends Base {
     /** What clients have to hear once the event is over that they know the change from. */
     private news: (() => void)[] = [];
-    private pestleDamage = 0;
 
     get state(): State { return ((this.game.mods ??= {})[ID] ??= { hp: {}, ill: {}, waiting: [] }) as State; }
     private share(): void {
@@ -91,19 +91,18 @@ export default {
       this.share();
     }
     override applyDamage(player: Player, amount: number, includePlayerId?: boolean, isDark?: boolean): void {
-      const damage = this.pestleDamage || amount, { guardian } = player;
-      this.pestleDamage = 0;
-      if (!guardian) return super.applyDamage(player, damage, includePlayerId, isDark);
+      const { guardian } = player;
+      if (!guardian) return super.applyDamage(player, amount, includePlayerId, isDark);
       if (isDark) {
         // Darkness kills both.
         delete player.guardian;
-        super.applyDamage(player, damage, includePlayerId, isDark);
+        super.applyDamage(player, amount, includePlayerId, isDark);
         player.guardian = guardian;
         return;
       }
-      const lost = this.hurtGuardian(player, damage);
+      const lost = this.hurtGuardian(player, amount);
       if (lost) this.applyStatChange(player, 'hp', -lost);
-      this.tellDamage(player, damage, lost);
+      this.tellDamage(player, amount, lost);
     }
     /** Debts of MP and money are HP too. */
     override applyStatChange(...[player, stat, amount]: Parameters<InstanceType<typeof Base>['applyStatChange']>): void {
@@ -167,7 +166,9 @@ export default {
       super.refillConsumedSlots(actingPlayer);
     }
     override trySelectCommandItems(player: Player, command: Command, defense: boolean) {
-      return !defense && !command.itemIds?.length && isFull(player) ? null : super.trySelectCommandItems(player, command, defense);
+      const { itemIds = [] } = command, isDiscard = itemIds[0] === 0;
+      if (!defense && (itemIds.length ? isDiscard && player.items.some(({ id, used }) => used && itemIds.includes(id)) : isFull(player))) return null;
+      return super.trySelectCommandItems(player, command, defense);
     }
     override botCommand() {
       const player = this.findPlayer(this.expectedCommandPlayerId);
@@ -181,6 +182,13 @@ export default {
 
     // Cards
 
+    /** Fog hides teammates too, so the chosen one may be another. */
+    override resolvePlayCommand(player: Player, command: Command): void {
+      const target = this.findPlayer(command.targetPlayerId ?? player.id);
+      const isGuess = player.curses?.includes('fog') && target && areTeammates(player, target) && !target.dead;
+      super.resolvePlayCommand(player, isGuess
+        ? { ...command, targetPlayerId: this.random.pick('fogTarget', this.alive.filter((other) => areTeammates(player, other))).id } : command);
+    }
     private isMortar({ modelId }: Slot): boolean { return modelId > 0 && this.getItemDefinition(modelId).ability === 'attractDanger'; }
     /** Nobody can discard the Mortar. */
     override takeSlots(player: Player, slots: Slot[], removePermanently?: boolean): void {
@@ -188,12 +196,28 @@ export default {
       super.takeSlots(player, slots.filter((slot) => !kept.includes(slot)), removePermanently);
       if (kept.length) this.syncPlayer(player);
     }
+    private strikeMortar(player: Player, item: Slot): void {
+      const attack = this.currentAttack, damage = engine.calculateAttackDamage(this.attackDefinitions(attack), attack.atk ?? 0);
+      this.emit('attractDanger', { playerId: player.id, item });
+      super.takeSlots(player, [item], false);
+      this.applyDamage(player, Math.min(MAX_ATK, PESTLE_IN_MORTAR * damage), false);
+      this.completeAttack();
+    }
     override resolveDangerHolder(): boolean {
-      const { atk = 0 } = this.currentAttack;
-      this.pestleDamage = Math.min(MAX_ATK, PESTLE_IN_MORTAR * engine.calculateAttackDamage(this.attackDefinitions(this.currentAttack), atk));
-      const isHeld = super.resolveDangerHolder();
-      this.pestleDamage = 0;
-      return isHeld;
+      const mortars = this.alive.flatMap((player) => player.items.filter((slot) => this.isMortar(slot)).map((slot) => ({ player, slot })));
+      if (!mortars.length) return false;
+      const { player, slot } = this.random.pick('dangerItem', mortars);
+      this.strikeMortar(player, slot);
+      return true;
+    }
+    /** With Mirage the Pestle strikes every enemy, and all of them have to look after their own Mortar. */
+    override resolveAttackTarget(): void {
+      const attack = this.currentAttack, [card, ...added] = this.attackDefinitions(attack);
+      if (card!.ability !== 'danger' || !added.some(({ ability }) => ability === 'attackEveryEnemy')) return super.resolveAttackTarget();
+      const target = this.requirePlayer(attack.targetPlayerId), mortar = target.items.find((slot) => this.isMortar(slot));
+      if (mortar && !target.dead) return this.strikeMortar(target, mortar);
+      this.emit('setTargetPlayer', { playerId: target.id });
+      if (target.dead) this.resolveDefenseCommand(target, {}, false);
     }
     override applyItemEffect(attacker: Player, target: Player, card: ItemDefinition, attack?: Partial<Attack>): boolean | void {
       switch (card.ability) {

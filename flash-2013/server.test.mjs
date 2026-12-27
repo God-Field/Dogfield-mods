@@ -122,6 +122,8 @@ test('weapons can be discarded, and the Mortar cannot', () => {
   deal(player, 'Dangerous Pestle', 'Dangerous Mortar', 'Moon Shell');
   play(player, [0, 1, 2]);
   assert.deepEqual(ids(player), [card('Dangerous Mortar').id, card('Moon Shell').id]);
+  player.items.push({ id: 9, modelId: card('<Song>').id, used: true });
+  assert.throws(() => play(player, [0, 9]), 'used miracles stay');
 });
 
 test('the Mortar makes the Pestle ten times stronger', () => {
@@ -131,6 +133,15 @@ test('the Mortar makes the Pestle ten times stronger', () => {
   play(player, [1]);
   assert.equal(battle.game.events.find(({ action }) => action === 'dealDamage').damage, 300);
   assert.ok(holder.dead);
+});
+
+test('with Mirage the Pestle strikes every enemy, and those with a Mortar harder', () => {
+  const { battle, players: [player, holder, other], deal, play, answer } = begin(['A', 'B', 'C']);
+  deal(player, 'Dangerous Pestle', '<Mirage>');
+  deal(holder, 'Dangerous Mortar');
+  play(player, [1, 2]);
+  answer(other);
+  assert.deepEqual([holder.dead, other.hp, player.hp], [true, 10, 40]);
 });
 
 test('phenomena do what they did', () => {
@@ -161,4 +172,19 @@ test('the Broom leaves the Mortar', () => {
   play(player, [1], { targetPlayerId: target.id });
   answer(target);
   assert.ok(ids(target).includes(card('Dangerous Mortar').id));
+});
+
+test('Fog hides which teammate is chosen', () => {
+  const chosen = new Set();
+  for (let seed = 1; seed <= 12; seed++) {
+    const { battle, players: [player, ...others], deal, play } = begin(['A', 'B', 'C', 'D']);
+    battle.random.seed = seed;
+    for (const other of [player, ...others.slice(0, 2)]) other.team = 1;
+    others[2].team = 2;
+    player.curses = ['fog'];
+    deal(player, 'Moon Drop');
+    play(player, [1], { targetPlayerId: others[0].id });
+    chosen.add(battle.attack.targetPlayerId);
+  }
+  assert.deepEqual([...chosen].sort(), [2, 3]);
 });

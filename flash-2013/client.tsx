@@ -1,3 +1,4 @@
+import { Battle } from '#modern/battle/battle.ts';
 import { Command } from '#modern/battle/command.ts';
 import type { Fighter } from '#modern/battle/fighters.ts';
 import { StatRow } from '#modern/battle/RosterView.tsx';
@@ -21,8 +22,23 @@ const FlashStatus = ({ fighter }: { fighter: Fighter }) => fighter.isHidden || f
   {fighter.guardian.value && <b class="flash-guardian-hp">{battleState.value?.hp?.[fighter.id] ?? 20}</b>}
 </>;
 
-// The server refuses to pray with a full hand.
-const { submit } = Command.prototype;
+// Fog hides teammates too.
+const { fadeFog } = Battle.prototype, load = Battle.prototype['load'];
+const teammates = ({ fighters, self }: Battle) => mod.isOn && self ? fighters.alive.filter((other) => other !== self && !other.isEnemyOf(self)) : [];
+Battle.prototype.fadeFog = function (this: Battle, isFoggy) {
+  for (const teammate of teammates(this)) void this.hide(teammate, isFoggy);
+  return fadeFog.call(this, isFoggy);
+};
+Battle.prototype['load'] = function (this: Battle, game) {
+  load.call(this, game);
+  if (this.fog.value === 'on') for (const teammate of teammates(this)) teammate.fog.value = 'closed';
+};
+
+// The server refuses to discard used miracles, and to pray with a full hand.
+const { submit } = Command.prototype, fits = Command.prototype['fits'];
+Command.prototype['fits'] = function (this: Command, chosen, card) {
+  return !(mod.isOn && card.used.value && chosen[0]?.shown?.ability === 'discard') && fits.call(this, chosen, card);
+};
 Command.prototype.submit = function (this: Command) {
   const { hand } = room.value!.battle.value!, isFull = hand.cards.value.filter(({ model, used }) => model.value && !used.value).length >= HAND;
   if (!mod.isOn || !isFull || this.phase.value !== 'attack' || this.chosen.value.length) return submit.call(this);
