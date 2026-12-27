@@ -1,0 +1,5 @@
+.moon-row { position: relative; width: fit-content; }
+.moon-row[data-fits="false"] .fighter-aim { display: none; }
+.moon-row[data-fits="true"] .fighter[data-dead="true"] :is(.fighter-name-text, .fighter-stat b) { opacity: 1; }
+.moon-aim { position: absolute; top: 0; left: 0; width: calc(340 * var(--u)); height: 100%; border-radius: calc(20 * var(--u)) 0 0 calc(20 * var(--u)); box-shadow: 0 0 0 3px var(--blue); }
+.roster[data-stacked="true"] .moon-aim { width: calc(220 * var(--u)); }

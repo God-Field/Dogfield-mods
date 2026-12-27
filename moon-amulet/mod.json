@@ -1,0 +1,6 @@
+{
+  "$schema": "../../dist/schemas/mod.schema.json",
+  "name": "Moon Amulet",
+  "description": "Adds a card that brings a dead player back. Revive an enemy and you take half their MP and money.",
+  "category": "cards"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../dist/schemas/data.schema.json",
+  "cards": {
+    "moon-amulet": {
+      "name": "Moon Amulet",
+      "text": "HP+{{value}} for the dead, or<br>for you with Heaven",
+      "imageName": "moon-amulet",
+      "category": "sundries",
+      "abilityValue": 10,
+      "price": 30,
+      "giftRate": 1,
+      "effects": { "use": [{ "addHp": "value" }, { "addCurse": "heaven" }] }
+    }
+  }
+}

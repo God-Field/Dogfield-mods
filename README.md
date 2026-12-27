@@ -18,6 +18,7 @@ The mods in [`_default/`](_default/README.md) are on from the start. The owner o
 | `house-rules` | Data | Rules that room owners set, with conditions |
 | `stacking` | Data | Cards that can be played together, and changes to a whole group of cards |
 | `bot-spawner` | Data | A card that lets bots join a battle that is going on |
+| `moon-amulet` | Data and code | A card that brings a dead player back: another target for it, what bots do with it, and buttons on the names of the dead |
 | `comeback` | Code | Changing which cards are dealt |
 | `storm` | Data and code | An element, a guardian, a category, modes, and lightning that remembers whom it struck. In the interface: a button, a picture in battles, a waiting room, a page of the Bible |
 | `_default/open-melee` | Data and code | A mode that the original once had, with a screen of its own: a list of rooms that anybody can join or watch |
