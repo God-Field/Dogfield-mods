@@ -28,7 +28,7 @@ The mods in [`_default/`](_default/README.md) are on from the start. The owner o
 | `starting-cards` | Code | A page to pick cards on, a choice that the server keeps for each player, and other opening hands |
 | `same-luck` | Code | Replacing the random numbers of a battle, with a secret that no player can read |
 | `dark-mode` | Interface | New colors, which players turn on in Settings |
-| `flash-look` | Code | The pictures, sounds and layout of the Flash version, which players turn on in Settings: other pictures and sounds for the whole game, and a hand of another shape |
+| `flash-look` | Interface | The pictures, sounds and layout of the Flash version, which players turn on in Settings: other pictures and sounds for the whole game, and a hand of another shape |
 | `_default/replays` | Code | Recording every game on the server, routes and files of its own, pages with their own bars, and a battle that the mod plays by itself. [More](_default/replays/README.md) |
 | `_default/save-account` | Interface | Buttons and windows in Settings, to go on with an account in another browser. No menu lists the mod, so players cannot turn it off |
 | `_default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |

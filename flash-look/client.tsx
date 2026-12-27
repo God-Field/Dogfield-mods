@@ -6,17 +6,17 @@ import { EffectsView } from '#modern/battle/EffectsView.tsx';
 import type { HandCard, Place } from '#modern/battle/hand.ts';
 import { HandView, Tile, TradeCard } from '#modern/battle/HandView.tsx';
 import { layout } from '#modern/design/layout.ts';
-import { after, Button, computed, effect, modTools, ms, page, paced, signal, sounds, state, wrap, type ClientMod } from '#modern/mods/api.ts';
+import { after, Button, modTools, ms, paced, sounds, state, wrap, type ClientMod } from '#modern/mods/api.ts';
 
 const mod = modTools('flash-look'), images = '/flash/assets/images', game = `${images}/component/game`;
 
 // Pictures
 
-const cards = signal<Record<string, string>>({});
-// Behind the title page everybody has an account, which questions need.
-const canAsk = computed(() => mod.isOn && page.value.name !== 'home');
-effect(() => { if (canAsk.value) void mod.query('pictures').then((answer) => { cards.value = answer; }, () => {}); });
-
+/** The only cards that were drawn again since. The others still have the pictures of the Flash version. */
+const cards: Record<string, string> = {
+  'items/trade/exchange': 'trade/ryougae', 'items/trade/sell': 'trade/uru', 'items/trade/buy': 'trade/kau', 'items/trade/discard': 'fixed/suteru',
+  'items/armor/uranus-ring': 'protector/tennou_no_yubiwa', 'items/miracles/dream': 'magic/genkaku', 'items/guardians/drop': 'assistant/morasu',
+};
 /** What the Flash version calls things whose names have changed. */
 const oldNames: Record<string, string> = { dream: 'illusion', flash: 'glory', darkcloud: 'dark_cloud', wood: 'tree', stone: 'soil', darkness: 'dark' };
 const oldName = (name: string): string => oldNames[name] ?? name;
@@ -27,7 +27,9 @@ const folders: Record<string, string> = {
 const known = /^(fire|water|wood|stone|light|darkness|cold|fever|hell|heaven|fog|dream|flash|darkcloud|mars|mercury|jupiter|saturn|uranus|pluto|neptune|venus|earth|moon)$/;
 function oldPicture(source: string): string {
   const [, folder, name] = /^\/images\/(.+)\/(.+)\.webp$/.exec(source) ?? [];
-  return folder && folders[folder] && known.test(name!) ? `${game}/${folders[folder]}/${oldName(name!)}.png` : cards.value[source] ?? source;
+  const card = cards[`${folder}/${name}`];
+  if (card) return `${images}/card/${card}.png`;
+  return folder && folders[folder] && known.test(name!) ? `${game}/${folders[folder]}/${oldName(name!)}.png` : source;
 }
 const { vnode: previous } = options;
 options.vnode = (vnode) => {

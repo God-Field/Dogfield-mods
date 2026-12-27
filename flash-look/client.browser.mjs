@@ -34,7 +34,7 @@ describe('Flash look', {concurrency: 2}, () => {
     const places = await boxes(page, '.hand > .hand-card[data-filled]');
     for (const [index, box] of places.entries()) for (const next of places.slice(index + 1)) assert.equal(overlap(box, next), false, 'no card covers another');
     assert.ok(await page.locator('.fighter-curse[src*="/flash/"]').count() >= 4);
-    assert.ok(await page.locator('.hand img[src*="/flash/assets/images/card/"]').count() > 5, 'cards have their old pictures');
+    assert.ok(await page.locator('.hand img[src*="/flash/assets/images/card/trade/"]').count() >= 2, 'cards that were drawn again have their old pictures');
     await page.locator('.hand .hand-card-face').nth(3).click();
     await shoot(page, `look-battle-${name}`);
     await page.locator('.command-button').click();
