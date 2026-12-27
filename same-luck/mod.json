@@ -1,5 +1,6 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Same luck",
-  "description": "Everyone gets the same cards and the same luck."
+  "description": "Everyone gets the same cards and the same luck.",
+  "category": "rules"
 }

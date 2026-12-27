@@ -1,5 +1,6 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Storm",
-  "description": "Thunder cards, a new curse, a new guardian and two new modes."
+  "description": "Thunder cards, a new curse, a new guardian and two new modes.",
+  "category": "cards"
 }

@@ -1,5 +1,6 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Comeback",
-  "description": "Better cards when you're low on HP."
+  "description": "Better cards when you're low on HP.",
+  "category": "rules"
 }

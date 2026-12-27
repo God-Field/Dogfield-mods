@@ -1,5 +1,6 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Stacking",
-  "description": "Play several miracles at once."
+  "description": "Play several miracles at once.",
+  "category": "rules"
 }

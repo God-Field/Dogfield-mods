@@ -1,5 +1,6 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Poison",
-  "description": "Adds Poison. It drains HP every turn until it wears off or you use an Antidote."
+  "description": "Adds Poison. It drains HP every turn until it wears off or you use an Antidote.",
+  "category": "cards"
 }

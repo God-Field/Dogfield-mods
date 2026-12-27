@@ -1,5 +1,6 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "House rules",
-  "description": "Set your own HP, hand size, turn time and more."
+  "description": "Set your own HP, hand size, turn time and more.",
+  "category": "rules"
 }

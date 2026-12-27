@@ -1,5 +1,6 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Spectator",
-  "description": "Watching? Tap a name to see that player's cards."
+  "description": "Watching? Tap a name to see that player's cards.",
+  "category": "players"
 }

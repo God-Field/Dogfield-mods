@@ -1,8 +1,0 @@
-{
-  "strings": {
-    "name": "Spectateur",
-    "description": "Vous regardez ? Touchez un nom pour voir les cartes de ce joueur.",
-    "settings.deadPlayers": "Les morts peuvent regarder",
-    "settings.teammatesOnly": "Les morts ne voient que leur équipe"
-  }
-}
