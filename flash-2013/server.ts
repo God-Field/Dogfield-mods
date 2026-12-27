@@ -7,13 +7,13 @@ import { cards, patches } from './cards.ts';
 
 const ID = 'flash-2013', GUARDIAN_HP = 20, HAND = 16, USED_MIRACLES = 6, PESTLE_IN_MORTAR = 10, MAX_ATK = 9999;
 const diseases = ['cold', 'fever', 'hell', 'heaven'];
-const rules = {
+export const rules = {
   initialItems: 10, maxPlayers: 9, tiebreakValues: [], broomItems: 1, soapMiracles: 1,
   guardianActionPercent: 30, guardianLeavePercent: 0,
   // The limits of a hand are below. This only leaves room for both kinds of cards.
   maxItems: 99,
 };
-const cardsOfMode = [`${ID}/*`, 'phenomena/*'];
+export const cardsOfMode = [`${ID}/*`, 'phenomena/*'];
 
 interface State {
   /** The HP of guardians, by the ID of their player. */
