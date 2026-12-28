@@ -87,9 +87,9 @@ const winnersOf = (game: Game, winners: Player[]) => winners.length ? winners : 
 
 export default {
   modes: {
-    [FREE]: { name: 'Flash: Free Fight', text: 'The old rules vs Anyone', base: 'private', cards, rules },
+    [FREE]: { name: 'Free Fight Field', text: 'The old rules vs Anyone', base: 'private', cards, rules },
     [DUEL]: {
-      name: 'Flash: Duel', text: '1 vs 1 for God Coins', base: 'duel', cards, rules: { ...rules, turnSeconds: 60 },
+      name: 'Duel Field', text: '1 vs 1 for God Coins', base: 'duel', cards, rules: { ...rules, turnSeconds: 60 },
       matchmaking: {
         rated: false, waitSeconds: 60,
         canMatch: (joining, [waiting]) => {
@@ -98,7 +98,7 @@ export default {
         },
       },
     },
-    [SPIRIT]: { name: 'Flash: Spirit', text: 'Alone in the caves for God Coins', base: 'duel', cards, rules: { ...rules, turnSeconds: 60 }, matchmaking: { rated: false } },
+    [SPIRIT]: { name: 'Spirit Field', text: 'Alone in the caves for God Coins', base: 'duel', cards, rules: { ...rules, turnSeconds: 60 }, matchmaking: { rated: false } },
   },
 
   queries: {

@@ -12,3 +12,9 @@
 .bubble:has(.flash-cost) .bubble-title { padding-right: 86px; }
 /* Otherwise they give way while the long name of the mode is measured, and cut it off afterwards. */
 .top-bar > .bar-button { flex: none; }
+/* The modes have the names of the original. In the menu a small line above says where they come from. */
+.mode-card[data-key^="flash-"] .mode-name {
+  position: relative; padding-top: 22px; font-size: 54px; line-height: 58px;
+  &::before { position: absolute; inset: 0 0 auto; font-size: 22px; line-height: 26px; content: "Flash"; }
+}
+:root:not([data-layout="desktop"]) .mode-card[data-key^="flash-"] .mode-name { padding-top: 26px; font-size: 58px; line-height: 64px; &::before { font-size: 26px; line-height: 32px; } }

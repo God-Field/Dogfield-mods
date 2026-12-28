@@ -30,7 +30,7 @@ describe('Flash extras', {concurrency: 2}, () => {
       };
       const purse = () => page.locator('.flash-purse').innerText();
 
-      await choose(page, 'Flash: Spirit');
+      await choose(page, 'Spirit Field');
       await page.locator('.flash-cave').nth(4).waitFor();
       assert.equal(await page.getByRole('button', {name: 'Enter', disabled: true}).count(), 4);
       await shot('spirit');
@@ -81,9 +81,9 @@ describe('Flash extras', {concurrency: 2}, () => {
       };
       const melee = await visit(t, window, app, {name: 'Ares'}), other = await visit(t, window, app, {name: 'Hera'});
       await create(melee.page, 'Open Melee');
-      await create(other.page, 'Flash: Free Fight');
+      await create(other.page, /^Free Fight Field/);
       // The rooms of Open Melee are not among them.
-      await choose(page, 'Flash: Free Fight');
+      await choose(page, /^Free Fight Field/);
       await page.locator('.open-room').waitFor();
       assert.deepEqual(await page.locator('.room-name').allInnerTexts(), ["Hera's room"]);
       await shot('rooms');
@@ -99,13 +99,13 @@ describe('Flash extras', {concurrency: 2}, () => {
 
     test(`the Duel (${name})`, async t => {
       const {app, page, shot, check} = await start(t, name, window);
-      await choose(page, 'Flash: Duel');
+      await choose(page, 'Duel Field');
       await page.locator('.flash-count').nth(2).waitFor();
       await shot('duel');
       await press(page, 'Enter');
       await page.locator('.matching').waitFor();
       const other = await visit(t, window, app, {name: 'Hera'});
-      await choose(other.page, 'Flash: Duel');
+      await choose(other.page, 'Duel Field');
       await press(other.page, 'Enter');
       await page.locator('.fighter').nth(1).waitFor();
       assert.match(await page.locator('.roster').innerText(), /Hera/, 'names were no secret');

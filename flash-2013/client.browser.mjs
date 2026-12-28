@@ -8,7 +8,7 @@ describe('Flash 2013', {concurrency: 2}, () => {
     const mods = await load('flash-2013'), app = await open(t, window, {mods, speed: 4}), {page, store} = app;
     const {catalog} = mods.variant('flash-2013').BattleClass.prototype, shell = catalog.find(({name}) => name === 'Heart Shell');
     const sword = catalog.find(({attack, hitRate, ability, giftRate}) => giftRate > 0 && attack === 10 && !hitRate && !ability);
-    await choose(page, 'Flash: Private Free Fight');
+    await choose(page, 'Private Free Fight Field');
     await press(page, 'Chant');
     await page.getByRole('button', {name: 'Start Battle'}).waitFor();
     const [[path]] = [...store.roomDocuments()], room = store.getRoomForUpdate(path);
