@@ -337,6 +337,10 @@
   & .open-rooms { display: block; zoom: calc(1080 / 1024); width: 790px; padding: 5px 28px 5px 262px; scrollbar-gutter: auto; }
   & .open-rooms > .new-room { position: sticky; top: 50px; float: left; width: 220px; height: 160px; margin-left: -242px; padding: 0 6px; font-size: 40px; }
   & .open-rooms > .open-room { margin-bottom: 5px; }
+  & .flash-visitors { top: 6px; left: 788px; right: auto; width: 238px; height: 636px; padding: 0 5px; background: url("/flash/assets/images/component/freefight/user_list.png"); color: white; font-size: 16px;
+    & > b { margin: 0; padding: 0 9px 0 0; background: none; font-weight: 400; line-height: 30px; text-align: right; }
+    & > span { width: 204px; height: 30px; margin: 0; border-radius: 0; background: url("/flash/assets/images/component/user_button_up.png"); color: var(--brand); font-size: 18px; line-height: 30px; }
+  }
 
   /* Royal Duel */
   & .shell:is(:has(.duel, .ranking), [data-view="matching"]) .backdrop { background: url("/flash/assets/images/component/duel/background.jpg") !important; }

@@ -65,7 +65,7 @@ const word = (name: string): string | null => wordFile(`game/effect/${name}.png`
 /** Controls that become a picture with its words. In other languages they keep their text, on the ground that style.css gives them. */
 const buttons: Record<string, string> = {
   '.back': 'offline_button', '.shell:is([data-view="private"], [data-view$="battle"]) .back': 'room/exit_button',
-  '.home-form .text-submit': 'offline/login_button', '.duel .main-action': 'duel/entry_button', '.lobby-shuffle': 'freefight/team_shuffle_button',
+  '.home-form .text-submit': 'offline/login_button', '.duel .main-action': 'duel/entry_button', '.lobby-shuffle': 'freefight/team_shuffle_button', '.open-rooms .new-room': 'freefight/room_create_button',
   '.chat-badge': 'room/chat_toggle', '.chat-line.team .chat-badge': 'room/chat_toggle_selected',
   '.flash-cancel': 'alert_cancel_button', '.offer-choice[data-buying="true"]': 'game/buy/do_button', '.offer-choice[data-buying="false"]': 'game/buy/do_not_button',
   '.flash-users-toggle': 'room/user_list_toggle', '.flash-users-toggle[aria-pressed="true"]': 'room/user_list_toggle_selected',
@@ -83,6 +83,7 @@ effect(() => {
   wordStyle.textContent = !mod.isOn || !wordFile('') ? '' : [
     ...Object.entries(buttons).flatMap(([selector, name]) => Object.entries(looks).map(([look, state]) => rule(selector + state, '> *', `${name}_${look}`))),
     ...Object.entries(labels).map(([selector, name]) => rule(selector, ':is(strong, .fit:only-child)', name)),
+    ':root[data-layout="desktop"] .open-rooms .new-room { border: 0; }',
   ].join('');
 });
 const Digits = ({ kind, value }: { kind: string; value: number }) => <>
