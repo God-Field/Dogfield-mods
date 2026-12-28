@@ -88,10 +88,13 @@ const Spirit = () => <Field name="spirit">{({ caves, cave, coins, spirit }) => <
   })}
 </div>}</Field>;
 
+const kinds = ['weapons', 'armor', 'miracles', 'sundries', 'guardians', 'none', 'fire', 'water', 'wood', 'stone', 'light', 'darkness', 'poverty', 'disease', 'suicide'];
+type Deaths = Record<string, number>;
+
 const Records = () => {
-  const years = useSignal<Record<string, { result: DuelResult; rounds: DuelRound[] }>>({}), chosen = useSignal(String(new Date().getUTCFullYear()));
+  const years = useSignal<Record<string, { result: DuelResult; rounds: DuelRound[]; beat?: Deaths; die?: Deaths }>>({}), chosen = useSignal(String(new Date().getUTCFullYear()));
   useEffect(() => { void mod.playerData().then((account) => { years.value = account.years ?? {}; }); }, []);
-  const { result, rounds } = years.value[chosen.value] ?? { result: { game: 0, win: 0, draw: 0 }, rounds: [] }, { game, win, draw } = result;
+  const { result, rounds, beat = {}, die = {} } = years.value[chosen.value] ?? { result: { game: 0, win: 0, draw: 0 }, rounds: [] }, { game, win, draw } = result;
   return (
     <section class="flash-results">
       <h2>{text('result')}</h2>
@@ -101,7 +104,12 @@ const Records = () => {
         <dt>{text('games')}</dt><dd>{game}</dd><dt>{text('bead')}</dt><dd>{2 * win + draw}</dd><dt>{text('result')}</dt><dd>{scoreOf(result)}</dd>
         <dt>{text('winRate')}</dt><dd>{percent(win, game, 2)}%</dd><dt>{text('drawRate')}</dt><dd>{percent(draw, game, 2)}%</dd>
       </dl>
-      <table>
+      <table class="flash-deaths">
+        <thead><tr><th /><th colSpan={2}>{text('beat')}</th><th colSpan={2}>{text('die')}</th></tr></thead>
+        <tbody>{kinds.map((kind) => <tr key={kind} data-kind={kind}><th>{text(`kind.${kind}`)}</th>
+          {[beat, die].flatMap(({ [kind]: count = 0 }, index) => [<td key={index}>{count}</td>, <td key={`${index}%`}>{percent(count, game, 2)}%</td>])}</tr>)}</tbody>
+      </table>
+      <table class="flash-rounds">
         <thead><tr><th>{text('roundResult')}</th><th>{text('bead')}</th><th>{text('date')}</th></tr></thead>
         <tbody>{rounds.map((round, index) => <tr key={index}><td>{scoreOf(round)}</td><td>{2 * round.win + round.draw}</td><td>{round.date}</td></tr>)}</tbody>
       </table>

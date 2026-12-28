@@ -2,6 +2,7 @@ import { spiritBonuses, spiritCharges, spiritModes, type DuelResult, type DuelRo
 import { flashBookCost } from '#server/flash/book.ts';
 import { flashLotteryInterval } from '#server/flash/lottery.ts';
 import { flashSpiritRecoveryInterval } from '#server/flash/service.ts';
+import { engine } from '#server/engine.ts';
 import { requireValue } from '#server/errors.ts';
 import { createRandomId } from '#server/ids.ts';
 import type { ServerMod } from '#server/mods.ts';
@@ -13,6 +14,8 @@ import { entries } from './book.ts';
 const ID = 'flash-extras', DUEL = 'flash-duel', SPIRIT = 'flash-spirit';
 const START_COINS = 1000, DUEL_COST = 50, DUEL_BONUS = 50, LOTTERY_COINS = 25, ROUND = 15, SPIRIT_ROUND = 100, NEXT_CAVE_SCORE = 10, SHOWN_ROUNDS = 20;
 
+/** Duels that ended with the death of the opponent (`beat`) or the own one (`die`), by cause. */
+interface Year { result: DuelResult; rounds: DuelRound[]; beat?: Record<string, number>; die?: Record<string, number> }
 /** What the server keeps for a player. */
 interface Account {
   coins: number;
@@ -25,7 +28,7 @@ interface Account {
   round: DuelResult;
   /** Whom they met in this round. */
   opponents: string[];
-  years: Record<string, { result: DuelResult; rounds: DuelRound[] }>;
+  years: Record<string, Year>;
   spirit: Record<string, SpiritRecord>;
 }
 /** `rewards` come once the game is over, by the ID of the player. */
@@ -37,6 +40,7 @@ const accountOf = (rooms: RoomService, userId: string) => ({
 }) as Account;
 const save = (rooms: RoomService, userId: string, account: Partial<Account>) => { rooms.playerData(ID, userId, account); };
 const canDuel = ({ coins, hasTicket }: Account) => hasTicket || coins >= DUEL_COST;
+const deathsIn = (game: Game) => ((game.mods ??= {})[ID] ??= {}) as Record<number, string[]>;
 const isOpen = ({ spirit }: Account, cave: number) => {
   const before = spirit[spiritModes[cave - 1]];
   return cave === 0 || !!before && (before.score >= NEXT_CAVE_SCORE || !!before.completed || before.best > 0);
@@ -53,7 +57,7 @@ let service: RoomService;
 /** When somebody last looked at the page of the Duel. */
 const visitors = new Map<string, number>();
 
-function recordDuel(account: Account, isWon: boolean, isDraw: boolean): Partial<Account> {
+function recordDuel(account: Account, isWon: boolean, isDraw: boolean, causes: string[]): Partial<Account> {
   const date = new Date().toISOString().slice(0, 10), { years, round } = account;
   const year = years[date.slice(0, 4)] ??= { result: { game: 0, win: 0, draw: 0 }, rounds: [] };
   for (const result of [round, year.result]) {
@@ -61,6 +65,8 @@ function recordDuel(account: Account, isWon: boolean, isDraw: boolean): Partial<
     if (isDraw) result.draw++;
     else if (isWon) result.win++;
   }
+  const deaths = year[isWon && !isDraw ? 'beat' : 'die'] ??= {};
+  for (const cause of causes) deaths[cause] = (deaths[cause] ?? 0) + 1;
   if (round.game < ROUND) return { years, round };
   year.rounds = [{ ...round, date }, ...year.rounds].slice(0, SHOWN_ROUNDS);
   const score = 2 * round.win + round.draw;
@@ -209,6 +215,44 @@ export default {
       this.isGivenUp = true;
       this.endGameIfWon();
     }
+
+    // What killed whom, for the records.
+
+    private readonly causes = new Map<Player, string[]>();
+    private isIllness = false;
+    /** An attack counts for the kind of its card and for its element. What players do to themselves is neither. */
+    private noteCause(player: Player, isDebt = false): void {
+      const { attack } = this;
+      if (this.causes.has(player)) return;
+      if (this.isIllness || isDebt) this.causes.set(player, [this.isIllness ? 'disease' : 'poverty']);
+      else if (attack && attack.playerId !== player.id) {
+        const element = engine.getAttackElement(this.attackDefinitions(attack))?.key ?? 'none';
+        this.causes.set(player, [this.getItemDefinition(attack.itemModelIds[0]!).category.key, element]);
+      }
+    }
+    private duringIllness<Result>(run: () => Result): Result {
+      const before = this.isIllness;
+      this.isIllness = true;
+      try { return run(); } finally { this.isIllness = before; }
+    }
+    protected override applyTurnDisease(player: Player) { this.duringIllness(() => super.applyTurnDisease(player)); }
+    override applyDisease(...args: Parameters<InstanceType<typeof Base>['applyDisease']>) { return this.duringIllness(() => super.applyDisease(...args)); }
+    override applyStatChange(...args: Parameters<InstanceType<typeof Base>['applyStatChange']>) {
+      const [player, stat] = args, { hp } = player;
+      super.applyStatChange(...args);
+      if (hp > 0 && player.hp <= 0) this.noteCause(player, stat !== 'hp');
+    }
+    /** Darkness kills without taking HP. */
+    override onDamageDealt(...args: Parameters<InstanceType<typeof Base>['onDamageDealt']>) {
+      super.onDamageDealt(...args);
+      if (args[1].hp <= 0) this.noteCause(args[1]);
+    }
+    protected override resolvePlayerDeath(player: Player) {
+      super.resolvePlayerDeath(player);
+      if (player.dead) deathsIn(this.game)[player.id] = this.causes.get(player) ?? ['suicide'];
+      this.causes.delete(player);
+    }
+
     override hasWinningSide() { return this.isGivenUp || super.hasWinningSide(); }
   },
 
@@ -219,7 +263,8 @@ export default {
       const { id, userId } = player, isWon = last.includes(player);
       if (!userId) continue;
       const account = accountOf(rooms, userId), beads = isWon ? share(game.players.length) : 0, coins = isWon ? share(state.bonus) : 0;
-      const record = mode === DUEL ? recordDuel(account, isWon, isWon && last.length > 1) : recordSpirit(account, game.players.length, beads);
+      const isDraw = isWon && last.length > 1;
+      const record = mode === DUEL ? recordDuel(account, isWon, isDraw, deathsIn(game)[isWon && !isDraw ? game.players.find((other) => other !== player)!.id : id] ?? []) : recordSpirit(account, game.players.length, beads);
       save(rooms, userId, { ...record, coins: account.coins + coins, beads: account.beads + beads });
       if (isWon) state.rewards[id] = { coins, beads };
     }

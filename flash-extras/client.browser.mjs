@@ -91,9 +91,13 @@ describe('Flash extras', {concurrency: 2}, () => {
       await page.locator('.flash-ok').click();
       await page.locator('.back').click();
       await page.locator('.flash-count').first().waitFor();
+      const [room] = [...app.store.roomDocuments()].map(([, room]) => room), self = room.game.players.find(({name}) => name === 'Prophet').userId;
+      const [[year, record]] = Object.entries(app.rooms.playerData(ID, self).years);
+      app.rooms.playerData(ID, self, {years: {[year]: {...record, beat: {weapons: 1, fire: 1}}}});
       await press(page, 'Records');
       await page.locator('.flash-results td, .flash-results dl').first().waitFor();
       await becomes(async () => (await page.locator('.flash-results dl').innerText()).includes('1W0D0L'), true);
+      assert.deepEqual(await page.locator('[data-kind="fire"] > *').allInnerTexts(), ['Fire Element', '1', '100.00%', '0', '0.00%']);
       await shot('records');
       check(other);
     });

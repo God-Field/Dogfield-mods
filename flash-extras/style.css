@@ -53,7 +53,21 @@
 .flash-results nav button { width: 120px; height: 40px; background: white; color: #ff0099; font-size: 34px; }
 .flash-results nav button[aria-pressed="true"] { box-shadow: 0 0 0 2px #ff0099; }
 .flash-results > dl { top: 60px; left: 170px; width: 320px; }
-.flash-results > table { top: 60px; right: 20px; border-spacing: 14px 0; text-align: left; }
+.flash-results > .flash-deaths { top: 230px; left: 160px; width: 475px; border-spacing: 0; font-size: 19px; line-height: 25px; text-align: right; }
+.flash-deaths :is(td, th) { padding: 0 2px; }
+.flash-deaths td { width: 25%; }
+.flash-deaths tbody th { text-align: left; white-space: nowrap; }
+.flash-deaths thead th { padding-right: 34px; }
+.flash-deaths thead { background: white; }
+.flash-deaths tr:nth-child(even) { background: white; }
+.flash-deaths tbody tr:nth-child(odd) { background: #ebffeb; }
+.flash-deaths [data-kind="fire"] th { color: #ff6655; }
+.flash-deaths [data-kind="water"] th { color: #6666ff; }
+.flash-deaths [data-kind="wood"] th { color: #ff9900; }
+.flash-deaths [data-kind="stone"] th { color: #5588bb; }
+.flash-deaths [data-kind="light"] th { color: #bbbb00; }
+.flash-deaths [data-kind="darkness"] th { color: #aa55cc; }
+.flash-results > .flash-rounds { top: 60px; right: 20px; border-spacing: 14px 0; text-align: left; }
 .flash-results th { font-weight: 400; }
 
 .flash-book { background: url("/flash/assets/images/component/offline/book/background.png"); color: #333; }

@@ -116,3 +116,33 @@ test('every entry has one place in the book, and only the lost pictures are miss
   assert.deepEqual(pages.flat(2).filter((id) => id !== null).sort((a, b) => a - b), [...entries.keys()]);
   assert.equal(entries.filter(({ image }) => image === null).length, 94);
 });
+
+test('the records count what killed the loser', () => {
+  const card = (battle, name) => battle.catalog.find((item) => item.name === name && item.giftRate > 0).id;
+  /** The first player of a duel acts, and the other one never defends. Tells what killed whom, and what is in the records. */
+  const fight = (user, act) => {
+    const roomId = queue(user);
+    queue(`${user}2`);
+    const room = rooms.store.getRoomForUpdate(rooms.path(DUEL, roomId)), battle = rooms.openRoomBattle(room, DUEL);
+    const player = battle.requirePlayer(room.game.attackTurnPlayerId), other = room.game.players.find((candidate) => candidate !== player);
+    for (const each of room.game.players) Object.assign(each, { hp: 1, mp: 99, cp: 0, items: [], curses: [], guardian: undefined });
+    act({ battle, player, other, play: (names, target = other) => {
+      player.items = names.map((name, index) => ({ id: index + 1, modelId: card(battle, name) }));
+      battle.submitPlayerCommand(player.id, { itemIds: names.map((_, index) => index + 1), targetPlayerId: target.id });
+      if (battle.attack) battle.submitPlayerCommand(battle.expectedCommandPlayerId, { itemIds: [] });
+    } });
+    assert.equal(room.game.isOver, true, user);
+    rooms.finishGame(room, DUEL);
+    rooms.publish(DUEL, roomId, room);
+    const yearOf = ({ userId }) => Object.values(ask(userId, 'state').years)[0];
+    return { player: yearOf(player), other: yearOf(other) };
+  };
+  const weapon = fight('a', ({ play }) => play(['God Sword']));
+  assert.deepEqual([weapon.player.beat, weapon.other.die, weapon.player.die], [{ weapons: 1, none: 1 }, { weapons: 1, none: 1 }, undefined]);
+  assert.deepEqual(fight('b', ({ play }) => play(['<Fireball>'])).other.die, { miracles: 1, fire: 1 });
+  assert.deepEqual(fight('c', ({ other, play }) => { other.hp = 99; play(['Shadow Dart']); }).other.die, { weapons: 1, darkness: 1 });
+  const ill = fight('d', ({ battle, player }) => { player.curses = ['hell']; battle.finishTurn(); });
+  assert.deepEqual([ill.player.die, ill.other.beat], [{ disease: 1 }, { disease: 1 }]);
+  assert.deepEqual(fight('e', ({ battle, other }) => { other.mp = 0; battle.applyStatChange(other, 'cp', -5); battle.finishTurn(); }).other.die, { poverty: 1 });
+  assert.deepEqual(fight('f', ({ player, play }) => play(['God Sword'], player)).player.die, { suicide: 1 });
+});
