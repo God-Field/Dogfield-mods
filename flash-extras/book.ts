@@ -11,7 +11,7 @@ const firstOf = (kind: string) => flashBookEntries.findIndex((entry) => entry.ki
 
 /** Everything that the book can show, in the order of the original. The pictures of 94 old cards are lost. */
 export const entries = flashBookEntries.map(({ id, kind, itemId, text }) => {
-  const [name, ...about] = text.en.replace(/^#(.*)/, '<$1>').split('\n'), position = id - firstOf(kind);
+  const [name, ...about] = text.en.split('\n'), position = id - firstOf(kind);
   const item = itemId === undefined ? undefined : flashItems[itemId]!;
   const image = item ? `${item.type.toLowerCase()}/${item.image}`
     : kind === 'Harm' ? `harm/${harms[position]}` : kind === 'Assistant' ? `assistant/${name.toLowerCase()}`
