@@ -32,8 +32,8 @@ export default {
   cards,
   patches,
   modes: {
-    [ID]: { name: 'Flash 2013', text: 'The old cards and rules', base: 'private', cards: cardsOfMode, rules },
-    [`${ID}-training`]: { name: 'Flash Practice', text: 'The old cards vs bots', base: 'training', cards: cardsOfMode, rules },
+    [`${ID}-training`]: { name: 'Training Field', text: 'The old rules vs Computers', base: 'training', cards: cardsOfMode, rules },
+    [ID]: { name: 'Private Free Fight Field', text: 'The old rules vs Friends', base: 'private', cards: cardsOfMode, rules },
   },
   queries: {
     /** For players who reload the page. The rest comes with events. */

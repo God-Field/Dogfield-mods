@@ -71,15 +71,41 @@ describe('Flash extras', {concurrency: 2}, () => {
       check();
     });
 
+    test(`the Free Fight Field (${name})`, async t => {
+      const {app, page, store, shot, check} = await start(t, name, window);
+      const create = async (page, mode) => {
+        await choose(page, mode);
+        await press(page, 'New Room');
+        await press(page, 'Create');
+        await page.getByRole('button', {name: 'Start Battle'}).waitFor();
+      };
+      const melee = await visit(t, window, app, {name: 'Ares'}), other = await visit(t, window, app, {name: 'Hera'});
+      await create(melee.page, 'Open Melee');
+      await create(other.page, /^Free Fight Field/);
+      // The rooms of Open Melee are not among them.
+      await choose(page, /^Free Fight Field/);
+      await page.locator('.open-room').waitFor();
+      assert.deepEqual(await page.locator('.room-name').allInnerTexts(), ["Hera's room"]);
+      await shot('rooms');
+      await page.locator('.open-room').click();
+      for (const player of [page, other.page]) await press(player, 'Solo');
+      const path = [...store.roomDocuments()].map(([path]) => path).find(path => path.includes('flash-free-fight'));
+      await becomes(() => store.get(path).entries.length, 2);
+      await press(other.page, 'Start Battle');
+      await page.locator('.fighter').nth(1).waitFor();
+      assert.deepEqual(store.get(path).game.players.map(({items}) => items.length), [10, 10]);
+      check(melee, other);
+    });
+
     test(`the Duel (${name})`, async t => {
       const {app, page, shot, check} = await start(t, name, window);
-      await choose(page, 'Flash Duel');
+      await choose(page, 'Duel Field');
       await page.locator('.flash-count').nth(2).waitFor();
       await shot('duel');
       await press(page, 'Enter');
       await page.locator('.matching').waitFor();
       const other = await visit(t, window, app, {name: 'Hera'});
-      await choose(other.page, 'Flash Duel');
+      await choose(other.page, 'Duel Field');
       await press(other.page, 'Enter');
       await page.locator('.fighter').nth(1).waitFor();
       assert.match(await page.locator('.roster').innerText(), /Hera/, 'names were no secret');

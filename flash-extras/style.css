@@ -1,4 +1,5 @@
 .mode-card[data-key="flash-spirit"] { --ground: #eeeeee; --ink-tone: #4d4d4d; }
+:root[data-layout] .mode-card[data-key="flash-free-fight"] { --ground: var(--mint); --ink-tone: var(--brand); --frame-inset: 0px; --frame-width: 4px; }
 
 .flash-field, .flash-results, .flash-book, .flash-message { --cream: #f4ede0; --edge: #888; font-family: "Droid Serif", "Noto Serif", Georgia, serif; }
 :root .shell:has([data-name="duel"], .flash-results) .backdrop { background: #4a2a44 !important; }

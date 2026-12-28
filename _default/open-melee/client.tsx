@@ -44,10 +44,11 @@ const RoomRow = ({ id, name, users, state: status, gf, limit, players, places }:
   </Button>
 );
 
-const Rooms = () => {
+/** Other mods can show the rooms of their own mode with it, which their server.ts lists with `listRooms`. */
+export const Rooms = ({ list = () => mod.query('list') }: { list?: () => Promise<{ rooms: OpenRoom[] }> }) => {
   const rooms = useSignal<OpenRoom[] | null>(null);
   useEffect(() => {
-    const load = () => mod.query('list').then((answer) => { rooms.value = answer.rooms; }, () => {});
+    const load = () => list().then((answer) => { rooms.value = answer.rooms; }, () => {});
     void load();
     const timer = setInterval(load, REFRESH_MS);
     return () => clearInterval(timer);

@@ -4,6 +4,7 @@ import { goBack } from '#modern/app/navigation.ts';
 import { BoardView } from '#modern/battle/BoardView.tsx';
 import { Button, Fit, after, closeDialog, createRoom, modTools, mode, openDialog, openMode, room, state, useSignal, userName, type Battle, type ClientMod } from '#modern/mods/api.ts';
 import type { DuelResult, DuelRound, SpiritRecord } from '#server/flash/accounts.ts';
+import { Rooms } from '../_default/open-melee/client.tsx';
 import { pages } from './pages.ts';
 
 const mod = modTools('flash-extras'), { text } = mod;
@@ -168,6 +169,6 @@ const Reward = ({ battle }: { battle: Battle }) => {
 };
 
 export default {
-  screens: { 'flash-duel': Duel, 'flash-spirit': Spirit, records: Records, book: Book },
+  screens: { 'flash-free-fight': () => <Rooms list={() => mod.query('rooms')} />, 'flash-duel': Duel, 'flash-spirit': Spirit, records: Records, book: Book },
   views: [after(BoardView, Reward)],
 } satisfies ClientMod;

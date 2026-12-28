@@ -8,10 +8,11 @@ import { createRandomId } from '#server/ids.ts';
 import type { ServerMod } from '#server/mods.ts';
 import type { RoomService } from '#server/rooms/service.ts';
 import type { Game, Player, Room } from '#server/types.ts';
+import { listRooms } from '../_default/open-melee/server.ts';
 import { cardsOfMode as cards, rules } from '../flash-2013/server.ts';
 import { entries } from './book.ts';
 
-const ID = 'flash-extras', DUEL = 'flash-duel', SPIRIT = 'flash-spirit';
+const ID = 'flash-extras', DUEL = 'flash-duel', SPIRIT = 'flash-spirit', FREE = 'flash-free-fight';
 const START_COINS = 1000, DUEL_COST = 50, DUEL_BONUS = 50, LOTTERY_COINS = 25, ROUND = 15, SPIRIT_ROUND = 100, NEXT_CAVE_SCORE = 10, SHOWN_ROUNDS = 20;
 
 /** Duels that ended with the death of the opponent (`beat`) or the own one (`die`), by cause. */
@@ -86,8 +87,9 @@ const winnersOf = (game: Game, winners: Player[]) => winners.length ? winners : 
 
 export default {
   modes: {
+    [FREE]: { name: 'Free Fight Field', text: 'The old rules vs Anyone', base: 'private', cards, rules },
     [DUEL]: {
-      name: 'Flash Duel', text: '1 vs 1 for God Coins', base: 'duel', cards, rules: { ...rules, turnSeconds: 60 },
+      name: 'Duel Field', text: '1 vs 1 for God Coins', base: 'duel', cards, rules: { ...rules, turnSeconds: 60 },
       matchmaking: {
         rated: false, waitSeconds: 60,
         canMatch: (joining, [waiting]) => {
@@ -100,6 +102,7 @@ export default {
   },
 
   queries: {
+    rooms: listRooms(FREE),
     state({ rooms, userId }) {
       const now = Date.now(), account = accountOf(rooms, userId), { opponents: _, drawnAt, ...own } = account;
       visitors.set(userId, now);
