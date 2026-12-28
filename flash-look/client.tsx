@@ -1,12 +1,22 @@
-import { options } from 'preact';
+import { options, type ComponentChildren } from 'preact';
+import { useEffect } from 'preact/hooks';
 import type { Battle } from '#modern/battle/battle.ts';
-import { OpeningBanner } from '#modern/battle/BoardView.tsx';
+import { BoardView, OpeningBanner } from '#modern/battle/BoardView.tsx';
 import type { Effect } from '#modern/battle/effects.ts';
 import { EffectsView } from '#modern/battle/EffectsView.tsx';
+import { digits } from '#modern/battle/parts.tsx';
 import type { HandCard, Place } from '#modern/battle/hand.ts';
 import { HandView, Tile, TradeCard } from '#modern/battle/HandView.tsx';
+import { ChatLog } from '#modern/chat/ChatViews.tsx';
 import { layout } from '#modern/design/layout.ts';
-import { after, Button, modTools, ms, paced, sounds, state, wrap, type ClientMod } from '#modern/mods/api.ts';
+import { teamColors } from '#modern/design/teams.tsx';
+import { after, before, Button, effect, Fit, mode, modTools, ms, paced, signal, sounds, state, wrap, type ClientMod } from '#modern/mods/api.ts';
+import { GameModePrivate, GameModeTraining } from '#modern/platform.ts';
+import { Entries } from '#modern/rooms/Lobby.tsx';
+import { PrivateBar, UserList } from '#modern/rooms/PrivateControls.tsx';
+import type { Room } from '#modern/rooms/room.ts';
+import { RoomPage } from '#modern/rooms/RoomPage.tsx';
+import { Home } from '#modern/screens/Home.tsx';
 
 const mod = modTools('flash-look'), images = '/flash/assets/images', game = `${images}/component/game`;
 
@@ -39,10 +49,34 @@ options.vnode = (vnode) => {
 };
 
 /** Words are pictures, which only exist in two languages. */
-const word = (name: string): string | null => {
+const wordFile = (name: string): string | null => {
   const language = state.language.key;
-  return ['en', 'ja'].includes(language) ? `${images}/component_${language}/game/effect/${name}.png` : null;
+  return ['en', 'ja'].includes(language) ? `${images}/component_${language}/${name}` : null;
 };
+const word = (name: string): string | null => wordFile(`game/effect/${name}.png`);
+
+/** Controls that become a picture with its words. In other languages they keep their text, on the ground that style.css gives them. */
+const buttons: Record<string, string> = {
+  '.back': 'offline_button', '.shell:is([data-view="private"], [data-view$="battle"]) .back': 'room/exit_button',
+  '.home-form .text-submit': 'offline/login_button', '.duel .main-action': 'duel/entry_button', '.lobby-shuffle': 'freefight/team_shuffle_button',
+  '.chat-badge': 'room/chat_toggle', '.chat-line.team .chat-badge': 'room/chat_toggle_selected',
+  '.flash-users-toggle': 'room/user_list_toggle', '.flash-users-toggle[aria-pressed="true"]': 'room/user_list_toggle_selected',
+};
+const labels: Record<string, string> = {
+  '.lobby-teams': 'freefight/entry_dialog', '.ending[data-draw="false"] > .ending-banner': 'game/winner/win', '.ending[data-draw="true"] > .ending-banner': 'game/winner/draw',
+};
+const wordStyle = document.head.appendChild(document.createElement('style'));
+effect(() => {
+  const rule = (selector: string, hidden: string, file: string) => {
+    const root = `:root[data-layout="desktop"] ${selector}`;
+    return `${root} { background: url("${wordFile(`${file}.png`)}") 0 0 / 100% 100% !important; } ${root} ${hidden} { visibility: hidden; }\n`;
+  };
+  const looks = { up: '', over: ':hover', down: ':active' };
+  wordStyle.textContent = !mod.isOn || !wordFile('') ? '' : [
+    ...Object.entries(buttons).flatMap(([selector, name]) => Object.entries(looks).map(([look, state]) => rule(selector + state, '> *', `${name}_${look}`))),
+    ...Object.entries(labels).map(([selector, name]) => rule(selector, ':is(strong, .fit:only-child)', name)),
+  ].join('');
+});
 const Digits = ({ kind, value }: { kind: string; value: number }) => <>
   {[...String(value)].map((digit, index) => <img key={index} src={`${game}/effect/${kind}_${digit}.png`} alt={digit} />)}
 </>;
@@ -99,12 +133,62 @@ const PrayCard = ({ battle: { command, hand } }: { battle: Battle }) => layout.v
   : <Button class="flash-pray" aria-label={state.translations.getGameText('pray')} sound={null} disabled={hand.hasWeapon}
     action={() => { if (command.chosen.value[0]) command.toggle(command.chosen.value[0]); }}><img src={`${images}/card/fixed/inoru.png`} alt="" /></Button>;
 
+// The pages around a battle
+
+const isListOpen = signal(true);
+/** The people and the chat have places of their own, not only a line in the bar. */
+const RoomPanels = ({ list, room }: { list: ComponentChildren; room: Room }) => {
+  const isPlaying = room.battle.value !== null, count = room.users.value.length;
+  useEffect(() => { isListOpen.value = !isPlaying; }, [isPlaying]);
+  return <>
+    {isListOpen.value && <section class="flash-users"><b>{countText(count)}</b>{list}</section>}
+    {room.chat && <ChatLog chat={room.chat} />}
+  </>;
+};
+const countText = (count: number) => state.translations.getPrivateText('userCount').replace('{{count}}', String(count));
+const ListToggle = ({ room }: { room: Room }) => <Button class="flash-users-toggle" aria-label={countText(room.users.value.length)} aria-pressed={isListOpen.value}
+  action={() => { isListOpen.value = !isListOpen.value; }}><Fit>{countText(room.users.value.length)}</Fit></Button>;
+
+/** Whoever takes part already has the row of the battle, with what everybody starts with. */
+const EntryRows = ({ room, lobby: { entries } }: Parameters<typeof Entries>[0]) => <div class="fighters">
+  {entries.map((entry) => <div key={entry.userId} class="fighter" data-away={room.isAway(entry.userId)} style={teamColors(entry.team)}><div class="fighter-name wide">
+    <Fit class="fighter-name-text" data-kind="person">{room.nameOf(entry.userId) ?? ''}</Fit>
+    {(['hp', 'mp', 'cp'] as const).map((stat) => <span key={stat} class="fighter-stat" data-stat={stat}>
+      <small>{state.translations.getGameText(stat)}</small>
+      <b style={digits(startOf(stat))}>{startOf(stat)}</b>
+    </span>)}
+  </div></div>)}
+</div>;
+const startOf = (stat: 'hp' | 'mp' | 'cp'): number => ({ hp: state.rules.startingHp, mp: state.rules.startingMp, cp: state.rules.startingCp })[stat];
+
+/** The corner under the players, where private rooms have their chat. */
+const Ground = () => layout.value !== 'desktop' || mode.value?.index === GameModePrivate.index ? null
+  : <section class="flash-ground">{mode.value?.index === GameModeTraining.index && <p>{mod.text('howTo')}</p>}</section>;
+
+/** Whose answer everybody waits for. */
+const Thinking = ({ battle }: { battle: Battle }) => {
+  const { board, command, isOver, self } = battle, cards = board.cards.value;
+  if (layout.value !== 'desktop' || isOver.value || command.phase.value) return null;
+  const side = cards[board.attackSide].length ? board.targetSide : board.attackSide, fighter = board.badges.value[side]?.fighter;
+  return fighter && fighter !== self && !cards[side].length ? <div class="flash-thinking" data-side={side}>{mod.text('thinking')}</div> : null;
+};
+
+const Credits = () => layout.value === 'desktop' ? <div class="flash-credits">
+  <p><b>Guuji</b>Game Design<br />Program<br />Component Image Design<br />Sound Effect</p><p><b>Itou Ami</b>Main Image Design</p>
+</div> : null;
+
 const sound = (name: string) => `/flash/assets/sounds/${name}.mp3`;
 
 export default {
   views: [
     wrap(HandView, (Original) => (props) => layout.value === 'desktop' ? <FlashHand {...props} /> : <Original {...props} />),
     after(TradeCard, PrayCard),
+    before(BoardView, Thinking),
+    after(Home, Credits),
+    after(RoomPage, Ground),
+    after(PrivateBar, ListToggle),
+    wrap(UserList, (Original) => (props) => <RoomPanels list={<Original {...props} />} {...props} />),
+    wrap(Entries, (Original) => (props) => layout.value === 'desktop' ? <EntryRows {...props} /> : <Original {...props} />),
     wrap(EffectsView, (Original) => ({ battle }) => <>
       {battle.effects.playing.value.map((entry) => {
         const old = oldEffect(entry.effect);
