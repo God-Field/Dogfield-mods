@@ -17,7 +17,9 @@ effect(() => {
   battleState.value = null;
   if (!room.value?.battle.value || !mod.isOn) return;
   const { mode, id } = room.value;
-  void mod.query('state', firestoreDocument.room(mode.key, id)).then((answer) => { battleState.value ??= answer; });
+  let isCurrent = true;
+  void mod.query('state', firestoreDocument.room(mode.key, id)).then((answer) => { if (isCurrent) battleState.value ??= answer; }, () => {});
+  return () => { isCurrent = false; };
 });
 
 const FlashStatus = ({ fighter }: { fighter: Fighter }) => fighter.isHidden || fighter.dead.value ? null : <>
