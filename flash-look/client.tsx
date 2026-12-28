@@ -205,7 +205,7 @@ const ListToggle = ({ room }: { room: Room }) => <Button class="flash-users-togg
   action={() => { isListOpen.value = !isListOpen.value; }}><Fit>{countText(room.users.value.length)}</Fit></Button>;
 
 /** Whoever takes part already has the row of the battle, with what everybody starts with. */
-const EntryRows = ({ room, lobby: { entries } }: Parameters<typeof Entries>[0]) => <div class="fighters">
+const EntryRows = ({ room, lobby: { entries } }: Parameters<typeof Entries>[0]) => <div class="fighters" style={{ '--u': `${Math.min(1, 9 / entries.length)}px` }}>
   {entries.map((entry) => <div key={entry.userId} class="fighter" data-away={room.isAway(entry.userId)} style={teamColors(entry.team)}><div class="fighter-name wide">
     <Fit class="fighter-name-text" data-kind="person">{room.nameOf(entry.userId) ?? ''}</Fit>
     {(['hp', 'mp', 'cp'] as const).map((stat) => <span key={stat} class="fighter-stat" data-stat={stat}>

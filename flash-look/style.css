@@ -94,7 +94,7 @@
 .flash-start > img:last-child, .flash-over > img { animation: flash-grows var(--fast) linear backwards; }
 .flash-over { pointer-events: none; animation: vanish .01s var(--message) forwards; }
 .board:has(+ .flash-over) .ending { animation: appear .01s var(--message) backwards; }
-.apocalypse-banner, .opening-banner { background: none !important; color: #ff66aa !important; -webkit-text-stroke: 6px #4a4a4a; paint-order: stroke fill; filter: drop-shadow(2px 3px 2px #0008); }
+:is(.apocalypse-banner, .opening-banner, :root:not([data-layout="desktop"]) .ending-banner) { background: none !important; color: #ff66aa !important; -webkit-text-stroke: 6px #4a4a4a; paint-order: stroke fill; filter: drop-shadow(2px 3px 2px #0008); }
 
 /* Buttons, boxes and counters that came later, in the manner of the old ones */
 .gf, .doom-counter { border: 0 !important; border-radius: 0 !important; background: url("/flash/assets/images/component/game/inning_count.png") center / 100% 100% !important; color: var(--text) !important; font-weight: 400 !important; & b, & > span { color: #dd0077; } }
@@ -113,6 +113,7 @@
   & .bible-category { border-bottom: 2px solid #ddffcc; background: linear-gradient(100deg, #7cc0b8, #3fa095); color: #20403a; font-weight: 400; &::after { content: none; } &[aria-current] { background: linear-gradient(100deg, #eeffff, #aaffff); color: #6a7a60; } }
 }
 .matching, .ranking { background: #d60a80; }
+:is(.cup-match, .cup-player, .cup-round > strong, .cup-panel, .cup-banner, .cup-overview) { border-radius: 0 !important; font-weight: 400; }
 .name-badge {
   --team-0-ground: url("/flash/assets/images/component/game/commander/single.png") 0 0 / 100% 100%; --team-1-ground: url("/flash/assets/images/component/game/commander/team1.png") 0 0 / 100% 100%; --team-2-ground: url("/flash/assets/images/component/game/commander/team2.png") 0 0 / 100% 100%;
   border-radius: 0 !important; box-shadow: none !important; font-weight: 400;
@@ -257,7 +258,7 @@
   & .team-button:disabled, & :is(.lobby, .training) .shaded:disabled { opacity: .5; &::before { content: none; } }
   & .lobby-shuffle { top: 107px; left: 350px; width: 140px; height: 80px; border-width: 2px; font-size: 24px; line-height: 76px; }
   & .main-action { font-weight: 400; }
-  & .lobby-start, & .training > .main-action { position: absolute; top: 297px; left: 170px; width: 210px; height: 60px; border-width: 3px; font-size: 32px; line-height: 54px; }
+  & .lobby .lobby-start, & .training > .main-action { position: absolute; top: 297px; left: 170px; width: 210px; height: 60px; border-width: 3px; font-size: 32px; line-height: 54px; }
   & .training > .main-action { top: 185px; left: 131px; }
   & .training-count { position: absolute; top: 55px; left: 86px; width: 300px; height: 60px; border: 2px solid #888888; border-radius: 0; background: #f4ede0; color: var(--brand); font-size: 32px; font-weight: 400; line-height: 56px; }
   & :is(.lobby, .training) > .room-buttons { position: absolute; top: 102px; left: 510px; flex-flow: column; justify-content: start; gap: 8px; width: 150px; max-height: 270px; }
@@ -265,7 +266,7 @@
   & .room-buttons > * { flex: 0 1 60px; width: 150px; min-height: 28px; margin: 0 !important; border: 2px solid; border-color: #ffeecc #bb7733 #bb7733 #ffeecc; border-radius: 0; background: linear-gradient(#ffe8b0, #ffb055); color: var(--text); font-size: 20px; font-weight: 400; &::after { content: none; } }
   & .tiebreak-button { padding-top: 2px; line-height: 26px; & .gf { flex: none; width: 110px; height: 24px; margin: 0; font-size: 18px; line-height: 24px; } }
   & .tiebreak-option .gf { background: none !important; & :is(b, span) { color: white; } }
-  & .lobby .fighters { --u: 1px; position: absolute; top: 0; left: 670px; }
+  & .lobby .fighters { position: absolute; top: 0; left: 670px; }
   & .fighter[data-away="true"] { opacity: .4; }
 
   & .flash-users { position: absolute; z-index: 2; top: 390px; left: 3px; width: 238px; height: 320px; background: url("/flash/assets/images/component/room/user_list.png"); color: white; font-size: 16px;
@@ -290,6 +291,15 @@
   & .flash-ground > u { position: absolute; bottom: 14px; left: 27px; color: var(--brand); font-size: 17px; cursor: help; }
   & .flash-elements { --icon: 20px; --icon-column: 33px; position: absolute; z-index: 5; right: 347px; bottom: 10px; display: none; padding: 10px; border: 2px solid #888888; border-radius: 3px; background: #ddffcc; color: var(--text); & .bible-explanations { width: 640px; margin: 0; } }
   & .flash-ground > u:hover + .flash-elements { display: block; }
+
+  /* A mode without teams, and the bracket of the Tournament: it is above the chat, and its button beside the small Back */
+  & .lobby .lobby-teams:not(:has(.lobby-side ~ .lobby-side)) { border: 4px solid; border-color: #4aa58c #00483a #00483a #4aa58c; background: #007a60 !important; & .lobby-side :is(strong, .fit) { opacity: 1; } }
+  & .stage .cup { --stage-height: 690px; zoom: .76; }
+  & .shell:has(.stage .cup) .flash-users { top: 506px; height: 202px; & .room-users { height: 160px; } }
+  & .shell[data-view$="battle"]:not(:has(.ending)) .to-cup { margin-right: 88px; }
+  & .dialog-host > .cup-overview { width: 1000px; height: auto; background: #0a8066; & strong { padding: 0 10px; font-size: 24px; line-height: 40px; text-align: center; } }
+  & .dialog-host:has(.cup-overview) + .flash-cancel { display: none; }
+  & .cup-banner { top: 110px; height: 180px; }
 
   /* Royal Duel */
   & .shell:is(:has(.duel, .ranking), [data-view="matching"]) .backdrop { background: url("/flash/assets/images/component/duel/background.jpg") !important; }
