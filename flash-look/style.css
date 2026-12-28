@@ -224,6 +224,7 @@
     & > .mode-about { left: 420px; width: 400px; overflow: hidden; font-size: 20px; text-align: left; white-space: nowrap; text-overflow: ellipsis; }
     &::after { inset: 10px auto auto 825px; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; font-size: 20px; line-height: 60px; content: "Free"; }
   }
+  & .mode-card[data-key^="flash-"] > .mode-name { position: absolute; padding-top: 15px; font-size: 24px; line-height: 33px; &::before { font-size: 13px; line-height: 18px; } }
   & .mode-card:hover { --look: url("/flash/assets/images/component/offline/entrance/freefight_button_over.png"); }
   & .mode-card[data-mode="training"] { --ground: var(--brand); --ink-tone: var(--mint); --look: url("/flash/assets/images/component/offline/entrance/training_button_up.png"); &:hover { --look: url("/flash/assets/images/component/offline/entrance/training_button_over.png"); } }
   & .mode-card[data-mode="private"] { --ground: var(--mint); --ink-tone: var(--brand); }
