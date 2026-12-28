@@ -5,3 +5,8 @@
 }
 .flash-waiting { top: calc(9 * var(--u)); left: calc(6 * var(--u)); width: calc(22 * var(--u)); height: calc(22 * var(--u)); background: url("/flash/assets/images/component/game/status/single_ready.png") 0 0 / 100% 100%; }
 .roster[data-stacked="true"] .flash-guardian-hp { top: calc(40 * var(--u)); left: calc(244 * var(--u)); }
+.flash-cost {
+  top: -26px; left: 120px; display: flex; align-items: center; justify-content: space-between; width: 80px; height: 19px; padding: 0 5px;
+  background: #9494f0; color: white; font-size: 16px; line-height: 19px; & small { font-size: 12px; }
+}
+.bubble:has(.flash-cost) .bubble-title { padding-right: 86px; }
