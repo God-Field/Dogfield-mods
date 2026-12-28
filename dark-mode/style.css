@@ -108,6 +108,11 @@
   /* Praying has the color of the other things to press. */
   #app [style*="background: rgb(0, 136, 136)"], #app [style*="background: #008888"] { background: var(--green-fill) !important; color: #ffffff !important; }
   #app .bubble { box-shadow: 0 0 0 1px var(--edge); }
+  /* The numbers of the Apocalypse lie on a window of the same color. */
+  #app .gf:not(.none) { background: var(--raised); outline: 2px solid var(--brand); outline-offset: -2px; }
+  /* A closed card. */
+  #app .flap { background: #46587a; }
+  #app .flap::after { border-color: #c9d4e4; }
   /* The time that is gone stays visible. */
   #app .gauge:has(> i) { border-radius: 0 5px 5px 0; background: var(--surface); }
   #app .gauge > i:not([data-alarm="true"]) { background: #b8c4d6; }
