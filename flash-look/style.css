@@ -386,6 +386,12 @@
   & .ending .name-badge { flex: none; margin-left: 10px; }
   & .replay-actions { top: 14px; left: 295px; width: 348px; }
   & :is(.reset-button, .rating-button) { top: 316px; left: 400px; width: 230px; height: 50px; border-width: 3px; font-size: 28px; line-height: 44px; }
+  /* Drawn after a screenshot, because the picture of this button is lost. */
+  & .reset-button:not(.cup-ready, .to-hub) {
+    top: 327px; left: 545px; width: 100px; height: 50px; border-width: 2px 3px 3px 2px; border-color: #fdf0d0 #b98a58 #a56c38 #fdf0d0; background: linear-gradient(#fdebb9, #fdac5b);
+    & > * { opacity: 0; }
+    &::after { position: absolute; inset: 0; border: 0; background: none; color: #444444; font-size: 48px; line-height: 49px; text-shadow: -1px -1px #858585, 1px 2px 3px #0009; content: "OK" / ""; }
+  }
 
   /* The players */
   & .roster { left: 670px; width: 350px; }
