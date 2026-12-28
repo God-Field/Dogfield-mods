@@ -1,5 +1,8 @@
 import { options, type ComponentChildren } from 'preact';
-import { useEffect } from 'preact/hooks';
+import { useEffect, useLayoutEffect } from 'preact/hooks';
+import { goBack } from '#modern/app/navigation.ts';
+import { DialogHost } from '#modern/app/Shell.tsx';
+import { dialog } from '#modern/app/store.ts';
 import type { Battle } from '#modern/battle/battle.ts';
 import { BoardView, OpeningBanner } from '#modern/battle/BoardView.tsx';
 import type { Effect } from '#modern/battle/effects.ts';
@@ -60,6 +63,7 @@ const buttons: Record<string, string> = {
   '.back': 'offline_button', '.shell:is([data-view="private"], [data-view$="battle"]) .back': 'room/exit_button',
   '.home-form .text-submit': 'offline/login_button', '.duel .main-action': 'duel/entry_button', '.lobby-shuffle': 'freefight/team_shuffle_button',
   '.chat-badge': 'room/chat_toggle', '.chat-line.team .chat-badge': 'room/chat_toggle_selected',
+  '.flash-cancel': 'alert_cancel_button',
   '.flash-users-toggle': 'room/user_list_toggle', '.flash-users-toggle[aria-pressed="true"]': 'room/user_list_toggle_selected',
 };
 const labels: Record<string, string> = {
@@ -173,6 +177,15 @@ const Thinking = ({ battle }: { battle: Battle }) => {
   return fighter && fighter !== self && !cards[side].length ? <div class="flash-thinking" data-side={side}>{mod.text('thinking')}</div> : null;
 };
 
+/** Every window had a button to close it, and showed what is chosen. */
+const Cancel = () => {
+  useLayoutEffect(() => {
+    const chosen = document.querySelector('.count-picker') ? parseInt(document.querySelector('.training-count')?.textContent ?? '') : document.querySelector('.tiebreak-button .gf')?.textContent;
+    for (const option of document.querySelectorAll('.count-option, .tiebreak-option')) option.setAttribute('aria-pressed', String(option.textContent === String(chosen)));
+  }, [dialog.value]);
+  return layout.value === 'desktop' && dialog.value ? <Button class="flash-cancel" aria-label={mod.text('cancel')} sound={null} action={goBack}><Fit>{mod.text('cancel')}</Fit></Button> : null;
+};
+
 const Credits = () => layout.value === 'desktop' ? <div class="flash-credits">
   <p><b>Guuji</b>Game Design<br />Program<br />Component Image Design<br />Sound Effect</p><p><b>Itou Ami</b>Main Image Design</p>
 </div> : null;
@@ -187,6 +200,7 @@ export default {
     after(Home, Credits),
     after(RoomPage, Ground),
     after(PrivateBar, ListToggle),
+    after(DialogHost, Cancel),
     wrap(UserList, (Original) => (props) => <RoomPanels list={<Original {...props} />} {...props} />),
     wrap(Entries, (Original) => (props) => layout.value === 'desktop' ? <EntryRows {...props} /> : <Original {...props} />),
     wrap(EffectsView, (Original) => ({ battle }) => <>
