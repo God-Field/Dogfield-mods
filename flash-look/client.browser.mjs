@@ -52,6 +52,12 @@ describe('Flash look', {concurrency: 2}, () => {
     assert.equal(await page.locator('.home-logo').isVisible(), !isDesktop, 'the picture of the desktop has a logo of its own');
     await shoot(page, `look-home-${name}`);
     await page.locator('input:visible').first().press('Enter');
+    if (isDesktop) {
+      await press(page, /Hidden Melee/);
+      await shoot(page, 'look-password');
+      await page.locator('.flash-cancel').click();
+      await becomes(() => page.locator('.password-form, .flash-cancel').count(), 0, 'the window closes');
+    }
     await enterRoom(app, 'private');
     const other = await visit(t, window, app, {name: 'Hera'});
     await press(other.page, /Hidden Melee/);

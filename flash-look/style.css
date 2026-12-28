@@ -14,6 +14,9 @@
 .bubble { background: url("/flash/assets/images/component/game/card.png") 0 0 / 100% 100%; }
 .bubble :is(.bubble-title, .bubble-body) { background: none; }
 .bubble-title::after { content: none; }
+.bubble-price { top: 3px; left: 158px; width: 40px; height: 40px; padding: 0 5px 0 3px; box-shadow: none; font-size: 20px !important; line-height: 40px; text-align: right; & .fit::first-letter { float: left; font-size: 14px; } }
+.bubble-cost { top: -26px; left: 120px; display: flex; justify-content: space-between; width: 80px; height: 19px; padding: 0 5px; border-radius: 0; background: #9494f0; color: white; & .fit:first-child { flex: none; font-size: 12px; } }
+.bubble:has(.bubble-cost) .bubble-title { padding-right: 86px; }
 
 /* Pictures of words and numbers in the place of the effects */
 .flash-effect {
@@ -98,6 +101,45 @@
   & .mode-card[data-mode="duel"] { --look: url("/flash/assets/images/component/offline/entrance/duel_button_up.png"); &:hover { --look: url("/flash/assets/images/component/offline/entrance/duel_button_over.png"); } }
   & .mode-card[data-key="flash-spirit"] { --look: url("/flash/assets/images/component/offline/entrance/spirit_button_up.png"); &:hover { --look: url("/flash/assets/images/component/offline/entrance/spirit_button_over.png"); } }
   & .mode-card:is([data-key="flash-duel"], [data-key="flash-spirit"])::after { background: url("/flash/assets/images/component/coin/god_coin_icon.png") center no-repeat var(--ink-tone); content: ""; }
+
+  /* The windows: green ones to fill in, pale ones that ask something. Their second button is .flash-cancel, which is not inside them. */
+  & .dialog-host { background: rgb(0 0 0 / 50%); }
+  & .dialog-host > *, & .mod-settings { border: 10px solid; border-image: url("/flash/assets/images/component/freefight/room_create_dialog.png") 10 fill; border-radius: 0; background: none; color: white; font-weight: 400; }
+  & .dialog-host > :not(.mod-settings) { --window: 400px; position: relative; width: 400px; height: var(--window); min-height: 0; padding: 0; }
+  & .dialog-host > :is(.room-dialog, .abandon-dialog, .delete-account) { --window: 200px; display: block; width: 350px; border-image-source: url("/flash/assets/images/component/alert.png"); color: var(--text); text-align: center; }
+  & .dialog-host > .password-form { --window: 200px; width: 300px; border-image-source: url("/flash/assets/images/component/freefight/room_password_dialog.png"); }
+  & .dialog-host > .count-picker { --window: 220px; }
+  & .dialog-host > .tiebreak-picker { --window: 280px; }
+  & .dialog-host strong { display: block; margin: 0; padding: 25px 25px 0; font-size: 22px; font-weight: 400; line-height: 30px; }
+  & .dialog-host :is(.count-picker, .tiebreak-picker) strong { text-align: left; }
+  & .dialog-host :is(.room-dialog-action, .settings-action, .abandon-dialog > button, .text-submit), & .flash-cancel {
+    position: absolute; bottom: 25px; left: calc(50% - 135px); width: 120px; height: 30px; margin: 0; padding: 0 6px; border: 0; border-radius: 0; background: linear-gradient(#ffeebb, #ffaa55); color: var(--text); font-size: 20px; font-weight: 400; line-height: 30px;
+    &::after { content: none; } &:hover { filter: brightness(1.08); }
+  }
+  & .password-form .text-submit { background: url("/flash/assets/images/component/alert_ok_button_up.png") !important; & > * { opacity: 0; } }
+  & .password-form .text-field { width: 200px; margin: 20px 40px; gap: 4px; }
+  & .password-form .text-field input { height: 30px; border: 0; border-radius: 0; background: url("/flash/assets/images/component/freefight/room_password_input.png"); color: var(--text); font-size: 18px; }
+  & .password-form .text-caption { color: white; font-size: 20px; font-weight: 400; }
+  & .dialog-host > .abandon-dialog, & .dialog-host:has(.abandon-dialog) + .flash-cancel { --window: 100px !important; }
+  & .abandon-dialog > button { left: 10px !important; width: 180px !important; }
+  & .flash-cancel { z-index: 3; top: calc(50% + var(--window) / 2 - 65px); bottom: auto; left: calc(50% + 15px); }
+  & .dialog-host:has(.count-picker) + .flash-cancel { --window: 220px; left: calc(50% - 60px); }
+  & .dialog-host:has(.tiebreak-picker) + .flash-cancel { --window: 280px; left: calc(50% - 60px); }
+  & .dialog-host:has(.room-dialog, .abandon-dialog, .delete-account, .password-form) + .flash-cancel { --window: 200px; }
+  & .dialog-host:has(.abandon-dialog) + .flash-cancel { left: calc(50% + 40px); }
+  & .dialog-host:has(.lock) + .flash-cancel { left: calc(50% - 60px); background: url("/flash/assets/images/component/alert_ok_button_up.png") !important; & > * { opacity: 0; } }
+  & .dialog-host:is([hidden], :has(.mod-settings)) + .flash-cancel { display: none; }
+  /* Round and square boxes to tick. The room already loads the picture of a chosen one, which is otherwise missing when the window opens. */
+  & :is(.training-count, .tiebreak-button)::after { position: absolute; width: 0; height: 0; border: 0; background: url("/flash/assets/images/component/radio_button_selected_up.png"); content: ""; }
+  & :is(.count-options, .tiebreak-options) { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 12px 20px; }
+  & :is(.count-option, .tiebreak-option) { height: 55px; padding: 0; border-radius: 0; background: url("/flash/assets/images/component/radio_button_up.png") center top no-repeat; color: white; font-size: 20px; font-weight: 400; &[aria-pressed="true"] { background-image: url("/flash/assets/images/component/radio_button_selected_up.png"); } }
+  & .count-option { width: 42px; padding-top: 28px; line-height: 27px; }
+  & .tiebreak-option { width: 50%; height: 34px; padding-left: 34px; background-position: 0 2px; & .gf { display: block; width: auto; height: 34px; border: 0; background: none; color: white; font-size: 20px; font-weight: 400; line-height: 34px; text-align: left; & b { color: inherit; } } }
+  & .room-lock { display: flex; align-items: center; justify-content: center; gap: 8px; width: 290px; height: 40px; margin: 50px 20px 0; background: none; color: var(--text); font-size: 24px; font-weight: 400; & .icon { display: none; } &::after { content: none; } &::before { inset: auto; position: static; flex: none; width: 30px; height: 30px; background: url("/flash/assets/images/component/check_box_up.png"); content: ""; opacity: 1; } &[aria-pressed="true"]::before { background-image: url("/flash/assets/images/component/check_box_selected_up.png"); } }
+  & .setting input[type="checkbox"] { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 0; background: url("/flash/assets/images/component/check_box_up.png"); &::before { content: none; } &:checked { background-image: url("/flash/assets/images/component/check_box_selected_up.png"); } }
+  & :is(.mod, .setting-step, .setting-number input, .setting select, .picker-hand, .picker-clear) { border-radius: 0; }
+  & .mod-settings :is(h2, h3, .setting) { font-weight: 400; }
+  & .mod-settings-update { align-self: center; width: 240px; height: 40px; border: 0; border-radius: 0; background: linear-gradient(#ffeebb, #ffaa55); font-size: 24px; font-weight: 400; }
 
   /* Before a battle: a panel on the board, and the empty hand below */
   & .battle-lower::before { position: absolute; top: 404px; left: 0; width: 667px; height: 304px; background: url("/flash/assets/images/component/game/item/list.png"); content: ""; }
@@ -223,7 +265,7 @@
   & :is(.fighter, .name-badge) .team-icon:is([style*="team-0"], [style*="team-1"], [style*="team-2"]), & .fighter .team-icon:is([style*="team-3"], [style*="team-4"]) { visibility: hidden; }
   & .miracles-button { top: 384px; left: 75px; width: 160px; height: 20px; border-radius: 0; background: #f4ede0; box-shadow: inset 0 0 0 1px #888888; font-size: 14px; line-height: 20px; }
   & .miracles-button .icon { width: 14px; height: 14px; }
-  & .battle-preview { top: 408px; left: 695px; }
+  & .battle-preview { top: 403px; left: 694px; }
 
   /* The hand */
   & :is(.hand, .trade-card) { --tile: 97px; --pitch-x: 83px; --pitch-y: 99px; --first-row: 2px; --label-top: 80px; --label-height: 16px; }

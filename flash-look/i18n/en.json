@@ -1,8 +1,9 @@
 {
-  "game": { "cp": "¥", "priceCP": "¥{{price}}" },
-  "abilities": { "boostCP": "¥+{{cp}}" },
+  "game": { "cp": "¥", "priceCP": "¥{{price}}", "costMP": "MP {{mp}}", "atk": "Atk{{atk}}", "plusAtk": "+Atk{{atk}}", "atkBy2xMP": "Atk{2×MP}", "def": "Dfs{{def}}" },
+  "abilities": { "boostCP": "¥+{{cp}}", "doubleAtk": "Double the Atk", "counterAtk": "Atk{damage}", "counter2xAtk": "Atk{2×damage}", "attackDyingly": "75%Atk30 at Ascension" },
   "effects": { "cp": "¥{{cp}}" },
   "strings": {
+    "cancel": "Cancel",
     "thinking": "Thinking",
     "howTo": "HOW TO PLAY\n  [Attack]\n    1. Click artifacts to use.\n    2. Click a target.\n    3. Click the OK button.\n  [Defense]\n    1. Click artifacts to use.\n    2. Click the OK button."
   }
