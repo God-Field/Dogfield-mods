@@ -10,3 +10,5 @@
   background: #9494f0; color: white; font-size: 16px; line-height: 19px; & small { font-size: 12px; }
 }
 .bubble:has(.flash-cost) .bubble-title { padding-right: 86px; }
+/* Otherwise they give way while the long name of the mode is measured, and cut it off afterwards. */
+.top-bar > .bar-button { flex: none; }
