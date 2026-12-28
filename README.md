@@ -33,6 +33,7 @@ The mods in [`_default/`](_default/README.md) are on from the start. The owner o
 | `flash-look` | Interface | The pictures, sounds and layout of the Flash version, which players turn on in Settings: other pictures and sounds for the whole game, and a hand of another shape |
 | `_default/replays` | Code | Recording every game on the server, routes and files of its own, pages with their own bars, and a battle that the mod plays by itself. [More](_default/replays/README.md) |
 | `_default/save-account` | Interface | Buttons and windows in Settings, to go on with an account in another browser. No menu lists the mod, so players cannot turn it off |
+| `_default/hide-original-modes` | Interface | Switches in Settings for the three original modes, like those for the modes of mods. No menu lists the mod itself |
 | `_default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |
 
 `bot-spawner` borrows the picture of the Spiritual Doll. The images in `storm/public/` and `poison/public/` are simple placeholders. To replace one, save the new art under the same name and size.

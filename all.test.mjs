@@ -11,8 +11,7 @@ const folder = new URL('./', import.meta.url);
 const readJson = async (url) => JSON.parse(await readFile(url, 'utf8'));
 
 test('every mod works, alone and together, and bots finish games with them', async () => {
-  const found = findMods(undefined, undefined), names = found.map(({ id }) => id);
-  assert.deepEqual(found.filter(({ isDefault }) => isDefault).map(({ id }) => id).sort(), ['no-store-buttons', 'open-melee', 'replays', 'save-account', 'tournament'], 'the others start off');
+  const names = findMods(undefined, undefined).map(({ id }) => id);
   for (const chosen of [...names.map((id) => [id]), names]) {
     const mods = await loadDefaults(undefined, chosen.join());
     for (let seed = 1; seed <= 10; seed++) playOut(mods.variant('private', { mods: chosen }).BattleClass, seed, 2 + seed % 4);

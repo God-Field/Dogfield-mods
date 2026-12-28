@@ -1,0 +1,6 @@
+{
+  "$schema": "../../../dist/schemas/mod.schema.json",
+  "name": "Hide original modes",
+  "description": "Lets players hide the three original modes in Settings.",
+  "listed": false
+}
