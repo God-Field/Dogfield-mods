@@ -5,6 +5,8 @@
   "strings": {
     "cancel": "Cancel",
     "thinking": "Thinking",
+    "removed": "removed",
+    "elements": "HELP OF ELEMENTS",
     "howTo": "HOW TO PLAY\n  [Attack]\n    1. Click artifacts to use.\n    2. Click a target.\n    3. Click the OK button.\n  [Defense]\n    1. Click artifacts to use.\n    2. Click the OK button."
   }
 }

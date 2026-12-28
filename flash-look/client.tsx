@@ -5,16 +5,20 @@ import { DialogHost } from '#modern/app/Shell.tsx';
 import { dialog } from '#modern/app/store.ts';
 import type { Battle } from '#modern/battle/battle.ts';
 import { BoardView, OpeningBanner } from '#modern/battle/BoardView.tsx';
-import type { Effect } from '#modern/battle/effects.ts';
+import { ExchangeControls } from '#modern/battle/CommandViews.tsx';
+import { damageMs, darkDamageMs, type Effect } from '#modern/battle/effects.ts';
 import { EffectsView } from '#modern/battle/EffectsView.tsx';
-import { digits } from '#modern/battle/parts.tsx';
+import { digits, StatBar } from '#modern/battle/parts.tsx';
 import type { HandCard, Place } from '#modern/battle/hand.ts';
 import { HandView, Tile, TradeCard } from '#modern/battle/HandView.tsx';
+import { StatRow } from '#modern/battle/RosterView.tsx';
+import { Elements } from '#modern/bible/Explanations.tsx';
 import { ChatLog } from '#modern/chat/ChatViews.tsx';
+import { guardianImage } from '#modern/design/artwork.ts';
 import { layout } from '#modern/design/layout.ts';
 import { teamColors } from '#modern/design/teams.tsx';
 import { after, before, Button, effect, Fit, mode, modTools, ms, paced, signal, sounds, state, wrap, type ClientMod } from '#modern/mods/api.ts';
-import { GameModePrivate, GameModeTraining } from '#modern/platform.ts';
+import { CurseDarkcloud, curseTextColor, GameModePrivate, GameModeTraining, type Curse } from '#modern/platform.ts';
 import { Entries } from '#modern/rooms/Lobby.tsx';
 import { PrivateBar, UserList } from '#modern/rooms/PrivateControls.tsx';
 import type { Room } from '#modern/rooms/room.ts';
@@ -63,7 +67,7 @@ const buttons: Record<string, string> = {
   '.back': 'offline_button', '.shell:is([data-view="private"], [data-view$="battle"]) .back': 'room/exit_button',
   '.home-form .text-submit': 'offline/login_button', '.duel .main-action': 'duel/entry_button', '.lobby-shuffle': 'freefight/team_shuffle_button',
   '.chat-badge': 'room/chat_toggle', '.chat-line.team .chat-badge': 'room/chat_toggle_selected',
-  '.flash-cancel': 'alert_cancel_button',
+  '.flash-cancel': 'alert_cancel_button', '.offer-choice[data-buying="true"]': 'game/buy/do_button', '.offer-choice[data-buying="false"]': 'game/buy/do_not_button',
   '.flash-users-toggle': 'room/user_list_toggle', '.flash-users-toggle[aria-pressed="true"]': 'room/user_list_toggle_selected',
 };
 const labels: Record<string, string> = {
@@ -73,7 +77,7 @@ const wordStyle = document.head.appendChild(document.createElement('style'));
 effect(() => {
   const rule = (selector: string, hidden: string, file: string) => {
     const root = `:root[data-layout="desktop"] ${selector}`;
-    return `${root} { background: url("${wordFile(`${file}.png`)}") 0 0 / 100% 100% !important; } ${root} ${hidden} { visibility: hidden; }\n`;
+    return `${root} { background: url("${wordFile(`${file}.png`)}") 0 0 / 100% 100% !important; } ${root} ${hidden} { opacity: 0; }\n`;
   };
   const looks = { up: '', over: ':hover', down: ':active' };
   wordStyle.textContent = !mod.isOn || !wordFile('') ? '' : [
@@ -82,35 +86,82 @@ effect(() => {
   ].join('');
 });
 const Digits = ({ kind, value }: { kind: string; value: number }) => <>
-  {[...String(value)].map((digit, index) => <img key={index} src={`${game}/effect/${kind}_${digit}.png`} alt={digit} />)}
+  {[...String(value)].map((digit, index) => <img key={index} decoding="sync" src={`${game}/effect/${kind}_${digit}.png`} alt={digit} />)}
 </>;
 
-const words: Record<string, string> = { block: 'block', reflect: 'reflect', bounce: 'flick', safe: 'no_change' };
 const stats = { hp: 'hp', mp: 'mp', cp: 'yen' };
+/** The colors of the words that never had a picture, and of all words in other languages. */
+const inks: Record<string, string> = {
+  block: '#22aa22', bounce: '#ffcc22', reflect: '#ff44aa', hit: '#ff6666', die: '#ff3300', pray: '#33bb99', poor: '#ee5577', redraw: '#ffaa33', upgradeHeaven: '#dd0000', damage: '#666666',
+};
+const Word = ({ file, text, ink = 'white' }: { file?: string; text: string; ink?: string }) => {
+  const source = file && word(file);
+  return source ? <img decoding="sync" src={source} alt={text} /> : <Fit class="flash-word" style={{ color: ink }}>{text}</Fit>;
+};
+const effectWord = (key: string, file?: string) => <Word file={file} text={state.translations.getEffectsText(key)} ink={inks[key]} />;
+const curseWord = (curse: Curse) => <Word file={known.test(curse.key) ? oldName(curse.key) : undefined} text={state.translations.getCurseNamesText(curse.key)} ink={curseTextColor(curse) ?? undefined} />;
+/** Something that moves on its side of the board. style.css tells how. */
+const Move = ({ name, children, ...rest }: { name: string; children: ComponentChildren; style?: Record<string, string | number> }) => <div class="flash-move" data-move={name} {...rest}>{children}</div>;
+const files: Record<string, string> = { block: 'block', reflect: 'reflect', bounce: 'flick', safe: 'no_change' };
 
-/** The old picture of an effect, for those that had one. */
-function oldEffect(shown: Effect) {
-  const picture = (name: string | undefined, kind = 'word') => {
-    const source = name && word(name);
-    return source ? <div class="flash-effect" data-kind={kind} data-side={'side' in shown ? shown.side : 1}><img src={source} alt={name} /></div> : null;
-  };
+/** Every effect as the Flash version showed it, except for those that only move a card. */
+function oldEffect(shown: Effect): ComponentChildren {
   switch (shown.kind) {
-    case 'word': return picture(words[shown.word]);
-    case 'outcome': return shown.outcome === 'darkcloud' ? null : picture(shown.outcome);
-    case 'curse': return known.test(shown.curse.key) ? picture(oldName(shown.curse.key)) : null;
-    case 'death': return picture('dead', 'death');
+    case 'word': return <Move name={shown.word}>{effectWord(shown.word, files[shown.word])}</Move>;
+    case 'outcome': return <Move name={shown.outcome}>{shown.outcome === 'darkcloud' ? curseWord(CurseDarkcloud) : effectWord(shown.outcome, shown.outcome)}</Move>;
     case 'damage': {
-      const kind = shown.isDark ? 'damage_dark' : 'damage', caption = word(kind);
-      return <div class="flash-effect" data-kind="damage" data-side={shown.side}>
-        <Digits kind={kind} value={shown.amount} />{caption && <img class="flash-caption" src={caption} alt="" />}
-      </div>;
+      const kind = shown.isDark ? 'damage_dark' : 'damage', duration = `${paced((shown.isDark ? darkDamageMs : damageMs).fall)}ms`;
+      return <>
+        <div class="flash-window" data-window={kind}><Move name={kind} style={{ animationDuration: duration }}><Digits kind={kind} value={shown.amount} /></Move></div>
+        <div class="flash-move flash-caption" data-move={`${kind}-caption`} style={{ animationDelay: duration }}>{effectWord('damage', kind)}</div>
+      </>;
     }
-    case 'stat': return shown.amount < 0 ? null : <div class="flash-effect" data-kind="stat" data-side={shown.side}>
-      <img src={`${game}/effect/${stats[shown.stat]}_increase.png`} alt="" /><Digits kind={stats[shown.stat]} value={shown.amount} />
-    </div>;
+    case 'stat': return <Move name="stat">
+      {shown.amount < 0 ? <Word text={state.translations.getEffectsText(shown.stat).replace(/{{.*}}/, String(shown.amount))} />
+        : <><img src={`${game}/effect/${stats[shown.stat]}_increase.png`} alt="" /><Digits kind={stats[shown.stat]} value={shown.amount} /></>}
+    </Move>;
+    case 'coins': return <Move name={!shown.hasItem ? 'coins' : shown.from === shown.to ? 'coins-back' : 'coins-below'} style={{ '--from-x': shown.from - shown.to }}>
+      <img src={`${game}/effect/yen.png`} alt="¥" /><Digits kind="yen" value={shown.amount} />
+    </Move>;
+    case 'curse': return <div class="flash-window" data-window="curse"><Move name="curse">{curseWord(shown.curse)}</Move></div>;
+    case 'disease': return <Move name="disease">{curseWord(shown.curse)}</Move>;
+    case 'disease-worse': return <>
+      <div class="flash-window" data-window="before"><Move name={shown.isMoving ? 'before' : 'still'}>{curseWord(shown.before)}</Move></div>
+      {shown.isMoving && <div class="flash-window" data-window="after"><Move name="after">{curseWord(shown.after)}</Move></div>}
+    </>;
+    case 'heaven': return shown.isOpen ? <>
+      <Move name="opens">{effectWord('upgradeHeaven', 'seizure')}</Move>
+      <Move name="upper">{curseWord(shown.curse)}</Move><Move name="lower">{curseWord(shown.curse)}</Move>
+    </> : <Move name="still">{curseWord(shown.curse)}</Move>;
+    case 'curses-removed': return shown.curses.map((curse, index) => <Move key={curse.key} name="removed" style={{ animationDelay: `${paced(index * ms.normal)}ms, ${paced((index + 1) * ms.normal)}ms` }}>
+      {curseWord(curse)}<Word file="harm_remove" text={mod.text('removed')} />
+    </Move>);
+    case 'guardian': return <div class="flash-window" data-window="guardian"><Move name={shown.move}><img src={guardianImage(shown.guardian, 'large')} alt="" /></Move></div>;
+    case 'confusion': return <Move name="confusion">{effectWord('confusion', 'illusion')}</Move>;
+    case 'redraw': return <Move name="redraw">{effectWord('redraw')}</Move>;
+    case 'death': return <Move name="death">{effectWord('die', 'dead')}</Move>;
     default: return null;
   }
 }
+
+/** The pictures have to be there when their effect starts, so they stay in memory. */
+let kept: HTMLImageElement[] = [];
+const preload = () => { kept = [
+  ...['damage', 'damage_dark', 'hp', 'mp', 'yen'].flatMap((kind) => Array.from({ length: 10 }, (_, digit) => `${kind}_${digit}`)), 'hp_increase', 'mp_increase', 'yen_increase', 'yen',
+].map((name) => `${game}/effect/${name}.png`).concat(
+  'block reflect flick no_change hit miss damage damage_dark dead cold fever hell heaven seizure fog glory illusion dark_cloud harm_remove game_win game_draw'.split(' ').flatMap((name) => word(name) ?? []),
+).map((src) => Object.assign(new Image(), { src })); };
+
+/** How a battle ends, before the list of its winners. */
+const GameOver = ({ battle }: { battle: Battle }) => {
+  useEffect(preload, []);
+  const ending = battle.board.ending.value, source = word(ending?.winners.length ? 'game_win' : 'game_draw');
+  return ending && source ? <div class="flash-over"><img src={source} alt="" /></div> : null;
+};
+
+/** What an exchange starts from. */
+const ExchangeStart = ({ battle: { command, self } }: { battle: Battle }) => layout.value !== 'desktop' || !command.exchange.value || !self ? null
+  : <div class="fx-exchange"><StatBar team={self.team} values={self.stats.value} /><i class="icon" /></div>;
 
 // The hand of 16 cards, and a row of its own for the used miracles
 
@@ -167,7 +218,9 @@ const startOf = (stat: 'hp' | 'mp' | 'cp'): number => ({ hp: state.rules.startin
 
 /** The corner under the players, where private rooms have their chat. */
 const Ground = () => layout.value !== 'desktop' || mode.value?.index === GameModePrivate.index ? null
-  : <section class="flash-ground">{mode.value?.index === GameModeTraining.index && <p>{mod.text('howTo')}</p>}</section>;
+  : <section class="flash-ground">{mode.value?.index === GameModeTraining.index && <>
+    <p>{mod.text('howTo')}</p><u>{mod.text('elements')}</u><div class="flash-elements"><Elements /></div>
+  </>}</section>;
 
 /** Whose answer everybody waits for. */
 const Thinking = ({ battle }: { battle: Battle }) => {
@@ -197,6 +250,9 @@ export default {
     wrap(HandView, (Original) => (props) => layout.value === 'desktop' ? <FlashHand {...props} /> : <Original {...props} />),
     after(TradeCard, PrayCard),
     before(BoardView, Thinking),
+    after(BoardView, GameOver),
+    before(ExchangeControls, ExchangeStart),
+    wrap(StatRow, (Original) => (props) => <div class="flash-row" data-weak={props.fighter.stats.value.hp < 10}><Original {...props} /></div>),
     after(Home, Credits),
     after(RoomPage, Ground),
     after(PrivateBar, ListToggle),
@@ -205,8 +261,8 @@ export default {
     wrap(Entries, (Original) => (props) => layout.value === 'desktop' ? <EntryRows {...props} /> : <Original {...props} />),
     wrap(EffectsView, (Original) => ({ battle }) => <>
       {battle.effects.playing.value.map((entry) => {
-        const old = oldEffect(entry.effect);
-        return old ? <div key={entry.key} class="effects">{old}</div>
+        const old = oldEffect(entry.effect), side = 'side' in entry.effect ? entry.effect.side : 'to' in entry.effect ? entry.effect.to : entry.effect.kind === 'outcome' ? 1 : 0;
+        return old ? <div key={entry.key} class="effects"><div class="flash-effect" data-side={side}>{old}</div></div>
           : <Original key={entry.key} battle={{ effects: { playing: { value: [entry] } } } as unknown as Battle} />;
       })}
     </>),

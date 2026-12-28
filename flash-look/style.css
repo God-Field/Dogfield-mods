@@ -1,6 +1,6 @@
 /* The same on every screen: colors, letters and backgrounds. */
 :root {
-  --font: "Droid Serif", "Noto Serif", Georgia, serif;
+  --font: "Droid Serif", "Noto Serif", Georgia, serif !important;
   --page: #4aa090; --pink: #ff0099; --cream-yellow: #ffdd99; --tan: #dd9944;
 }
 .shell:is([data-view$="battle"], [data-view="private"], [data-view="training"], [data-view="matching"]) .backdrop:not([data-darkness], [data-fog]) { background-image: url("/flash/assets/images/component/game/background.jpg") !important; }
@@ -14,28 +14,125 @@
 .bubble { background: url("/flash/assets/images/component/game/card.png") 0 0 / 100% 100%; }
 .bubble :is(.bubble-title, .bubble-body) { background: none; }
 .bubble-title::after { content: none; }
-.bubble-price { top: 3px; left: 158px; width: 40px; height: 40px; padding: 0 5px 0 3px; box-shadow: none; font-size: 20px !important; line-height: 40px; text-align: right; & .fit::first-letter { float: left; font-size: 14px; } }
-.bubble-cost { top: -26px; left: 120px; display: flex; justify-content: space-between; width: 80px; height: 19px; padding: 0 5px; border-radius: 0; background: #9494f0; color: white; & .fit:first-child { flex: none; font-size: 12px; } }
+.bubble-price { top: 3px; left: 158px; width: 40px; height: 40px; padding: 0 5px 0 3px; box-shadow: none; font-size: 18px !important; line-height: 40px; text-align: right; & .fit::first-letter { float: left; font-size: 14px; } }
+.bubble-cost { top: -26px; left: 120px; display: flex; justify-content: space-between; width: 80px; height: 19px; padding: 0 5px; border-radius: 0; background: #7777ffbf; & .fit:first-child { flex: none; font-size: 12px; } }
 .bubble:has(.bubble-cost) .bubble-title { padding-right: 86px; }
 
-/* Pictures of words and numbers in the place of the effects */
-.flash-effect {
-  --side-x: 0px; position: absolute; top: 130px; left: calc(20px + var(--side-x)); display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  width: 300px; height: 150px; animation: flash-lands var(--fast) ease-out;
+.bubble-cost { color: #eeeeff; }
+.board-card-glow[data-glow="pulse"] { filter: opacity(.75); }
+[data-kind="alias"], [data-kind="bot"] { color: var(--brand); }
+.board-flash { height: 188px; border-radius: 0; background: #b5b50040; & > * { display: none; } }
+.flash-row { display: contents; &[data-weak="true"] [data-stat="hp"] b { color: #dd0000; } }
+
+/* The effects: pictures of words and numbers that move on their side. All places and times are those of the original, as far as the clock of the game allows. */
+.flash-effect { --side-x: 0px; position: absolute; inset: var(--effect-top, 0) auto 0 calc((var(--half) - 330px) / 2 + var(--side-x)); width: 330px; &[data-side="1"] { --side-x: var(--half); } }
+:root:not([data-layout="desktop"]) :is(.flash-effect, .flash-start, .flash-over) { --effect-top: 14px; }
+.flash-window { position: absolute; inset: 0; overflow: hidden; }
+.flash-move { position: absolute; top: var(--to); left: 0; display: flex; align-items: end; justify-content: center; width: 100%; padding: 0 15px; animation: flash-moves var(--normal) cubic-bezier(.333, .667, .667, 1) both; }
+.flash-move > img { flex: 0 1 auto; min-width: 0; object-fit: contain; object-position: bottom; }
+.flash-word { width: auto; max-width: 300px; padding: 0 8px; font-size: 72px; font-weight: 700; line-height: 90px; -webkit-text-stroke: 7px #4a4a4a; paint-order: stroke fill; filter: drop-shadow(2px 3px 2px #0008); }
+[data-move="hit"] { --from: 50px; --to: 70px; animation-duration: var(--fast); }
+[data-move="miss"], [data-move="darkcloud"] { --from: 70px; --to: 50px; animation-duration: var(--fast); }
+[data-move="safe"] { --from: 150px; --to: 130px; }
+:is([data-move="block"], [data-move="bounce"], [data-move="reflect"], [data-move="pray"], [data-move="poor"]) { --from: 160px; --to: 130px; }
+[data-window="damage"] { top: 100px; }
+[data-move="damage"] { --from: -120px; --to: 0px; }
+[data-move="damage_dark"] { --from: 100px; --to: 150px; }
+.flash-caption { justify-content: end; padding: 0; animation: appear .01s linear backwards; }
+[data-move="damage-caption"] { --to: 210px; }
+[data-move="damage_dark-caption"] { --to: 260px; }
+[data-move="stat"] { --from: 100px; --to: 40px; animation-duration: var(--long); }
+[data-move^="coins"] { --to: 120px; animation: flash-slides var(--slow) cubic-bezier(.333, .667, .667, 1); }
+[data-move="coins-below"] { --to: 220px; }
+[data-move="coins-back"] { --from: 220px; animation-name: flash-moves; }
+[data-window="curse"] { inset: 80px 0 auto; height: 200px; }
+[data-move="curse"] { animation: flash-curse calc(var(--normal) + var(--fast)) both; }
+[data-move="disease"] { --from: 80px; --to: 130px; animation-duration: var(--slow); animation-timing-function: cubic-bezier(.333, 0, .667, .333); }
+[data-move="still"] { --to: 130px; animation: none; }
+[data-window="before"] { height: 220px; }
+[data-move="before"] { --from: 130px; --to: 250px; animation-duration: var(--slow); }
+[data-window="after"] { top: 120px; }
+[data-move="after"] { --from: -110px; --to: 10px; animation-duration: var(--slow); }
+[data-move="upper"], [data-move="lower"], [data-move="opens"] { --to: 130px; clip-path: inset(0 0 50%); animation: flash-splits var(--normal) linear forwards; }
+[data-move="lower"] { --by: 45px; clip-path: inset(50% 0 0); }
+[data-move="opens"] { clip-path: none; animation-name: flash-opens; }
+[data-move="removed"] { --from: 100px; --to: 40px; flex-wrap: wrap; animation: flash-moves var(--long) cubic-bezier(.333, .667, .667, 1) both, vanish var(--normal) var(--normal) linear forwards; & > :last-child { margin-left: auto; } }
+[data-window="guardian"] { height: 340px; }
+:is([data-move="arrives"], [data-move="attacks"], [data-move="leaves"]) { --from: 340px; --to: 40px; animation: flash-moves var(--message) cubic-bezier(.333, .667, .667, 1), appear calc(.6 * var(--message)) linear; }
+[data-move="attacks"] { animation: appear var(--normal) linear; }
+[data-move="leaves"] { --from: 40px; --to: 340px; animation: flash-moves var(--long) cubic-bezier(.333, 0, .667, .333), vanish calc(var(--long) + var(--normal)) linear; }
+[data-move="confusion"] { --to: 50px; animation: flash-swings calc(4 * var(--fast)) linear; }
+[data-move="redraw"] { --to: 130px; animation: flash-opens var(--normal) linear; }
+[data-move="death"] { --from: 140px; --to: 0px; animation: flash-moves var(--death) cubic-bezier(.333, 0, .667, .333) both, vanish calc(var(--death) / 3) calc(var(--death) * 2 / 3) linear forwards; }
+@keyframes flash-moves { from { top: var(--from); } }
+@keyframes flash-slides { from { translate: calc(var(--from-x) * var(--half)) 0; } }
+@keyframes flash-curse {
+  from { top: -70px; animation-timing-function: cubic-bezier(.333, .667, .667, 1); }
+  66.667% { top: 50px; animation-timing-function: cubic-bezier(.333, 0, .667, .333); }
+  to { top: 0; }
 }
-.effects:has(> .flash-effect) { overflow: visible; }
-.flash-effect[data-side="1"] { --side-x: var(--half); }
-.flash-effect > img { flex: 0 1 auto; min-width: 0; object-fit: contain; }
-.flash-effect:is([data-kind="damage"], [data-kind="stat"]) > img { max-height: 100px; }
-.flash-effect[data-kind="damage"] { height: 190px; }
-.flash-effect[data-kind="death"] { animation: flash-rises var(--death) ease-in forwards; }
-.flash-effect > .flash-caption { margin: -20px 0 0 80px; }
-.flash-start { position: absolute; top: 120px; left: 20px; width: calc(2 * var(--half) - 40px); height: 150px; }
-.flash-start > img { position: absolute; inset: 0; max-width: 100%; margin: auto; animation: flash-count var(--fast) ease-out both; }
-.flash-start > img:last-child { animation: flash-lands var(--fast) ease-out backwards; }
-@keyframes flash-lands { from { scale: 2; opacity: 0; } }
-@keyframes flash-count { from { scale: 2; opacity: 0; } 60%, 99% { scale: 1; opacity: 1; } to { opacity: 0; } }
-@keyframes flash-rises { 50% { translate: 0; opacity: 1; } to { translate: 0 -150px; opacity: 0; } }
+@keyframes flash-splits { to { translate: 0 var(--by, -45px); opacity: 0; } }
+@keyframes flash-opens { from { clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+@keyframes flash-swings { 25% { translate: -40px; } 50% { translate: 0; } 75% { translate: 40px; } }
+@keyframes flash-grows { from { scale: 0; } }
+@keyframes flash-count { from { scale: 0; } 60%, 99% { scale: 1; opacity: 1; } to { opacity: 0; } }
+
+/* Discarded cards fade, and an exchange shows its three values in frames. */
+.fx-removal-window { overflow: visible; & > .bubble { animation: vanish var(--normal) var(--normal) linear both; } }
+.fx-exchange { position: absolute; top: calc(152px + var(--effect-top, 0px)); left: calc(var(--half) / 2 - 120px); width: 240px; & > .stat-bar:last-child:not(:first-child) { top: 115px; } & > .icon { top: 50px; left: 70px; width: 100px; height: 40px; background: url("/flash/assets/images/component/game/exchange/arrow.png"); } & > .icon > * { display: none; } }
+.fx-exchange > .stat-bar, :root[data-layout="desktop"] .exchange-controls > .stat-bar {
+  width: 240px; height: 40px; border-radius: 0; background: url("/flash/assets/images/component/game/exchange/power.png") 0 0 / 80px 40px; box-shadow: none; font-weight: 400; line-height: 40px;
+  & > * > small { width: 24px; font-size: 13px; } & > * > b { width: 38px; font-size: 20px; font-weight: 400; }
+  & > .stat-bar-hp { & > small { left: 6px; } & > b { left: 30px; } }
+  & > .stat-bar-mp { & > small { left: 86px; } & > b { left: 110px; } }
+  & > .stat-bar-cp { & > small { left: 160px; } & > b { left: 190px; } }
+}
+
+/* The start and the end of a battle */
+:is(.flash-start, .flash-over) { position: absolute; inset: var(--effect-top, 0) auto auto 0; width: calc(2 * var(--half)); height: 380px; }
+:is(.flash-start, .flash-over) > img { position: absolute; inset: 0; max-width: 100%; margin: auto; animation: flash-count var(--fast) linear both; }
+.flash-start > img:last-child, .flash-over > img { animation: flash-grows var(--fast) linear backwards; }
+.flash-over { pointer-events: none; animation: vanish .01s var(--message) forwards; }
+.board:has(+ .flash-over) .ending { animation: appear .01s var(--message) backwards; }
+.apocalypse-banner, .opening-banner { background: none !important; color: #ff66aa !important; -webkit-text-stroke: 6px #4a4a4a; paint-order: stroke fill; filter: drop-shadow(2px 3px 2px #0008); }
+
+/* Buttons, boxes and counters that came later, in the manner of the old ones */
+.gf, .doom-counter { border: 0 !important; border-radius: 0 !important; background: url("/flash/assets/images/component/game/inning_count.png") center / 100% 100% !important; color: var(--text) !important; font-weight: 400 !important; & b, & > span { color: #dd0077; } }
+.doom-counter[data-dark="true"] { background-color: #dd5577 !important; background-blend-mode: multiply !important; }
+:is(.tiebreak-button, .room-button, .settings-action, .settings-title) { border: 2px solid; border-color: #ffeecc #bb7733 #bb7733 #ffeecc; border-radius: 0; background: linear-gradient(#ffe8b0, #ffb055); color: var(--text); font-weight: 400; &::after { content: none; } }
+/* Phones keep their layout, but not the round corners. */
+:root:not([data-layout="desktop"]) {
+  & :is(.top-bar, .bottom-bar) { background: url("/flash/assets/images/component/main/bar_top.png") 0 0 / auto 100%; }
+  & :is(.mode-card, .training-count, .main-action, .text-field input) { border: 3px solid; border-color: #ffffffb0 #00000050 #00000050 #ffffffb0; border-radius: 0; font-weight: 400; &::before, &::after { border-radius: 0; } }
+  & .main-action { border-color: #ffeecc #bb7733 #bb7733 #ffeecc; }
+  & .training-count { background: #f4ede0; color: var(--brand); }
+  & :is(.bible-category, .bible-note, .bible-rate, .bible-elements, .bible-element) { border-radius: 0 !important; }
+  & .exchange-step { border: 3px solid; border-color: #ffff99 #99990a #99990a #ffff99; border-radius: 0; background: linear-gradient(#f4f4a0, #cccc00); color: var(--text); font-weight: 400; line-height: 74px; &::after { content: none; } }
+  & .exchange-controls > .stat-bar { border: 3px solid #cccc00; border-radius: 0; box-shadow: none; font-weight: 400; line-height: 44px; & b { font-weight: 400; } }
+  & .fighter-stat small { font-size: calc(14 * var(--u)); }
+  & .bible-category { border-bottom: 2px solid #ddffcc; background: linear-gradient(100deg, #7cc0b8, #3fa095); color: #20403a; font-weight: 400; &::after { content: none; } &[aria-current] { background: linear-gradient(100deg, #eeffff, #aaffff); color: #6a7a60; } }
+}
+.matching, .ranking { background: #d60a80; }
+.name-badge {
+  --team-0-ground: url("/flash/assets/images/component/game/commander/single.png") 0 0 / 100% 100%; --team-1-ground: url("/flash/assets/images/component/game/commander/team1.png") 0 0 / 100% 100%; --team-2-ground: url("/flash/assets/images/component/game/commander/team2.png") 0 0 / 100% 100%;
+  border-radius: 0 !important; box-shadow: none !important; font-weight: 400;
+}
+.fighter {
+  --team-0-ground: url("/flash/assets/images/component/game/status/single_up.png") 0 0 / 100% 100%; --team-1-ground: url("/flash/assets/images/component/game/status/team1_up.png") 0 0 / 100% 100%;
+  --team-2-ground: url("/flash/assets/images/component/game/status/team2_up.png") 0 0 / 100% 100%; --team-3-ground: url("/flash/assets/images/component/game/status/team3_up.png") 0 0 / 100% 100%; --team-4-ground: url("/flash/assets/images/component/game/status/team4_up.png") 0 0 / 100% 100%;
+}
+.fighter-name { border-radius: 0; box-shadow: none; font-weight: 400; & .fighter-stat b { font-weight: 400; } }
+.board-panel { border-radius: 0; background: url("/flash/assets/images/component/game/command/value.png") 0 0 / 100% 100% !important; font-weight: 400; &:not([data-framed="true"]) { color: var(--text) !important; } &[data-framed="true"]::after { content: none; } }
+.offer-choice { border-radius: 40px 40px 0 0; background: linear-gradient(#f8c8d8, #ee99bb); color: white; font-weight: 400; -webkit-text-stroke: 5px #99556a; paint-order: stroke fill; &::after { content: none; } }
+.miracles-button { border-radius: 0 !important; background: #f4ede0; box-shadow: inset 0 0 0 2px #888888 !important; color: var(--brand); }
+.ranking-row { border-radius: 0; font-weight: 400; }
+.command-alert { border: 10px solid; border-image: url("/flash/assets/images/component/alert.png") 10 fill; border-radius: 0; background: none !important; color: var(--text) !important; font-weight: 400; line-height: 50px !important; }
+.settings { color: var(--text); }
+.mod { --ground: #ddffcc !important; --ink-tone: var(--brand) !important; border-radius: 0; }
+.lobby-side strong, .team-button { border-radius: 0; font-weight: 400; }
+.lobby-entry { border: 2px solid; border-color: #ffffff #779988 #779988 #ffffff; border-radius: 0 !important; font-weight: 400; }
+.shell:is([data-page="settings"], [data-page="credits"]) :is(.shell-body, .settings-stage) { background: none !important; }
+.shell:is([data-page="settings"], [data-page="credits"]) .shell-body { background: url("/flash/assets/images/component/offline/entrance/background.jpg") center / cover !important; }
 
 :root[data-layout="desktop"] {
   /* The frame has the size of the original, and all places below are those of the original. Pages without a design of their own shrink a little. */
@@ -59,7 +156,7 @@
   & .shell[data-page="room"] .back { left: 503px; width: 160px; }
   & .back .bar-button-face { justify-content: center; border-color: #ffeecc #bb7733 #bb7733 #ffeecc; background: linear-gradient(#ffe8b0, #ffb055); color: var(--text); }
   /* Where its corner is taken, it is a small one in the bar. */
-  & .shell:is([data-view="bible"], [data-view$="battle"]:not(:has(.ending)), :has(.flash-results, .flash-book)) .back { top: 3px; left: 770px; width: 70px; height: 24px; background: none !important; & > * { visibility: visible !important; } }
+  & .shell:is([data-view="bible"], [data-view$="battle"]:not(:has(.ending)), :has(.flash-results, .flash-book)) .back { top: 3px; left: 770px; width: 70px; height: 24px; background: none !important; & > * { opacity: 1 !important; } }
   & .volume-bars { width: 80px; height: 30px; margin: 0 2px 0 auto; padding: 5px 4px; background: url("/flash/assets/images/component/main/volume/track.png") 26px 6px no-repeat, url("/flash/assets/images/component/main/volume/background.png"); }
   & .volume-mute { width: 20px; height: 20px; background: url("/flash/assets/images/component/main/volume/mute_toggle_up.png"); }
   & .volume-mute[data-muted="true"] { background-image: url("/flash/assets/images/component/main/volume/mute_toggle_selected_up.png"); }
@@ -166,7 +263,8 @@
   & :is(.lobby, .training) > .room-buttons { position: absolute; top: 102px; left: 510px; flex-flow: column; justify-content: start; gap: 8px; width: 150px; max-height: 270px; }
   & .training > .room-buttons { top: -4px; left: 486px; }
   & .room-buttons > * { flex: 0 1 60px; width: 150px; min-height: 28px; margin: 0 !important; border: 2px solid; border-color: #ffeecc #bb7733 #bb7733 #ffeecc; border-radius: 0; background: linear-gradient(#ffe8b0, #ffb055); color: var(--text); font-size: 20px; font-weight: 400; &::after { content: none; } }
-  & .room-buttons .gf { border: 0; }
+  & .tiebreak-button { padding-top: 2px; line-height: 26px; & .gf { flex: none; width: 110px; height: 24px; margin: 0; font-size: 18px; line-height: 24px; } }
+  & .tiebreak-option .gf { background: none !important; & :is(b, span) { color: white; } }
   & .lobby .fighters { --u: 1px; position: absolute; top: 0; left: 670px; }
   & .fighter[data-away="true"] { opacity: .4; }
 
@@ -188,37 +286,71 @@
   & .chat-text { color: var(--text); &.team { color: #4444dd; } }
 
   & .flash-ground { position: absolute; top: 506px; left: 667px; width: 357px; height: 202px; background: url("/flash/assets/images/component/room/chat_cover.png"); }
-  & .flash-ground > p { height: 192px; margin: 5px; padding: 6px 12px; border-radius: 3px; background: #ddffcc; color: var(--text); font-size: 17px; line-height: 20px; white-space: pre-wrap; }
+  & .flash-ground > p { height: 192px; margin: 5px; padding: 6px 12px; border-radius: 3px; background: #ddffcc; color: var(--text); font-size: 16px; line-height: 18px; white-space: pre-wrap; }
+  & .flash-ground > u { position: absolute; bottom: 14px; left: 27px; color: var(--brand); font-size: 17px; cursor: help; }
+  & .flash-elements { position: absolute; z-index: 5; right: 347px; bottom: 10px; display: none; padding: 10px; border: 2px solid #888888; border-radius: 3px; background: #ddffcc; & .bible-explanations { width: 640px; margin: 0; } }
+  & .flash-ground > u:hover + .flash-elements { display: block; }
 
   /* Royal Duel */
-  & .shell:has(.duel, .ranking) .backdrop { background: url("/flash/assets/images/component/duel/background.jpg") !important; }
+  & .shell:is(:has(.duel, .ranking), [data-view="matching"]) .backdrop { background: url("/flash/assets/images/component/duel/background.jpg") !important; }
   & .duel { position: relative; display: block; height: 100%; padding: 0; }
+  & .shell[data-view="matching"] .flash-ground { display: none; }
+  & .shell[data-view="matching"] .back { left: 820px; width: 200px; }
+  & .shell[data-view="matching"] .stage::before { position: absolute; top: 260px; width: 100%; height: 160px; background: #c8b2ba; content: ""; }
   & .duel::before { position: absolute; top: 260px; width: 100%; height: 160px; background: #c8b2ba; content: ""; }
   & .duel .main-action { position: absolute; top: 280px; left: 362px; width: 300px; height: 80px; }
   & .duel-summary { position: absolute; top: 80px; left: 362px; height: auto; padding: 8px 20px; border: 2px solid #888888; border-radius: 0; background: #f4ede0; color: #555555; font-size: 21px; font-weight: 400; & > * { width: auto; margin: 0; padding: 0; background: none; font-weight: 400; } }
   & .duel-summary-score { color: var(--brand); font-size: 40px; line-height: 50px; }
 
+  /* The book: colored flags on the left, and its cards on a ground like water */
+  & .bible { border: 4px solid var(--brand); background: linear-gradient(#eeffee, #ddffcc); }
+  & .bible-frame { grid-template-columns: 200px minmax(0, 1fr); gap: 15px; padding: 12px 12px 12px 0; font-weight: 400; }
+  & .bible-index { gap: 4px; }
+  & .bible-category, & .bible-category.large { flex: 0 1 50px; min-height: 30px; margin: 0; padding: 0 8px 0 34px; border-radius: 0; background: linear-gradient(100deg, #7cc0b8, #3fa095); clip-path: polygon(0 0, 100% 0, 100% 100%, 30px 100%); color: #20403a; font-size: 24px; font-weight: 400; line-height: 48px; &::after { content: none; } &:hover { filter: brightness(1.15); } }
+  & .bible-category[aria-current] { background: linear-gradient(100deg, #eeffff, #aaffff); color: #6a7a60; }
+  & .bible-category[data-section], & .bible-category.large + [data-section] { margin-top: 8px; }
+  & .bible-content { padding: 0 15px; background: url("/flash/assets/images/component/game/background.jpg") center / cover; }
+  & .bible-explanations { margin-top: 20px; }
+  & .bible-elements + .bible-notes { margin-top: 20px; }
+  & .bible-tile { border: 1px solid; border-color: #6ab8b0 #ddfff0 #ddfff0 #6ab8b0; background: linear-gradient(#eeffee, #ddffdd); }
+  & .bible-catalog { grid-template: 100px minmax(0, 1fr) / minmax(0, 1fr); }
+  & .bible-preview { margin: 0 -15px; padding: 5px 15px; background: #eeffeea0; }
+  & :is(.bible-note, .bible-element) { border-color: #6ab8b0; border-radius: 0 !important; background: linear-gradient(#eeffee, #ddffdd); }
+
+  /* Settings and the credits */
+  & .settings-actions, & .player-mods { width: 700px; }
+  & .player-mods { padding: 15px 20px; border: 10px solid; border-image: url("/flash/assets/images/component/freefight/room_create_dialog.png") 10 fill; }
+  & .language-control { color: var(--brand); & select { border: 2px solid #888888; border-radius: 0; background: #f4ede0; font-family: inherit; font-size: 21px; } }
+  & .credit > :last-child { color: var(--brand); font-weight: 400; }
+
+  /* Looking for others, and the ranking */
+  & .matching { top: 285px; left: 282px; width: 460px; border-radius: 6px; }
+  & .ranking { border: solid #888888; border-width: 0 2px; background: #f4ede0; }
+  & .ranking-row { background: white; font-size: 21px; &:nth-child(even) { background: #ebffeb; } & > :first-child { color: #ff0099; } }
+
   /* The board */
   & .board { --badge-left: 45px; --badge-top: 8px; --card-left: 15px; --card-top: 46px; --panel-left: 40px; --panel-top: 340px; }
   & .board-badge, & .name-badge { width: 240px; }
   & .name-badge .fit { width: 205px; }
-  & .name-badge {
-    --team-0-ground: url("/flash/assets/images/component/game/commander/single.png"); --team-1-ground: url("/flash/assets/images/component/game/commander/team1.png"); --team-2-ground: url("/flash/assets/images/component/game/commander/team2.png");
-    border-radius: 0; box-shadow: none; font-weight: 400;
-  }
   & .board-card { transform-origin: 0 0; }
-  & .board-guardian { top: 46px; }
-  & .board-flash { top: 150px; }
+  & .board-card { translate: var(--side-x) calc(.98 * var(--offset)); }
+  & .board-guardian { top: 40px; }
+  & .board-flash { top: 144px; }
   & .bubble-title, & .bubble-primary { font-weight: 400; }
-  & .flash-thinking { position: absolute; top: 46px; left: calc(15px + var(--side-x, 0px)); width: 300px; height: 286px; background: #30a89080; color: white; font-size: 22px; line-height: 270px; text-align: center; animation: appear .3s .7s both; &[data-side="1"] { --side-x: var(--half); } }
+  & .flash-thinking { position: absolute; top: 46px; left: calc(15px + var(--side-x, 0px)); width: 300px; height: 286px; background: #008f6f40; color: #eeffee; font-size: 24px; line-height: 286px; text-align: center; animation: flash-blinks 2s step-end infinite; &[data-side="1"] { --side-x: var(--half); } }
   & .command-button { top: 40px; left: 10px; height: 340px; }
   & .command-button[data-side="1"] { left: calc(10px + var(--half)); }
-  & .offer { top: 46px; left: 15px; }
-  & .offer[data-side="1"] { left: calc(15px + var(--half)); }
-  & .exchange-controls { top: -10px; }
-  & .board-panel { width: 130px; height: 30px; border-radius: 0; background: url("/flash/assets/images/component/game/command/value.png") !important; font-size: 21px; font-weight: 400; line-height: 30px; }
-  & .board-panel:not([data-framed="true"]) { color: var(--text) !important; }
-  & .board-panel[data-framed="true"]::after { content: none; }
+  & :is(.offer, .fx-purchase) { top: 0; left: 45px; &[data-side="1"] { left: calc(45px + var(--half)); } }
+  & .offer-choice { top: 238px; width: 240px; height: 60px; border-radius: 30px; font-size: 32px; font-weight: 400; line-height: 60px; &::after { content: none; } &[data-buying="true"] { top: 80px; } }
+  & .exchange-controls { top: 152px; left: 45px; & > .stat-bar { top: 115px; } }
+  & .exchange-step { top: 98px !important; left: 90px; width: 30px; height: 25px; border-radius: 0; background: url("/flash/assets/images/component/game/exchange/up_arrow_up.png"); &::after { content: none; } & > * { opacity: 0; }
+    &:hover { background-image: url("/flash/assets/images/component/game/exchange/up_arrow_over.png"); } &:is([data-amount="1"], [data-amount="-1"]) { margin-left: 30px; } }
+  & .exchange-step[data-amount^="-"] { top: 147px !important; background-image: url("/flash/assets/images/component/game/exchange/down_arrow_up.png"); &:hover { background-image: url("/flash/assets/images/component/game/exchange/down_arrow_over.png"); } }
+  & [data-stat="cp"] > .exchange-step { left: 170px; }
+  & .command-alert { top: 140px; left: calc(var(--half) - 225px); width: 450px; height: 100px; border: 10px solid; border-image: url("/flash/assets/images/component/alert.png") 10 fill; border-radius: 0; background: none; color: var(--text); font-size: 20px; line-height: 80px !important; }
+  & .fx-removal { top: 46px; left: calc(15px + var(--side-x)); }
+  & .fx-item { --place: 15px; }
+  & .board-panel { width: 130px; height: 30px; font-size: 21px; line-height: 30px; }
   & .board-panel > img { top: 5px; left: 5px; }
   & .board-panel .fit { width: 122px; }
   & .battle-arena:has(.command-button[data-side="0"]) .board-panel[data-side="0"],
@@ -228,7 +360,6 @@
   & .board-target { top: 3px; left: 300px; width: 60px; height: 40px; rotate: none; background: url("/flash/assets/images/component/game/commander/target_arrow_right.png"); }
   & .board-target[data-side="0"] { background-image: url("/flash/assets/images/component/game/commander/target_arrow_left.png"); }
   & .board-target .icon { display: none; }
-  & .flash-effect { top: 110px; left: calc(15px + var(--side-x)); }
 
   & .gauge { top: 384px; width: 667px; height: 20px; background: url("/flash/assets/images/component/game/time_gauge/cover.png"); }
   & .gauge > i { top: 7px; left: 60px; width: 600px; height: 6px; border-radius: 0; background: url("/flash/assets/images/component/game/time_gauge/attack.png"); }
@@ -244,14 +375,7 @@
   & .fighters { justify-content: center; gap: 2px; height: 384px; padding: 0; }
   & .fighter { width: calc(350 * var(--u)); }
   & .fighter-name.wide { width: calc(300 * var(--u)); }
-  & .fighter {
-    --team-0-ground: url("/flash/assets/images/component/game/status/single_up.png") 0 0 / calc(300 * var(--u)) 100%; --team-1-ground: url("/flash/assets/images/component/game/status/team1_up.png") 0 0 / calc(300 * var(--u)) 100%;
-    --team-2-ground: url("/flash/assets/images/component/game/status/team2_up.png") 0 0 / calc(300 * var(--u)) 100%; --team-3-ground: url("/flash/assets/images/component/game/status/team3_up.png") 0 0 / calc(300 * var(--u)) 100%;
-    --team-4-ground: url("/flash/assets/images/component/game/status/team4_up.png") 0 0 / calc(300 * var(--u)) 100%;
-  }
-  & .fighter-name { border-radius: 0; box-shadow: none; font-weight: 400; }
   & .fighter-name-text { left: calc(24 * var(--u)); width: calc(125 * var(--u)); font-size: calc(20 * var(--u)); }
-  & .fighter-stat b { font-weight: 400; }
   & .fighter-stat small { width: auto; font-size: calc(11 * var(--u)); line-height: calc(30 * var(--u)); }
   & .fighter-stat[data-stat="hp"] { & small { left: calc(154 * var(--u)); } & b { left: calc(165 * var(--u)); } }
   & .fighter-stat[data-stat="mp"] { & small { left: calc(203 * var(--u)); } & b { left: calc(218 * var(--u)); } }
@@ -278,3 +402,4 @@
   & .flash-pray:disabled { opacity: .5; }
   & .battle:has(.ending) :is(.trade-card, .flash-pray) { display: none; }
 }
+@keyframes flash-blinks { 75% { visibility: hidden; } }
