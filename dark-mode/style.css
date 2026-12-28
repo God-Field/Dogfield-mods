@@ -65,7 +65,7 @@
   #app .shell-body:has(.backdrop) { background: var(--sky); }
   #app .backdrop:not([data-fog], [data-darkness]) { background-color: transparent; filter: grayscale(1) contrast(1.4); opacity: .13; }
   #app .backdrop[data-fog] { filter: brightness(.42); }
-  #app .backdrop[data-darkness] { filter: brightness(.3) saturate(1.2); }
+  #app .backdrop[data-darkness] { filter: brightness(.19) saturate(1.2); }
 
   /* What starts a game is the brightest thing on the screen. */
   #app :is(.main-action, .mod-settings-update) { border-color: var(--gold-edge); background: var(--gold); color: var(--on-gold); }

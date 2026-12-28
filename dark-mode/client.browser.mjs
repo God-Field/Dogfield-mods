@@ -176,7 +176,17 @@ describe('Dark mode', {concurrency: 3}, () => {
       await reload(page);
       await page.locator('.hand .hand-card-face').nth(1).click();
       await look(page, 'chosen');
-      put(app, path, {players: players.map(player => ({...player, curses: player.id === 1 ? ['fog'] : []}))});
+      put(app, path, {gf: 40, players});
+      await reload(page);
+      await page.locator('.backdrop[data-darkness]').waitFor();
+      await page.locator('.hand .hand-card-face').nth(1).click();
+      await page.locator('.board-target').waitFor();
+      await look(page, 'doomed');
+      // The words of the Apocalypse, an alert and the end, which are also gone too soon.
+      await page.locator('.board').evaluate(board => board.insertAdjacentHTML('beforeend', `<div class="apocalypse-banner"><b class="fit">Apocalypse</b><b class="fit">Everybody dies</b></div>
+        <div class="command-alert" data-dark="true" style="top: 300px; animation: none">Alert</div><div class="ending" style="top: 0"><div class="ending-banner" data-dark="true">Victory</div></div>`));
+      await look(page, 'doomed-words');
+      put(app, path, {gf: 1, players: players.map(player => ({...player, curses: player.id === 1 ? ['fog'] : []}))});
       await reload(page);
       await reload(other.page);
       await page.locator('.backdrop[data-fog]').waitFor();
