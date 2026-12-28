@@ -32,7 +32,7 @@ describe('Flash 2013', {concurrency: 2}, () => {
     await becomes(async () => { await rest(page); return seen(page); }, real(answer(), catalog));
     assert.equal(await hp.first().innerText(), '3');
     // Fog hides everybody else, and used miracles cannot be discarded.
-    const game = structuredClone(answer()), miracle = catalog.find(({name}) => name === '<Song>');
+    const game = structuredClone(answer()), miracle = catalog.find(({name}) => name === '#Song');
     Object.assign(game, {attackTurnPlayerId: 1, attacks: [], events: [], updateCount: game.updateCount + 1, players: [
       {...player(1, 'Prophet', {userId: userId(app, path), curses: ['fog'], items: [{id: 1, modelId: shell.id}, {id: 2, modelId: miracle.id, used: true}]}), team: 1},
       {...player(2, 'Friend', {isBot: true}), team: 1}, {...player(3, 'Bot', {isBot: true}), team: 2},
