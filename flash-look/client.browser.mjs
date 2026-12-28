@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {becomes, boxes, desktop, enterRoom, finish, open, overlap, person, phone, press, put, rest, slot, userId, visit} from '#modern-tests/helpers.mjs';
+import {becomes, boxes, choose, desktop, enterRoom, finish, open, overlap, person, phone, press, put, rest, slot, userId, visit} from '#modern-tests/helpers.mjs';
 import {loadDefaults} from '#server/tests/mod-fixtures.mjs';
 import {Store} from '#server/store.ts';
 
@@ -109,5 +109,24 @@ describe('Flash look', {concurrency: 2}, () => {
     await guest.page.locator('.watch-button').nth(1).click();
     await becomes(() => guest.page.locator('.hand-card[data-filled]').count(), 3, 'the hand is that of the watched player');
     assert.deepEqual([app, host, guest].flatMap(({errors}) => errors), []);
+  });
+
+  for (const [name, window] of Object.entries({desktop, phone})) test(`the rooms of Open Melee (${name})`, async t => {
+    const app = await open(t, window, {mods: await loadDefaults(undefined, 'flash-look,open-melee')}), {page} = app;
+    page.setDefaultTimeout(8000);
+    const host = await visit(t, window, app, {name: 'Hera'});
+    for (const player of [host, app]) await choose(player.page, 'Open Melee');
+    await press(host.page, 'New Room');
+    await press(host.page, 'Create');
+    await page.locator('.open-room').waitFor();
+    await shoot(page, `look-rooms-${name}`);
+    const [row, ...parts] = await boxes(page, '.open-room, .open-room > *');
+    for (const [index, part] of parts.entries()) {
+      assert.ok(part.x >= row.x && part.right <= row.right && part.y >= row.y && part.bottom <= row.bottom);
+      for (const next of parts.slice(index + 1)) assert.equal(overlap(part, next), false, 'nothing in a row covers something else');
+    }
+    await page.locator('.open-room').click();
+    await page.locator('.team-button').first().waitFor();
+    assert.deepEqual([...app.errors, ...host.errors], []);
   });
 });
