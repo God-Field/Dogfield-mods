@@ -86,6 +86,7 @@ describe('Flash extras', {concurrency: 2}, () => {
       await choose(page, /^Free Fight Field/);
       await page.locator('.open-room').waitFor();
       assert.deepEqual(await page.locator('.room-name').allInnerTexts(), ["Hera's room"]);
+      await becomes(() => page.locator('.flash-visitors > span').allInnerTexts(), ['Prophet']);
       await shot('rooms');
       await page.locator('.open-room').click();
       for (const player of [page, other.page]) await press(player, 'Solo');

@@ -60,6 +60,16 @@ const Field = ({ name, children }: { name: string; children: (account: State) =>
   );
 };
 
+const FreeFight = () => {
+  const visitors = useSignal<string[]>([]);
+  const list = async () => {
+    const answer = await mod.query('rooms', userName.value);
+    visitors.value = answer.visitors;
+    return answer;
+  };
+  return <Rooms list={list}><aside class="flash-visitors"><b>{text('players', { count: visitors.value.length })}</b>{visitors.value.map((name, index) => <Fit key={index}>{name}</Fit>)}</aside></Rooms>;
+};
+
 const Duel = () => <Field name="duel">{({ hasTicket, canDuel, bonus, round, counts }) => <>
   <dl class="flash-box"><dt>{text('charge')}</dt><dd>{hasTicket ? <Ticket /> : <Coins count={50} />}</dd><dt>{text('bonus')}</dt><dd><Coins count={50} /></dd></dl>
   <dl class="flash-box"><dt>{text('currentResult')}</dt><dd>{scoreOf(round)}</dd><dt>{text('scoreBonus')}</dt><dd><Coins count={bonus} /></dd></dl>
@@ -169,6 +179,6 @@ const Reward = ({ battle }: { battle: Battle }) => {
 };
 
 export default {
-  screens: { 'flash-free-fight': () => <Rooms list={() => mod.query('rooms')} />, 'flash-duel': Duel, 'flash-spirit': Spirit, records: Records, book: Book },
+  screens: { 'flash-free-fight': FreeFight, 'flash-duel': Duel, 'flash-spirit': Spirit, records: Records, book: Book },
   views: [after(BoardView, Reward)],
 } satisfies ClientMod;

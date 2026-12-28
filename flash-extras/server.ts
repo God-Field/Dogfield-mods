@@ -57,6 +57,8 @@ const caveOf = (rooms: RoomService, userId: string) => {
 let service: RoomService;
 /** When somebody last looked at the page of the Duel. */
 const visitors = new Map<string, number>();
+/** The same for the Free Fight Field, whose page shows their names. */
+const fighters = new WeakMap<RoomService, Map<string, { name: string; time: number }>>();
 
 function recordDuel(account: Account, isWon: boolean, isDraw: boolean, causes: string[]): Partial<Account> {
   const date = new Date().toISOString().slice(0, 10), { years, round } = account;
@@ -102,7 +104,13 @@ export default {
   },
 
   queries: {
-    rooms: listRooms(FREE),
+    rooms({ rooms, userId, data }) {
+      const now = Date.now(), present = fighters.get(rooms) ?? new Map();
+      fighters.set(rooms, present);
+      if (typeof data === 'string' && data) present.set(userId, { name: data.slice(0, 100), time: now });
+      for (const [id, { time }] of present) if (now - time > 5000) present.delete(id);
+      return { ...listRooms(FREE)({ rooms }), visitors: [...present.values()].map(({ name }) => name) };
+    },
     state({ rooms, userId }) {
       const now = Date.now(), account = accountOf(rooms, userId), { opponents: _, drawnAt, ...own } = account;
       visitors.set(userId, now);
