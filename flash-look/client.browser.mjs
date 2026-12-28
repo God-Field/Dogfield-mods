@@ -1,6 +1,6 @@
 import {describe, test} from 'node:test';
 import assert from 'node:assert/strict';
-import {becomes, boxes, desktop, enterRoom, open, overlap, person, phone, press, put, rest, slot} from '#modern-tests/helpers.mjs';
+import {becomes, boxes, desktop, enterRoom, open, overlap, person, phone, press, put, rest, slot, visit} from '#modern-tests/helpers.mjs';
 import {loadDefaults} from '#server/tests/mod-fixtures.mjs';
 
 const shoot = (page, name) => process.env.SHOTS && page.screenshot({path: `${process.env.SHOTS}/${name}.png`});
@@ -42,5 +42,29 @@ describe('Flash look', {concurrency: 2}, () => {
     await shoot(page, `look-effect-${name}`);
     assert.ok(requests.includes('/flash/assets/sounds/card.mp3'));
     assert.deepEqual([failed.filter(url => url.includes('/flash/')), app.errors], [[], []]);
+  });
+
+  for (const [name, window] of Object.entries({desktop, phone})) test(`the pages before a battle (${name})`, async t => {
+    const app = await open(t, window, {mods: await loadDefaults(undefined, 'flash-look')}), {page} = app, isDesktop = name === 'desktop';
+    page.setDefaultTimeout(8000);
+    await page.locator('.back').click();
+    await page.locator('.home').waitFor();
+    assert.equal(await page.locator('.home-logo').isVisible(), !isDesktop, 'the picture of the desktop has a logo of its own');
+    await shoot(page, `look-home-${name}`);
+    await page.locator('input:visible').first().press('Enter');
+    await enterRoom(app, 'private');
+    const other = await visit(t, window, app, {name: 'Hera'});
+    await press(other.page, /Hidden Melee/);
+    await press(other.page, 'Chant');
+    for (const {page} of [app, other]) await page.locator('.team-button').first().click();
+    await page.locator(isDesktop ? '.fighter' : '.lobby-entry', {hasText: 'Hera'}).waitFor();
+    assert.equal(await page.locator('.flash-users').count(), isDesktop ? 1 : 0);
+    await shoot(page, `look-room-${name}`);
+    await press(page, 'Start Battle');
+    await page.locator('.battle').waitFor();
+    await becomes(() => page.locator('.flash-users').count(), 0, 'the list is not in front of the hand');
+    if (isDesktop) await page.locator('.flash-users-toggle').click();
+    await becomes(() => page.locator('.flash-users').count(), isDesktop ? 1 : 0);
+    assert.deepEqual([...app.errors, ...other.errors], []);
   });
 });
