@@ -10,7 +10,7 @@
 .flash-coins { display: inline-flex; align-items: center; gap: 6px; }
 .flash-coins::after { width: 24px; height: 24px; background: url("/flash/assets/images/component/coin/god_coin_icon.png"); content: ""; }
 
-.flash-field { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 100%; padding: 45px 0 15px; }
+.flash-field { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 10px; min-height: 100%; padding: 45px 0 15px; }
 .flash-purse { position: absolute; top: 0; right: 0; display: flex; align-items: center; gap: 8px; min-width: 100px; height: 32px; padding: 0 6px; border: 2px solid var(--edge); background: var(--cream); color: var(--brand); font-size: 21px; }
 .flash-purse .flash-coins { margin-left: auto; }
 .flash-extras { display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 10px; }
