@@ -1,7 +1,11 @@
 import {describe, test} from 'node:test';
 import assert from 'node:assert/strict';
-import {becomes, boxes, desktop, enterRoom, open, overlap, person, phone, press, put, rest, slot, visit} from '#modern-tests/helpers.mjs';
+import {mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {becomes, boxes, desktop, enterRoom, finish, open, overlap, person, phone, press, put, rest, slot, userId, visit} from '#modern-tests/helpers.mjs';
 import {loadDefaults} from '#server/tests/mod-fixtures.mjs';
+import {Store} from '#server/store.ts';
 
 const shoot = (page, name) => process.env.SHOTS && page.screenshot({path: `${process.env.SHOTS}/${name}.png`});
 
@@ -72,5 +76,38 @@ describe('Flash look', {concurrency: 2}, () => {
     if (isDesktop) await page.locator('.flash-users-toggle').click();
     await becomes(() => page.locator('.flash-users').count(), isDesktop ? 1 : 0);
     assert.deepEqual([...app.errors, ...other.errors], []);
+  });
+
+  for (const [name, window] of Object.entries({desktop, phone})) test(`the end of a battle with Replays and Spectator (${name})`, async t => {
+    const directory = mkdtempSync(join(tmpdir(), 'dogfield-look-'));
+    t.after(() => rmSync(directory, {recursive: true, force: true}));
+    const app = await open(t, window, {mods: await loadDefaults(undefined, 'flash-look,replays,spectator'), store: new Store(join(directory, 'state.json'))}), {page} = app;
+    page.setDefaultTimeout(8000);
+    const path = await enterRoom(app, 'training'), [, mode, , roomId] = path.split('/');
+    app.rooms.invoke('start-game', userId(app, path), {mode, roomId, playerCount: 9, gf: 50});
+    finish(app, path);
+    await page.reload();
+    await page.locator('input:visible').first().press('Enter');
+    await page.locator('.replay-actions').waitFor();
+    const showsWinners = message => becomes(() => page.locator('.ending').evaluate(ending => getComputedStyle(ending).opacity), '1', message);
+    await showsWinners('the winners follow GAME OVER');
+    await shoot(page, `look-ending-${name}`);
+    const places = await boxes(page, '.replay-actions > button, .ending .name-badge, .reset-button');
+    for (const [index, box] of places.entries()) for (const next of places.slice(index + 1)) assert.equal(overlap(box, next), false, 'no button covers a winner');
+    await press(page, 'Watch replay');
+    const position = page.getByRole('slider', {name: 'Position'});
+    await position.fill(await position.getAttribute('max'));
+    await page.locator('.ending').waitFor();
+    await showsWinners('a replay that stands still shows the winners');
+
+    const [host, guest] = [await visit(t, window, app, {name: 'Hera'}), await visit(t, window, app, {name: 'Zeus'})];
+    const room = await enterRoom({...app, page: host.page}, 'private');
+    await press(guest.page, /Hidden Melee/);
+    await press(guest.page, 'Chant');
+    await becomes(() => app.store.get(room).users.length, 2);
+    put(app, room, {players: [person(1, 'Hera', {isBot: false}), person(2, 'Ares', {items: [1, 2, 3].map(id => slot(id, id))})]});
+    await guest.page.locator('.watch-button').nth(1).click();
+    await becomes(() => guest.page.locator('.hand-card[data-filled]').count(), 3, 'the hand is that of the watched player');
+    assert.deepEqual([app, host, guest].flatMap(({errors}) => errors), []);
   });
 });

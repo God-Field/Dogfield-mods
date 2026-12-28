@@ -93,13 +93,19 @@
 :is(.flash-start, .flash-over) > img { position: absolute; inset: 0; max-width: 100%; margin: auto; animation: flash-count var(--fast) linear both; }
 .flash-start > img:last-child, .flash-over > img { animation: flash-grows var(--fast) linear backwards; }
 .flash-over { pointer-events: none; animation: vanish .01s var(--message) forwards; }
-.board:has(~ .flash-over) .ending, .flash-message:has(~ .flash-over) { animation: appear .01s var(--message) backwards; }
-:is(.apocalypse-banner, .opening-banner, :root:not([data-layout="desktop"]) .ending-banner) { background: none !important; color: #ff66aa !important; -webkit-text-stroke: 6px #4a4a4a; paint-order: stroke fill; filter: drop-shadow(2px 3px 2px #0008); }
+/* A replay can stand still at any moment, so it goes straight to the winners. */
+.shell[data-view="replay-battle"] .flash-over { display: none; }
+.shell:not([data-view="replay-battle"]) .board:has(~ .flash-over) .ending, .flash-message:has(~ .flash-over) { animation: appear .01s var(--message) backwards; }
+:is(.apocalypse-banner, .opening-banner, :root:not([data-layout="desktop"]) .ending-banner) { background: none !important; box-shadow: none !important; color: #ff66aa !important; -webkit-text-stroke: 6px #4a4a4a; paint-order: stroke fill; filter: drop-shadow(2px 3px 2px #0008); }
 
 /* Buttons, boxes and counters that came later, in the manner of the old ones */
 .gf, .doom-counter { border: 0 !important; border-radius: 0 !important; background: url("/flash/assets/images/component/game/inning_count.png") center / 100% 100% !important; color: var(--text) !important; font-weight: 400 !important; & b, & > span { color: #dd0077; } }
-.doom-counter[data-dark="true"] { background-color: #dd5577 !important; background-blend-mode: multiply !important; }
+.doom-counter[data-dark="true"] { background-color: #dd5577 !important; background-blend-mode: multiply !important; &, & > span { color: white !important; } }
 :is(.tiebreak-button, .room-button, .settings-action, .settings-title) { border: 2px solid; border-color: #ffeecc #bb7733 #bb7733 #ffeecc; border-radius: 0; background: linear-gradient(#ffe8b0, #ffb055); color: var(--text); font-weight: 400; &::after { content: none; } }
+.battle .replay-actions > button, .replays .replays-tools > button, .replays .replays-more { border: 2px solid; border-color: #ffeecc #bb7733 #bb7733 #ffeecc; border-radius: 0 !important; background: linear-gradient(#ffe8b0, #ffb055); color: var(--text); font-weight: 400; }
+.replays .replays-tools > button[aria-pressed="false"] { border-color: #888888; background: #f4ede0; }
+.replays { & :is(.replay-watch, .replay-download, .replays-note) { border: 1px solid #888888; border-radius: 0; background: #f4ede0; } }
+.replay-controls > select { border-radius: 0 !important; background: #f4ede0 !important; }
 /* Phones keep their layout, but not the round corners. */
 :root:not([data-layout="desktop"]) {
   & :is(.top-bar, .bottom-bar) { background: url("/flash/assets/images/component/main/bar_top.png") 0 0 / auto 100%; }
@@ -376,8 +382,9 @@
   & .battle-arena:has(.command-button[data-side="1"]) .gauge > i { background-image: url("/flash/assets/images/component/game/time_gauge/defense.png"); }
 
   & .ending, & .ending[data-draw="true"] { inset: 2px auto auto 10px; gap: 4px; width: 640px; height: 380px; padding: 5px 0 0 20px; background: url("/flash/assets/images/component/game/winner/list.png"); }
-  & .ending-banner, & .ending[data-draw="true"] .ending-banner { width: 270px; height: 65px; margin: 0; border-radius: 0; background: none; color: var(--hot-pink); font-size: 44px; line-height: 65px; }
+  & .ending-banner, & .ending[data-draw="true"] .ending-banner { width: 270px; height: 65px; margin: 0; border-radius: 0; background: none; color: var(--hot-pink); box-shadow: none; font-size: 44px; line-height: 65px; }
   & .ending .name-badge { flex: none; margin-left: 10px; }
+  & .replay-actions { top: 14px; left: 295px; width: 348px; }
   & :is(.reset-button, .rating-button) { top: 316px; left: 400px; width: 230px; height: 50px; border-width: 3px; font-size: 28px; line-height: 44px; }
 
   /* The players */
