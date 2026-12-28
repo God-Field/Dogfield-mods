@@ -1,0 +1,114 @@
+/* The same on every screen: colors, letters and backgrounds. */
+:root {
+  --font: "Droid Serif", "Noto Serif", Georgia, serif;
+  --page: #4aa090; --pink: #ff0099; --cream-yellow: #ffdd99; --tan: #dd9944;
+}
+.shell:is([data-view$="battle"], [data-view="lobby"], [data-view="matching"]) .backdrop:not([data-darkness], [data-fog]) { background-image: url("/flash/assets/images/component/game/background.jpg") !important; }
+.shell[data-view="home"] .backdrop { background-image: url("/flash/assets/images/component/offline/background.jpg") !important; }
+.shell:not([data-view$="battle"], [data-view="lobby"], [data-view="matching"], [data-view="home"]) .backdrop { background-image: url("/flash/assets/images/component/offline/entrance/background.jpg") !important; }
+.backdrop[data-fog] { background-image: url("/flash/assets/images/component/game/fog.jpg") !important; }
+.main-action { border-color: #ffeecc #bb7733 #bb7733 #ffeecc; border-radius: 4px; background: linear-gradient(#ffe8b0, #ffb055); }
+.main-action::before { border-radius: 4px; }
+.flap { background: url("/flash/assets/images/component/game/item/cover.png") 0 0 / 100% 100%; }
+.flap::after { content: none; }
+.bubble { background: url("/flash/assets/images/component/game/card.png") 0 0 / 100% 100%; }
+.bubble :is(.bubble-title, .bubble-body) { background: none; }
+.bubble-title::after { content: none; }
+
+/* Pictures of words and numbers in the place of the effects */
+.flash-effect {
+  --side-x: 0px; position: absolute; top: 130px; left: calc(20px + var(--side-x)); display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  width: 300px; height: 150px; animation: flash-lands var(--fast) ease-out;
+}
+.effects:has(> .flash-effect) { overflow: visible; }
+.flash-effect[data-side="1"] { --side-x: var(--half); }
+.flash-effect > img { flex: 0 1 auto; min-width: 0; object-fit: contain; }
+.flash-effect:is([data-kind="damage"], [data-kind="stat"]) > img { max-height: 100px; }
+.flash-effect[data-kind="damage"] { height: 190px; }
+.flash-effect[data-kind="death"] { animation: flash-rises var(--death) ease-in forwards; }
+.flash-effect > .flash-caption { margin: -20px 0 0 80px; }
+.flash-start { position: absolute; top: 120px; left: 20px; width: calc(2 * var(--half) - 40px); height: 150px; }
+.flash-start > img { position: absolute; inset: 0; max-width: 100%; margin: auto; animation: flash-count var(--fast) ease-out both; }
+.flash-start > img:last-child { animation: flash-lands var(--fast) ease-out backwards; }
+@keyframes flash-lands { from { scale: 2; opacity: 0; } }
+@keyframes flash-count { from { scale: 2; opacity: 0; } 60%, 99% { scale: 1; opacity: 1; } to { opacity: 0; } }
+@keyframes flash-rises { 50% { translate: 0; opacity: 1; } to { translate: 0 -150px; opacity: 0; } }
+
+:root[data-layout="desktop"] {
+  & .top-bar { background: url("/flash/assets/images/component/main/bar_top.png") 0 0 / 100% 100%; }
+  & .bottom-bar { background: url("/flash/assets/images/component/main/bar_bottom.png") 0 0 / 100% 100%; }
+  & .bar-button-face { border-radius: 2px; background: url("/flash/assets/images/component/main/volume/background.png") 0 0 / 100% 100%; }
+  & .doom-counter { border: 0; border-radius: 0; background: url("/flash/assets/images/component/game/inning_count.png") center / 100% 100%; font-weight: 400; line-height: 28px; }
+
+  /* The menu is a list of long buttons. */
+  & .menu, & .menu[data-crowded="true"] { display: flex; justify-content: safe center; gap: 14px; height: 100%; padding: 20px 0; }
+  & .mode-card {
+    --ground: white; display: grid; grid-template: 50px / 255px 130px 400px; align-content: center; justify-content: center; gap: 10px;
+    width: 900px; height: 80px; padding: 0; border-radius: 40px; background: linear-gradient(#66b09c, #d8f4e4 35%, #8ccdb8); box-shadow: inset 0 0 0 1px #559988, inset 0 6px 8px -3px #ffffffcc;
+    &::after { content: none; }
+    & > * { width: auto; margin: 0; padding: 0 12px; background: var(--ink-tone); color: var(--ground); font-weight: 400; line-height: 50px; }
+    & > .mode-name { border-radius: 25px 0 0 25px; font-size: 32px; }
+    & > .mode-players { font-size: 18px; white-space: nowrap; }
+    & > .mode-about { overflow: hidden; border-radius: 0 25px 25px 0; font-size: 20px; text-align: left; white-space: nowrap; text-overflow: ellipsis; }
+  }
+  & .mode-card[data-mode="training"] { --ground: var(--brand); --ink-tone: var(--mint); }
+  & .mode-card[data-mode="private"] { --ground: var(--mint); --ink-tone: var(--brand); }
+  & .mode-card[data-mode="duel"] { background: linear-gradient(#ff99d5, #ffeef8 35%, #ffbbe2); }
+  & .mode-card[data-key="flash-spirit"] { background: linear-gradient(#999999, white 35%, #cccccc); }
+
+  /* Names and values */
+  & .name-badge {
+    --team-0-ground: url("/flash/assets/images/component/game/commander/single.png") 0 0 / 100% 100%;
+    --team-1-ground: url("/flash/assets/images/component/game/commander/team1.png") 0 0 / 100% 100%;
+    --team-2-ground: url("/flash/assets/images/component/game/commander/team2.png") 0 0 / 100% 100%;
+    border-radius: 0; box-shadow: none; font-weight: 400;
+  }
+  & .fighter {
+    --team-0-ground: url("/flash/assets/images/component/game/status/single_up.png") 0 0 / calc(340 * var(--u)) 100%;
+    --team-1-ground: url("/flash/assets/images/component/game/status/team1_up.png") 0 0 / calc(340 * var(--u)) 100%;
+    --team-2-ground: url("/flash/assets/images/component/game/status/team2_up.png") 0 0 / calc(340 * var(--u)) 100%;
+    --team-3-ground: url("/flash/assets/images/component/game/status/team3_up.png") 0 0 / calc(340 * var(--u)) 100%;
+    --team-4-ground: url("/flash/assets/images/component/game/status/team4_up.png") 0 0 / calc(340 * var(--u)) 100%;
+  }
+  & .fighter-name { border-radius: 0; box-shadow: none; font-weight: 400; }
+  & .fighter-stat b { font-weight: 400; }
+  & :is(.fighter, .name-badge) .team-icon:is([style*="team-0"], [style*="team-1"], [style*="team-2"]), & .fighter .team-icon:is([style*="team-3"], [style*="team-4"]) { visibility: hidden; }
+  & .fighters { justify-content: center; gap: 2px; height: 360px; padding: 0; }
+  & .miracles-button { top: 410px; }
+
+  /* The board is a little smaller, because the hand needs more room. */
+  & .battle-arena { position: absolute; top: 0; left: 0; display: block; width: var(--board-width); height: 424px; zoom: .84; }
+  & .command-button { height: 350px; }
+  & .board-panel { top: 354px; left: calc(45px + var(--side-x)); width: 155px; height: 36px; border-radius: 0; background: url("/flash/assets/images/component/game/command/value.png") 0 0 / 100% 100% !important; font-size: 24px; font-weight: 400; line-height: 36px; }
+  & .board-panel:not([data-framed="true"]) { color: var(--text) !important; }
+  & .board-panel[data-framed="true"]::after { content: none; }
+  & .board-panel > img { top: 8px; left: 5px; }
+  & .board-panel .fit { width: 145px; }
+  & .battle-arena:has(.command-button[data-side="0"]) .board-panel[data-side="0"],
+  & .battle-arena:has(.command-button[data-side="1"]) .board-panel[data-side="1"] {
+    left: calc(20px + var(--side-x)); width: 298px; height: 45px; padding-left: 22px; background-image: url("/flash/assets/images/component/game/command/ok_button_up.png") !important; line-height: 45px;
+    & > img { top: 12px; left: 27px; }
+  }
+  & .battle-arena:has(.command-button[data-side="0"]:hover) .board-panel[data-side="0"],
+  & .battle-arena:has(.command-button[data-side="1"]:hover) .board-panel[data-side="1"] { background-image: url("/flash/assets/images/component/game/command/ok_button_over.png") !important; }
+  & .board-target { width: 70px; height: 46px; top: 7px; left: calc(var(--half) - 32px); rotate: none; background: url("/flash/assets/images/component/game/commander/target_arrow_right.png") 0 0 / 100% 100%; }
+  & .board-target[data-side="0"] { background-image: url("/flash/assets/images/component/game/commander/target_arrow_left.png"); }
+  & .board-target .icon { display: none; }
+  & .ending-banner { border-radius: 0; background: #445566cc; color: #ffee99; font-weight: 400; }
+
+  & .gauge { top: 400px; width: 794px; height: 24px; background: url("/flash/assets/images/component/game/time_gauge/cover.png") 0 0 / 100% 100%; }
+  & .gauge > i { top: 8px; left: 71px; width: 715px; height: 7px; border-radius: 0; background: url("/flash/assets/images/component/game/time_gauge/attack.png") 0 0 / 100% 100%; }
+  & .battle-arena:has(.command-button[data-side="1"]) .gauge > i { background-image: url("/flash/assets/images/component/game/time_gauge/defense.png"); }
+
+  /* The hand */
+  & .battle-lower::before { position: absolute; top: 356px; left: 0; width: 667px; height: 304px; background: url("/flash/assets/images/component/game/item/list.png"); content: ""; }
+  & :is(.hand, .trade-card) { --tile: 97px; --pitch-x: 83px; --pitch-y: 99px; --first-row: 2px; --label-top: 80px; --label-height: 16px; }
+  & .hand { top: 356px; left: 3px; width: 664px; height: 304px; }
+  & .hand-card-label { padding: 0 2px; border-radius: 0; background: url("/flash/assets/images/component/game/item/tag_attack.png") 0 0 / 100% 100%; font-size: 14px; font-weight: 400; line-height: 16px; }
+  & .hand-card-used { display: none; }
+  & :is(.trade-card, .flash-pray) { position: absolute; top: 564px; left: 588px; width: 70px; height: 70px; }
+  & .trade-card { --card: 70px; }
+  & .flash-pray { left: 506px; }
+  & .flash-pray:disabled { opacity: .5; }
+  & .battle-preview { top: 480px; left: 688px; padding: 12px; border: 5px ridge #998844; background: #ddffcc; }
+}
