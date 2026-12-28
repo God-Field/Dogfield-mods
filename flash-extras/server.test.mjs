@@ -139,7 +139,7 @@ test('the records count what killed the loser', () => {
   };
   const weapon = fight('a', ({ play }) => play(['God Sword']));
   assert.deepEqual([weapon.player.beat, weapon.other.die, weapon.player.die], [{ weapons: 1, none: 1 }, { weapons: 1, none: 1 }, undefined]);
-  assert.deepEqual(fight('b', ({ play }) => play(['<Fireball>'])).other.die, { miracles: 1, fire: 1 });
+  assert.deepEqual(fight('b', ({ play }) => play(['#Fireball'])).other.die, { miracles: 1, fire: 1 });
   assert.deepEqual(fight('c', ({ other, play }) => { other.hp = 99; play(['Shadow Dart']); }).other.die, { weapons: 1, darkness: 1 });
   const ill = fight('d', ({ battle, player }) => { player.curses = ['hell']; battle.finishTurn(); });
   assert.deepEqual([ill.player.die, ill.other.beat], [{ disease: 1 }, { disease: 1 }]);
