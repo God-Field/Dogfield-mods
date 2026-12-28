@@ -1,27 +1,142 @@
-/* The colors of the interface have names, which modern/src/design/tokens.css lists. */
-:root {
-  --page: #0c1a16;
-  --text: #d8e0dc;
-  --slate: #9ab4b4;
-  --gray: #777777;
+/*
+ * Neutral dark surfaces, light text, and strong colors only for what counts: titles, teams, elements and things to press.
+ * The game writes `--brand` on `--mint` and the other way around, which only works with light colors. So everything here
+ * is either a dark surface with colored text, or a filled part with white text.
+ * Flash look is made of bright pictures, so there is no dark mode while it is on.
+ */
+:root:not([data-flash-look]) {
+  body { background: #0c0f14; color-scheme: dark; }
+  #app {
+    --sky: #131d33; --night: #0c0f14; --surface: #1a1f29; --raised: #28303e; --edge: #414c5f; --light: #e6e9ef; --muted: #9ca7b8;
+    --green-text: #4fd1a1; --green-fill: #1c7a5b;
+    --blue-text: #72b7f5;  --blue-fill: #2763a5;
+    --pink-text: #f58ab5;  --pink-fill: #b03a6c;
+    --red-text: #ff8585;   --red-fill: #bf3b41;
+    --gold: #edb94f;       --gold-edge: #ffdc8f; --on-gold: #251a04;
 
-  /* Pairs that write on each other: both change, so they stay readable either way around. */
-  --brand: #4fb598;       --mint: #12241f;
-  --brand-blue: #5fb0d0;  --lavender: #141f2b;
-  --pink: #e07ba7;        --rose-whisper: #2b1620;
-  --blue: #6fb4e4;        --blue-light: #355c86;
-  --indigo: #8f8fff;
-  --leaf: #8cc84f;        --cream: #171a12;
-  --tan: #8a7c50;         --cream-yellow: #3a321c;
+    --page: var(--night); --slate: var(--muted); --gray: #8590a2; --hot-pink: #ff6fa3;
+    --neutral: var(--raised); --input: #10141b; --olive: #7c899c;
+    --cream-yellow: var(--raised); --tan: var(--gold); --yellow-pale: #3d3414; --khaki: #8f7a2e;
+    --yellow-whisper: #302a14; --mint-pale: var(--surface); --note-green: var(--surface); --chat-green: #12161d;
+    --orange-dark: #f7a35c; --pink-light: #ff9dbd; --periwinkle: #a3a8ff; --indigo: #a9a5ff; --violet: #4a4c96;
+    --amber-pale: #fff1cc; --olive-bright: #8a7420; --rose: var(--pink-fill); --orange: #f59a23; --leaf: var(--green-text);
+    --dim: rgb(4 6 10 / 72%);
 
-  --input: #24301a;       --olive: #a9b87a;
-  --chat-green: #1a2413;  --note-green: #1b2a20;
-  --mint-pale: #1c3329;   --yellow-whisper: #2b2a18;
-  --yellow-pale: #3a381c; --neutral: #232a2a;
+    --team-0-ground: #2a313e; --team-0-line: #98a4b8;
+    --team-1-ground: #173b2a; --team-1-line: #55cf8b;
+    --team-2-ground: #48202a; --team-2-line: #f57f8d;
+    --team-3-ground: #3d3614; --team-3-line: #e5c751;
+    --team-4-ground: #262e63; --team-4-line: #93a2ff;
+    --team-5-ground: #4a2c13; --team-5-line: #f5a355;
+    --team-6-ground: #113e47; --team-6-line: #52cbdc;
+    --team-7-ground: #43214d; --team-7-line: #de88ec;
+    --team-8-ground: #20242c; --team-8-line: #7b8698;
+  }
 
-  --team-0-ground: #2c3030; --team-1-ground: #1d3a1d; --team-2-ground: #40201f;
-  --team-3-ground: #38361b; --team-4-ground: #26264a;
-  --team-5-ground: #42301c; --team-6-ground: #1b3c3c;
-  --team-7-ground: #40203a; --team-8-ground: #222222;
+  /* Dark surfaces, also those that lie on a filled part. */
+  #app, #app :is(.bar-button-face, .chat-badge-face, .gf, .doom-counter, .user-sheet, .bubble, .stat-bar, .duel-summary-score) {
+    --brand: var(--green-text); --brand-blue: var(--blue-text); --blue: var(--blue-text); --blue-light: var(--blue-text);
+    --pink: var(--pink-text); --red: var(--red-text); --red-dark: var(--red-text); --text: var(--light);
+    --mint: var(--surface); --cream: var(--surface); --lavender: var(--surface); --rose-whisper: var(--surface);
+  }
+  /* Filled parts. */
+  #app :is(
+    .text-submit, .room-dialog-action, .lobby-side strong, .user-sheet-name, .user-sheet-actions button, .settings-action,
+    .count-option, .setting-step, .room-lock, .duel-summary, .matching, .opening-banner, .ending-banner, .command-alert, .abandon-dialog > button,
+    .offer-choice, .bubble-cost, .effects, .board-flash, .cup-round[data-current="true"] > strong, .cup-player[data-result="won"], .cup-panel, .cup-banner, .dungeon-wave,
+    .replays-tools > [aria-pressed="true"]
+  ) {
+    --brand: var(--green-fill); --brand-blue: var(--blue-fill); --leaf: var(--green-fill); --pink: var(--pink-fill); --red: var(--red-fill);
+    --hot-pink: var(--pink-fill); --periwinkle: #5a5fc4; --orange-dark: #a8551a;
+    --mint: #ffffff; --cream: #ffffff; --lavender: #ffffff; --rose-whisper: #ffffff;
+  }
+  /* The bars and the windows of rooms are surfaces, and their buttons are a step lighter. */
+  #app :is(.shell, .bar, .chat-composer, .room-button, .tiebreak-button, .tiebreak-picker, .gf.none, .mod-settings) { --brand: var(--surface); --mint: var(--light); }
+  #app :is(.shell-body, .dialog-host) { --brand: var(--green-text); --mint: var(--surface); }
+  /* Phones show it beside a notch. */
+  &:not([data-layout="desktop"]) #app { background: #141922; }
+  #app .shell { background: #141922; }
+  #app .bar { background: #141922; }
+  #app :is(.bar-button-face, .chat-badge-face) { --mint: var(--raised); --brand: var(--light); }
+  &[data-layout="landscape"] #app .bar :is(.bar-button, .room-toolbar-button) { --mint: var(--raised); --brand: var(--light); }
+  #app .bar :is(input, select) { color: var(--light); }
+
+  /* The clouds stay, in the blue of a night. Fog and darkness belong to the battle, so they keep their look. */
+  #app .shell-body:has(.backdrop) { background: var(--sky); }
+  #app .backdrop:not([data-fog], [data-darkness]) { background-color: transparent; filter: grayscale(1) contrast(1.4); opacity: .13; }
+  #app .backdrop[data-fog] { filter: brightness(.42); }
+  #app .backdrop[data-darkness] { filter: brightness(.3) saturate(1.2); }
+
+  /* What starts a game is the brightest thing on the screen. */
+  #app :is(.main-action, .mod-settings-update) { border-color: var(--gold-edge); background: var(--gold); color: var(--on-gold); }
+  #app .main-action:disabled { border-color: var(--edge); background: var(--raised); color: var(--muted); }
+
+  #app .mode-card { --ground: var(--surface); --ink-tone: var(--blue-text); }
+  #app .mode-card[data-mode="private"] { --ink-tone: var(--green-text); }
+  #app .mode-card[data-mode="duel"] { --ink-tone: var(--pink-text); }
+  #app .mode-card[data-key="tournament"] { --ink-tone: var(--orange-dark); }
+  #app .mode-card[data-key="dungeon"] { --ink-tone: #bf9cff; }
+  #app .mode-players { background: var(--raised); color: var(--light); }
+  #app .mode-about { color: var(--muted); }
+
+  #app .room-user { background: var(--raised); box-shadow: inset 0 0 0 1px var(--edge); color: var(--light); }
+  #app .lobby-entries { --team-line: var(--edge); }
+  #app .settings-delete, #app .delete-account .settings-action { background: var(--red-fill); }
+  #app .ranking { background: var(--night); }
+  #app .bible-category { background: var(--raised); color: var(--light); }
+  #app .bible-category[aria-current] { background: var(--blue-fill); color: #ffffff; }
+  #app :is(.bible-note, .bible-rate, .bible-element) { border-color: var(--edge); }
+  #app .bible-elements { background: var(--edge); }
+  #app :is(.bible, .bible-frame, .bible-content, .chat-log, .shell-body, .user-sheet) { border-color: #141922; }
+  #app .home-form .text-caption { color: var(--light); }
+  #app .chat-sender { --halo: var(--night); color: var(--green-text); }
+  #app .chat-text { --halo: var(--night); color: var(--light); }
+  #app .chat-text.team { color: var(--periwinkle); }
+
+  /* Mods in the windows of rooms and in Settings. */
+  #app .mod { --ground: var(--surface); border-color: var(--edge); }
+  #app .mod[data-on="true"] > fieldset { background: var(--raised); color: var(--ink-tone); }
+  #app .mod > fieldset .setting { color: var(--light); }
+  #app .mod[data-on="true"] > fieldset .setting { color: var(--ink-tone); }
+  #app .mod > fieldset input:checked::before { background: var(--raised); }
+
+  /* Elements have colors of their own, some of them too dark for a dark card. */
+  #app [style*="color: rgb(102, 102, 255)"], #app [style*="color: #6666ff"] { color: #9a9aff !important; }
+  #app [style*="color: rgb(0, 136, 0)"], #app [style*="color: #008800"] { color: #4cc24c !important; }
+  #app [style*="color: rgb(170, 85, 204)"], #app [style*="color: #aa55cc"] { color: #cf8aec !important; }
+  #app [style*="color: rgb(102, 136, 170)"], #app [style*="color: #6688aa"] { color: #8fb3d9 !important; }
+  /* Praying has the color of the other things to press. */
+  #app [style*="background: rgb(0, 136, 136)"], #app [style*="background: #008888"] { background: var(--green-fill) !important; color: #ffffff !important; }
+  #app .bubble { box-shadow: 0 0 0 1px var(--edge); }
+  /* The time that is gone stays visible. */
+  #app .gauge:has(> i) { border-radius: 0 5px 5px 0; background: var(--surface); }
+  #app .gauge > i:not([data-alarm="true"]) { background: #b8c4d6; }
+  /* The place to press on touch screens. */
+  &:not([data-layout="desktop"]) #app .command-button { background: rgb(255 255 255 / 9%); }
+  #app .effects { --text: #2a313e; --neutral: #eeeeee; --red-dark: #ff5c5c; --mint: #ffffff; --yellow-whisper: #ffffdd; --green: #0b8a3a; }
+
+  /* Tournament and Dungeon keep their own color. */
+  &[data-tournament-players] #app { --sky: #2a1a10; --green-text: #ffb066; --green-fill: #a8551a; --blue-text: #ffc48a; }
+  &[data-dungeon-waves] #app { --sky: #1d1535; --green-text: #c3a5ff; --green-fill: #6d47b3; --blue-text: #d0b8ff; }
+  #app .cup-match { background: var(--edge); color: var(--light); }
+  #app .cup-match[data-playing="true"] { box-shadow: 0 0 0 2px var(--gold); }
+  #app .cup-label { color: var(--light); }
+  #app .cup-round:not([data-current="true"]) > strong { background: var(--raised); color: var(--light); }
+  #app .cup-player[data-own="true"]:not([data-result="won"]) { background: var(--yellow-whisper); }
+  #app .cup-overview { box-shadow: 0 0 0 2px var(--edge); }
+
+  /* Open Melee */
+  #app .open-room { background: var(--raised); color: var(--light); }
+  #app .open-room .room-name { color: var(--light); }
+  #app .open-room .room-status { background: var(--surface); }
+  #app .open-room[data-state="waiting"] .room-status { color: var(--green-text); }
+  #app .room-players > * { color: var(--team-line); }
+  #app .room-players > i::before { background: var(--gray); }
+
+  /* Replays */
+  #app .replay-watch:hover { background: var(--raised); }
+  #app .replays-tools > button:not([aria-pressed="true"]), #app :is(.replays-more, .replay-download) { background: var(--raised); }
+  #app .replay-actions > button { background: var(--raised); color: var(--light); }
+  #app .replay-controls { accent-color: var(--green-text); --brand: var(--light); --mint: var(--raised); color: var(--light); }
+  #app .replay-controls > input { accent-color: var(--green-text); }
 }
-.backdrop { filter: brightness(.35) saturate(.8); }

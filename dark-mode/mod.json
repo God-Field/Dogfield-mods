@@ -1,5 +1,5 @@
 {
   "$schema": "../../dist/schemas/mod.schema.json",
   "name": "Dark mode",
-  "description": "Dark colors."
+  "description": "Dark screens with light text. Has no effect while Flash look is on."
 }

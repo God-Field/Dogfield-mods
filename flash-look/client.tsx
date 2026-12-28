@@ -26,6 +26,8 @@ import { RoomPage } from '#modern/rooms/RoomPage.tsx';
 import { Home } from '#modern/screens/Home.tsx';
 
 const mod = modTools('flash-look'), images = '/flash/assets/images', game = `${images}/component/game`;
+/** Tells the styles of other mods, such as Dark mode, that the look is on. */
+effect(() => { document.documentElement.toggleAttribute('data-flash-look', mod.isOn); });
 
 // Pictures
 
