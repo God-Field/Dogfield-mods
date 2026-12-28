@@ -33,7 +33,7 @@ function cardOf(item: FlashItem) {
   const curse = curses[extra] ?? curses[item.defenseExtra], isAttack = item.attackKind === 'ATK' && defenseKind !== 'COUNTER';
   const addsAttack = ['INCREASE_ATK', 'ADD_ATTRIBUTE'].includes(extra), isWide = extra === 'WIDE_ATK';
   return {
-    name: item.name.replaceAll('<br />', ' ').replace(/^#(.*)/, '<$1>'), category, ability: abilityOf(item), price: item.price, giftRate: item.embeddedWeight,
+    name: item.name.replaceAll('<br />', ' '), category, ability: abilityOf(item), price: item.price, giftRate: item.embeddedWeight,
     imageName: `/flash/assets/images/card/${type.toLowerCase()}/${item.image}.png`,
     combinesWith: ['trade/discard'],
     ...(element && { element }), ...(curse && { curse }),

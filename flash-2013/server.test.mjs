@@ -122,7 +122,7 @@ test('weapons can be discarded, and the Mortar cannot', () => {
   deal(player, 'Dangerous Pestle', 'Dangerous Mortar', 'Moon Shell');
   play(player, [0, 1, 2]);
   assert.deepEqual(ids(player), [card('Dangerous Mortar').id, card('Moon Shell').id]);
-  player.items.push({ id: 9, modelId: card('<Song>').id, used: true });
+  player.items.push({ id: 9, modelId: card('#Song').id, used: true });
   assert.throws(() => play(player, [0, 9]), 'used miracles stay');
 });
 
@@ -137,7 +137,7 @@ test('the Mortar makes the Pestle ten times stronger', () => {
 
 test('with Mirage the Pestle strikes every enemy, and those with a Mortar harder', () => {
   const { battle, players: [player, holder, other], deal, play, answer } = begin(['A', 'B', 'C']);
-  deal(player, 'Dangerous Pestle', '<Mirage>');
+  deal(player, 'Dangerous Pestle', '#Mirage');
   deal(holder, 'Dangerous Mortar');
   play(player, [1, 2]);
   answer(other);
@@ -159,7 +159,7 @@ test('phenomena do what they did', () => {
   const { players } = cause('magnetic-storm', ([first, second], deal) => {
     deal(first, ...repeat(3, 'Moon Shell'));
     deal(second, 'Heart Shell');
-    second.items.push({ id: 2, modelId: card('<Song>').id, used: true });
+    second.items.push({ id: 2, modelId: card('#Song').id, used: true });
   });
   assert.deepEqual(players.map((player) => ids(player).length), [3, 1, 0], 'hands keep their size');
   assert.equal(ids(players[1], true).length, 1, 'and used miracles their player');
