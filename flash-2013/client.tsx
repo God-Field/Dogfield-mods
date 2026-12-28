@@ -1,8 +1,11 @@
+import { createContext } from 'preact';
+import { useContext } from 'preact/hooks';
 import { Battle } from '#modern/battle/battle.ts';
 import { Command } from '#modern/battle/command.ts';
 import type { Fighter } from '#modern/battle/fighters.ts';
 import { StatRow } from '#modern/battle/RosterView.tsx';
-import { after, effect, modTools, room, signal, type ClientMod } from '#modern/mods/api.ts';
+import { Bubble, ItemBubble } from '#modern/cards/Bubble.tsx';
+import { after, effect, modTools, room, signal, state, wrap, type ClientMod } from '#modern/mods/api.ts';
 import { firestoreDocument, toInteropObject } from '#modern/platform.ts';
 
 const mod = modTools('flash-2013'), HAND = 16;
@@ -21,6 +24,9 @@ const FlashStatus = ({ fighter }: { fighter: Fighter }) => fighter.isHidden || f
   {battleState.value?.waiting?.includes(fighter.id) && <i class="flash-waiting" />}
   {fighter.guardian.value && <b class="flash-guardian-hp">{battleState.value?.hp?.[fighter.id] ?? 20}</b>}
 </>;
+
+/** Miracles have a price here, and a card shows its cost only when it has none. */
+const Cost = createContext(0);
 
 // Fog hides teammates too.
 const { fadeFog } = Battle.prototype, load = Battle.prototype['load'];
@@ -47,7 +53,14 @@ Command.prototype.submit = function (this: Command) {
 };
 
 export default {
-  views: [after(StatRow, FlashStatus)],
+  views: [
+    after(StatRow, FlashStatus),
+    wrap(ItemBubble, (Original) => (props) => <Cost.Provider value={props.item.price > 0 ? props.item.cost : 0}><Original {...props} /></Cost.Provider>),
+    wrap(Bubble, (Original) => ({ children, ...props }) => {
+      const cost = useContext(Cost);
+      return <Original {...props}>{children}{cost > 0 && <div class="flash-cost"><small>{state.translations.getGameText('cost')} MP</small>{cost}</div>}</Original>;
+    }),
+  ],
   events: {
     'flash-2013:state': ({ data }) => { battleState.value = toInteropObject(data.get('state')) as typeof battleState.value; },
     'flash-2013:damage': async ({ data, playerId, damage }, { board, effects, fighters }) => {
