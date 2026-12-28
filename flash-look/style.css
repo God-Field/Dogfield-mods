@@ -93,7 +93,7 @@
 :is(.flash-start, .flash-over) > img { position: absolute; inset: 0; max-width: 100%; margin: auto; animation: flash-count var(--fast) linear both; }
 .flash-start > img:last-child, .flash-over > img { animation: flash-grows var(--fast) linear backwards; }
 .flash-over { pointer-events: none; animation: vanish .01s var(--message) forwards; }
-.board:has(+ .flash-over) .ending { animation: appear .01s var(--message) backwards; }
+.board:has(~ .flash-over) .ending, .flash-message:has(~ .flash-over) { animation: appear .01s var(--message) backwards; }
 :is(.apocalypse-banner, .opening-banner, :root:not([data-layout="desktop"]) .ending-banner) { background: none !important; color: #ff66aa !important; -webkit-text-stroke: 6px #4a4a4a; paint-order: stroke fill; filter: drop-shadow(2px 3px 2px #0008); }
 
 /* Buttons, boxes and counters that came later, in the manner of the old ones */
