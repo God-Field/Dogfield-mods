@@ -288,7 +288,7 @@
   & .flash-ground { position: absolute; top: 506px; left: 667px; width: 357px; height: 202px; background: url("/flash/assets/images/component/room/chat_cover.png"); }
   & .flash-ground > p { height: 192px; margin: 5px; padding: 6px 12px; border-radius: 3px; background: #ddffcc; color: var(--text); font-size: 16px; line-height: 18px; white-space: pre-wrap; }
   & .flash-ground > u { position: absolute; bottom: 14px; left: 27px; color: var(--brand); font-size: 17px; cursor: help; }
-  & .flash-elements { position: absolute; z-index: 5; right: 347px; bottom: 10px; display: none; padding: 10px; border: 2px solid #888888; border-radius: 3px; background: #ddffcc; & .bible-explanations { width: 640px; margin: 0; } }
+  & .flash-elements { position: absolute; z-index: 5; right: 347px; bottom: 10px; display: none; padding: 10px; border: 2px solid #888888; border-radius: 3px; background: #ddffcc; color: var(--text); & .bible-explanations { width: 640px; margin: 0; } }
   & .flash-ground > u:hover + .flash-elements { display: block; }
 
   /* Royal Duel */
