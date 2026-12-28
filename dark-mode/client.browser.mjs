@@ -9,7 +9,7 @@ import {Store} from '#server/store.ts';
 
 const sizes = {desktop, phone, tablet: {width: 1180, height: 820, touch: true}};
 
-/** Words that are hard to read on what is behind them, and large parts that are still bright. */
+/** Words and icons that are hard to see on what is behind them, and large parts that are still bright. */
 const mistakes = page => page.evaluate(() => {
   const canvas = new OffscreenCanvas(1, 1).getContext('2d', {willReadFrequently: true});
   const read = color => {
@@ -37,15 +37,17 @@ const mistakes = page => page.evaluate(() => {
   };
   const found = new Set();
   for (const element of document.querySelectorAll('#app *')) {
-    if (!element.checkVisibility({opacityProperty: true, visibilityProperty: true}) || element.closest('svg, :disabled, option, input[type="checkbox"], .volume-thumb, .effects, [data-dead="true"]')) continue;
+    if (!element.checkVisibility({opacityProperty: true, visibilityProperty: true}) || element.closest('svg *, :disabled, option, input[type="checkbox"], .volume-thumb, [data-dead="true"]')) continue;
     const box = element.getBoundingClientRect(), style = getComputedStyle(element);
     const own = read(style.backgroundColor);
-    if (own[3] > .5 && !element.matches('.main-action, .mod-settings-update, .gauge > i') && light(own) > .35 && box.width * box.height > innerWidth * innerHeight / 200) found.add(`bright: ${name(element)}`);
-    if (!element.value && ![...element.childNodes].some(node => node.nodeType === 3 && node.data.trim())) continue;
+    if (own[3] > .5 && !element.closest('.main-action, .mod-settings-update, .gauge, .effects') && light(own) > .35 && box.width * box.height > innerWidth * innerHeight / 200) found.add(`bright: ${name(element)}`);
+    if (element.localName !== 'svg' && !element.value && ![...element.childNodes].some(node => node.nodeType === 3 && node.data.trim())) continue;
     const halo = style.textShadow === 'none' ? null : read(style.textShadow.match(/^(rgba?\([^)]*\)|color\([^)]*\))/)[0]);
     const below = halo ?? ground(element);
     if (!below || style.webkitTextStrokeWidth !== '0px') continue;
-    const ratio = contrast(over(read(style.color), below), below);
+    const color = read(style.color);
+    for (let at = element; at; at = at.parentElement) color[3] *= getComputedStyle(at).opacity;
+    const ratio = contrast(over(color, below), below);
     if (ratio < 3) found.add(`${ratio.toFixed(1)}: ${name(element)}`);
   }
   return [...found];
@@ -162,6 +164,16 @@ describe('Dark mode', {concurrency: 3}, () => {
       await reload(page);
       await page.locator('.command-button').waitFor();
       await look(page, 'battle');
+      // They are gone too soon to look at them, so these stay.
+      const effects = {
+        'fx-coins': '<div class="coins"><b>$20</b></div>', 'fx-damage': '<div><b class="fit">30</b></div>', 'fx-exchange': '<span class="icon"><svg viewBox="0 0 1 1"/></span>',
+        'fx-stat" data-stat="hp': '<b>10HP</b>', 'fx-stat" data-stat="mp': '<b>10MP</b>', 'fx-word" data-word="safe': '<b>Safe</b>', 'fx-word" data-word="poor': '<b>Poor</b>',
+        'fx-outcome': '<div data-outcome="hit"><b>Hit</b></div>', 'fx-outcome ': '<div data-outcome="miss"><b>Miss</b></div>', 'fx-death': '<div><b>Dead</b></div>',
+      };
+      await page.locator('.effects').evaluate((layer, effects) => { layer.innerHTML = effects; },
+        Object.entries(effects).map(([name, content]) => `<div class="effect"><div class="${name}">${content}</div></div>`).join(''));
+      await look(page, 'effects');
+      await reload(page);
       await page.locator('.hand .hand-card-face').nth(1).click();
       await look(page, 'chosen');
       put(app, path, {players: players.map(player => ({...player, curses: player.id === 1 ? ['fog'] : []}))});
