@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect } from 'preact/hooks';
 import { Button, Fit, TextForm, createRoom, modTools, mode, openDialog, openMode, state, useSignal, userName, type ClientMod } from '#modern/mods/api.ts';
 import { TeamIcon } from '#modern/design/teams.tsx';
@@ -44,10 +45,11 @@ const RoomRow = ({ id, name, users, state: status, gf, limit, players, places }:
   </Button>
 );
 
-const Rooms = () => {
+/** Other mods can show the rooms of their own mode with it, which their server.ts lists with `listRooms`. */
+export const Rooms = ({ list = () => mod.query('list'), children }: { list?: () => Promise<{ rooms: OpenRoom[] }>; children?: ComponentChildren }) => {
   const rooms = useSignal<OpenRoom[] | null>(null);
   useEffect(() => {
-    const load = () => mod.query('list').then((answer) => { rooms.value = answer.rooms; }, () => {});
+    const load = () => list().then((answer) => { rooms.value = answer.rooms; }, () => {});
     void load();
     const timer = setInterval(load, REFRESH_MS);
     return () => clearInterval(timer);
@@ -58,6 +60,7 @@ const Rooms = () => {
       <Button class="new-room" action={openForm}><Fit>{mod.text('newRoom')}</Fit></Button>
       {rooms.value?.map((room) => <RoomRow key={room.id} {...room} />)}
       {rooms.value?.length === 0 && <Fit class="no-rooms">{mod.text('none')}</Fit>}
+      {children}
     </section>
   );
 };

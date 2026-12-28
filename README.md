@@ -25,9 +25,12 @@ The mods in [`_default/`](_default/README.md) are on from the start. The owner o
 | `dungeon` | Data and code | A mode for friends on one team against waves of monsters: who plays, players who join later, and a banner in battles |
 | `_default/tournament` | Data and code | A mode whose room shows a bracket and opens a room for every game, games with the same luck and switched seats, and a game that opens by itself for its players when both are ready or the time is up, one chat for all of them that can also be limited to contestants or watchers, and a button in the top bar |
 | `spectator` | Data and code | Watching a battle through the eyes of its players: another hand in the place of the own one, buttons on names, and settings for the dead |
+| `flash-2013` | Code | The Flash version of 2013 as modes of its own: its cards, 20 HP for guardians, a new order every round, and a secret turn order that no player can read |
+| `flash-extras` | Code | What else the Flash version had, on top of `flash-2013`: the rooms of Open Melee with the old rules, duels and caves with bots for coins, a lottery and a book to collect. Coins and records that the server keeps, a queue that remembers who met, giving up that ends a battle, and pages made of the old pictures |
 | `starting-cards` | Code | A page to pick cards on, a choice that the server keeps for each player, and other opening hands |
 | `same-luck` | Code | Replacing the random numbers of a battle, with a secret that no player can read |
 | `dark-mode` | Interface | New colors, which players turn on in Settings |
+| `flash-look` | Interface | The pictures, sounds and layout of the Flash version, which players turn on in Settings: other pictures and sounds for the whole game, and a hand of another shape |
 | `_default/replays` | Code | Recording every game on the server, routes and files of its own, pages with their own bars, and a battle that the mod plays by itself. [More](_default/replays/README.md) |
 | `_default/save-account` | Interface | Buttons and windows in Settings, to go on with an account in another browser. No menu lists the mod, so players cannot turn it off |
 | `_default/no-store-buttons` | Interface | The smallest one: a single line of CSS that hides the buttons to the app stores |

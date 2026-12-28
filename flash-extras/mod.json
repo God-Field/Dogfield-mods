@@ -1,0 +1,7 @@
+{
+  "$schema": "../../dist/schemas/mod.schema.json",
+  "name": "Flash extras",
+  "description": "The open rooms, the Duel, the Spirit Field, the Lottery and the Artifact Book of the Flash version, with God Coins and beads.",
+  "requires": ["flash-2013", "open-melee"],
+  "onlyInOwnModes": true
+}

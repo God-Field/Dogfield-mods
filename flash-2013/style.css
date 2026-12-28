@@ -1,0 +1,20 @@
+.flash-guardian-hp, .flash-waiting { position: absolute; z-index: 2; pointer-events: none; }
+.flash-guardian-hp {
+  top: calc(20 * var(--u)); left: calc(364 * var(--u)); width: calc(26 * var(--u)); border-radius: calc(5 * var(--u));
+  background: rgb(0 0 0 / 65%); color: white; font-size: calc(17 * var(--u)); line-height: calc(20 * var(--u)); text-align: center;
+}
+.flash-waiting { top: calc(9 * var(--u)); left: calc(6 * var(--u)); width: calc(22 * var(--u)); height: calc(22 * var(--u)); background: url("/flash/assets/images/component/game/status/single_ready.png") 0 0 / 100% 100%; }
+.roster[data-stacked="true"] .flash-guardian-hp { top: calc(40 * var(--u)); left: calc(244 * var(--u)); }
+.flash-cost {
+  top: -26px; left: 120px; display: flex; align-items: center; justify-content: space-between; width: 80px; height: 19px; padding: 0 5px;
+  background: #9494f0; color: white; font-size: 16px; line-height: 19px; & small { font-size: 12px; }
+}
+.bubble:has(.flash-cost) .bubble-title { padding-right: 86px; }
+/* Otherwise they give way while the long name of the mode is measured, and cut it off afterwards. */
+.top-bar > .bar-button { flex: none; }
+/* The modes have the names of the original. In the menu a small line above says where they come from. */
+.mode-card[data-key^="flash-"] .mode-name {
+  position: relative; padding-top: 22px; font-size: 54px; line-height: 58px;
+  &::before { position: absolute; inset: 0 0 auto; font-size: 22px; line-height: 26px; content: "Flash"; }
+}
+:root:not([data-layout="desktop"]) .mode-card[data-key^="flash-"] .mode-name { padding-top: 26px; font-size: 58px; line-height: 64px; &::before { font-size: 26px; line-height: 32px; } }
