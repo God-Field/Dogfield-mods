@@ -82,7 +82,7 @@ effect(() => {
     const root = `:root[data-layout="desktop"] ${selector}`;
     return `${root} { background: ${files.map((file) => `url("${wordFile(`${file}.png`)}") 0 0 / 100% 100%`).join()} !important; } ${root} ${hidden} { opacity: 0; }\n`;
   };
-  const looks = { up: '', over: ':hover', down: ':active' };
+  const looks = { up: '', over: ':hover', down: '[data-held]' };
   wordStyle.textContent = !mod.isOn || !wordFile('') ? '' : [
     ...Object.entries(buttons).flatMap(([selector, name]) => Object.entries(looks).map(([look, state]) => rule(selector + state, '> *', `${name}_${look}`, `${name}_up`))),
     ...Object.entries(labels).map(([selector, name]) => rule(selector, ':is(strong, .fit:only-child)', name)),
