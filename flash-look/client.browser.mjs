@@ -51,6 +51,18 @@ describe('Flash look', {concurrency: 2}, () => {
   for (const [name, window] of Object.entries({desktop, phone})) test(`the pages before a battle (${name})`, async t => {
     const app = await open(t, window, {mods: await loadDefaults(undefined, 'flash-look')}), {page} = app, isDesktop = name === 'desktop';
     page.setDefaultTimeout(8000);
+    if (isDesktop) {
+      const {x, y} = await page.locator('.back').boundingBox(), picture = () => page.locator('.back').evaluate(button => /offline_button_(\w+)\.png/.exec(getComputedStyle(button).backgroundImage)?.[1]);
+      for (const button of ['left', 'right', 'middle']) {
+        await page.mouse.move(x + 10, y + 10);
+        await page.mouse.down({button});
+        await page.mouse.move(x + 15, y + 10);
+        assert.equal(await picture(), 'down', button);
+        await page.mouse.move(x + 500, y + 300);
+        await page.mouse.up({button});
+        assert.equal(await picture(), 'up', button);
+      }
+    }
     await page.locator('.back').click();
     await page.locator('.home').waitFor();
     assert.equal(await page.locator('.home-logo').isVisible(), !isDesktop, 'the picture of the desktop has a logo of its own');

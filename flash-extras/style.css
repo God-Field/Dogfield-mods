@@ -6,7 +6,7 @@
 :root .shell:has([data-name="spirit"]) .backdrop { background: #262c38 !important; }
 .flash-picture { background: var(--up) 0 0 / 100% 100%; }
 .flash-picture:hover { background-image: var(--over); }
-.flash-picture:active { background-image: var(--down); }
+.flash-picture[data-held] { background-image: var(--down); }
 .flash-picture:disabled { background-image: var(--up); opacity: .4; }
 .flash-coins { display: inline-flex; align-items: center; gap: 6px; }
 .flash-coins::after { width: 24px; height: 24px; background: url("/flash/assets/images/component/coin/god_coin_icon.png"); content: ""; }
