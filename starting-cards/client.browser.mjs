@@ -8,12 +8,16 @@ describe('Starting Cards', {concurrency: 4}, () => {
     await Promise.all([desktop, phone].map(async size => {
       const app = await open(t, size, {mods: await load('starting-cards'), speed: 4}), {page} = app;
       const card = (list, name) => page.locator(`${list} [aria-label="${name}"]`), counter = page.locator('.picker-count');
-      // What was chosen before comes late, and does not replace the new choice.
-      const old = Promise.withResolvers();
-      await page.route(/api\/doc.*playerData/, async route => {
-        const response = await route.fetch();
-        await old.promise;
-        await route.fulfill({response});
+      // What was chosen before comes late, and does not replace the new choice. The page holds it back itself:
+      // `page.route` would turn off the cache, and every picture of the picker would hold up the game's requests.
+      await page.evaluate(() => {
+        const {fetch} = window, old = Promise.withResolvers();
+        window.answerOld = old.resolve;
+        window.fetch = async (url, options) => {
+          const response = await fetch(url, options);
+          if (String(url).includes('playerData')) await old.promise;
+          return response;
+        };
       });
       await enterRoom(app, 'private');
       await press(page, 'Cards (0)');
@@ -21,10 +25,9 @@ describe('Starting Cards', {concurrency: 4}, () => {
       await card('.picker-hand', 'Bronze Club').click();
       assert.equal(await counter.innerText(), '3 / 18');
       await press(page, 'Update');
-      await page.getByRole('button', {name: 'Cards (3)'}).waitFor();
-      const late = page.waitForResponse(/api\/doc.*playerData/);
-      old.resolve();
-      await (await late).finished();
+      // The request waits behind the pictures of the picker, which these pages did not fetch ahead.
+      await page.getByRole('button', {name: 'Cards (3)'}).waitFor({timeout: 60_000});
+      await page.evaluate(() => window.answerOld());
       await rest(page);
       assert.equal(await page.getByRole('button', {name: 'Cards (3)'}).count(), 1);
       await page.locator('.back').click();

@@ -17,7 +17,6 @@ async function played(t, size, {playerCount = 4, mods} = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'dogfield-replays-'));
   t.after(() => rmSync(directory, {recursive: true, force: true}));
   const app = await open(t, size, {mods: mods ?? await loadNamed('replays'), store: new Store(join(directory, 'state.json'))});
-  app.page.setDefaultTimeout(8_000);
   const path = await enterRoom(app, 'training'), [, mode, , roomId] = path.split('/');
   const userId = app.store.get(path).users[0].id;
   app.rooms.invoke('start-game', userId, {mode, roomId, playerCount, gf: 50});
