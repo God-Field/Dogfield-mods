@@ -121,6 +121,17 @@ describe('Tournament', {concurrency: 4}, () => {
         await page.locator('.back').click();
         return ids;
       };
+      // An answer that comes late does not make the countdown think that the clocks differ.
+      await page.evaluate(() => {
+        const {fetch} = window;
+        window.fetch = async (url, options) => {
+          const response = await fetch(url, options);
+          if (!String(url).includes('tournament:time')) return response;
+          await new Promise(resolve => setTimeout(resolve, 4000));
+          window.isClockLate = true;
+          return response;
+        };
+      });
       await enterRoom(app, 'private');
       assert.deepEqual(await list(), ['stacking'], 'mods with modes of their own only show up there');
       await page.locator('.back').click();
@@ -136,6 +147,11 @@ describe('Tournament', {concurrency: 4}, () => {
       const first = await seconds();
       assert.ok(first > 20 && first <= 30, String(first));
       await becomes(async () => await seconds() < first, true);
+      await page.waitForFunction(() => window.isClockLate);
+      const startsAt = Math.min(...store.get(path).mods[mode].rounds[0].map(match => match.startsAt));
+      await page.waitForTimeout(500);
+      const left = (startsAt - Date.now()) / 1000, shown = await seconds();
+      assert.ok(Math.abs(shown - left) <= 1, `${shown} shown, ${left} left`);
       rooms.advanceBotTurns();
       assert.equal(await page.locator('.cup-panel').count(), 1);
       await press(page, 'Ready');

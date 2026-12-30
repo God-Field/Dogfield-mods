@@ -37,7 +37,8 @@ effect(() => {
 let ahead = 0;
 effect(() => {
   const asked = Date.now();
-  if (hub.value) void mod.query('time').then(({ now }) => { ahead = now - (asked + Date.now()) / 2; }, () => {});
+  // The server read its clock at some time between the question and the answer. Only what does not fit that is corrected.
+  if (hub.value) void mod.query('time').then(({ now }) => { ahead = Math.min(Math.max(ahead, now - Date.now()), now - asked); }, () => {});
 });
 
 const playsIn = ({ entrants }: Cup, { players }: Match) => players.some((player) => player !== null && entrants[player].userId === getFirebaseUserId());
