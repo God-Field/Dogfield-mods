@@ -16,7 +16,7 @@ export default ({ parts: { line, gem, stone, surface, plate, tongue, strap, smoo
     one('left', [54, -40, 6], [28, 41, -8], -1); one('right', [56, 4, 0], [58, 47, 6], 1);
   } },
   c120: { wear: 'head', model: k => { // Straw Hat with a red ribbon
-    above(k, [13, -6, 19], [40, 43, 0], 17, -32);
+    above(k, [13, -6, 19], [40, 43, 0], 10, -32);
     const straw = { color: '#d8c284', shine: .15, grain: 1 }, crown = [[-33, 0, 0], [-32, 8, 8], [-28, 14.6, 14.4], [-20, 19.4, 19.4], [-9, 22, 22], [2, 23, 23]], s = surface(crown), red = { color: '#d00c20', shine: .6, grain: .6 };
     /* the brim rises at both sides and falls in front and behind */ const wave = (x, y, z) => { const r = Math.hypot(x, z) / 38, a = Math.atan2(x, z); return [x, y - Math.max(0, r - .55) * 2 * (6 * Math.sin(a) ** 2 - 5 * Math.cos(a) ** 2), z]; };
     k.hull(crown, { sides: 24, ...straw, color: '#e4d29a', fade: [.88, 1.08] });
