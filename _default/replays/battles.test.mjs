@@ -183,6 +183,23 @@ test('a replay follows those who join and leave', async () => {
   assert.ok(spawned.seen.has('join'));
 });
 
+test('a hand shows all cards that a shuffle brings', async () => {
+  const client = await loadClient('shuffle', (await loadNamed('replays')).content), [replay] = await record([46], 'private');
+  const {seen} = await compare(client, [replay]);
+  assert.ok(seen.get('replaceItems') > 1, 'everybody got other cards');
+  const {mode, updates} = client.readRecording(replay), [{id}] = updates[0].players;
+  for (const [spent, change] of [[0, 0], [0, -2], [2, 0], [2, 1], [2, 2], [2, 4], [0, 3]]) {
+    const {hand} = client.openAtStart(mode, updates, id), places = hand.cards.value.length;
+    // The places of cards that were played stay empty for a while.
+    for (const card of hand.cards.value.slice(0, spent)) card.model.value = null;
+    const slots = Array.from({length: places - spent + change}, (_, index) => ({id: index + 1, modelId: index + 1}));
+    hand.replace(slots);
+    const shown = hand.cards.value.filter(card => card.model.value), where = `${spent} spent, ${change} more`;
+    assert.deepEqual(shown.map(card => card.id).sort((a, b) => a - b), slots.map(({id}) => id), where);
+    assert.equal(hand.cards.value.length, Math.max(places, slots.length), where);
+  }
+});
+
 test('what cannot be shown is skipped, and the replay goes on', async t => {
   const client = await loadClient('broken', (await loadNamed('replays')).content), [replay] = await record([3], 'private');
   // Somebody plays a card that they never had.
