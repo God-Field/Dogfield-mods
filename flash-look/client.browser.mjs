@@ -48,6 +48,43 @@ describe('Flash look', {concurrency: 2}, () => {
     assert.deepEqual([failed.filter(url => url.includes('/flash/')), app.errors], [[], []]);
   });
 
+  test('the parts of a battle keep to their places', async t => {
+    const mods = await loadDefaults(undefined, 'flash-look'), app = await open(t, desktop, {mods, speed: 2}), {page} = app;
+    page.setDefaultTimeout(8000);
+    const {catalog} = mods.variant('training').BattleClass.prototype;
+    const [miracle] = catalog.filter(card => card.category.key === 'miracles' && card.hitRate > 0 && card.cost >= 10);
+    const [sundry] = catalog.filter(card => card.category.key === 'sundries' && card.giftRate > 0 && !card.attack);
+    const played = [];
+    page.on('request', request => { if (request.url().includes('/sounds/')) played.push(request.url().split('/').at(-1)); });
+    const path = await enterRoom(app, 'private');
+    await page.locator('.team-button').nth(1).hover();
+    await becomes(() => played.at(-1), 'entry_toggle_over.mp3');
+    await page.locator('.team-button').nth(1).click();
+    await becomes(() => played.includes('entry_toggle_down.mp3'), true);
+    const inside = async (outer, inner) => {
+      const [box] = await boxes(page, outer);
+      for (const part of await boxes(page, inner)) assert.ok(part.x >= box.x - 1 && part.right <= box.right + 1, `${inner} in ${outer}`);
+    };
+    const players = [person(1, 'Prophet', {isBot: false, mp: 50, items: [slot(1, miracle.id), slot(2, sundry.id)]}), person(2, 'Hera', {curses: ['flash']}), person(3, 'Zeus')];
+    put(app, path, {players});
+    await page.locator('.command-button').waitFor();
+    await rest(page);
+    await page.locator('.hand .hand-card-face').and(page.getByRole('button', {name: miracle.name})).click();
+    await rest(page);
+    await inside('.board .bubble-cost', '.board .bubble-cost > .fit');
+    assert.equal(await page.locator('.board-panel').textContent(), `Atk${miracle.attack}`);
+    await page.locator('.hand .hand-card-face').and(page.getByRole('button', {name: miracle.name})).click();
+    await page.locator('.hand .hand-card-face').and(page.getByRole('button', {name: sundry.name})).click();
+    assert.match(await page.locator('.command-button').evaluate(button => getComputedStyle(button, '::after').backgroundImage), /ok_button/, 'also without a sum');
+    put(app, path, {gf: 105, attackTurnPlayerId: 3, players, attacks: [{playerId: 3, targetPlayerId: 2, itemModelIds: [miracle.id], buyingItemModelId: 0, atk: 0, hitRate: 0, mp: 0, cp: 0, reversed: false}]});
+    await page.reload();
+    await page.locator('input:visible').first().press('Enter');
+    await page.locator('.flash-thinking').waitFor();
+    assert.equal(await page.locator('.board-flash').isVisible(), false, 'only the own defense has this shadow');
+    assert.equal(await page.locator('.board-panel').first().evaluate(panel => getComputedStyle(panel).backgroundColor), 'rgb(221, 243, 213)');
+    assert.deepEqual(app.errors, []);
+  });
+
   for (const [name, window] of Object.entries({desktop, phone})) test(`the pages before a battle (${name})`, async t => {
     const app = await open(t, window, {mods: await loadDefaults(undefined, 'flash-look')}), {page} = app, isDesktop = name === 'desktop';
     page.setDefaultTimeout(8000);

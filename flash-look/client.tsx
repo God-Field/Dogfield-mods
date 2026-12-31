@@ -4,11 +4,13 @@ import { goBack } from '#modern/app/navigation.ts';
 import { DialogHost } from '#modern/app/Shell.tsx';
 import { dialog } from '#modern/app/store.ts';
 import type { Battle } from '#modern/battle/battle.ts';
-import { BoardView, OpeningBanner } from '#modern/battle/BoardView.tsx';
+import { Gauge } from '#modern/battle/BattlePage.tsx';
+import { BoardView, OpeningBanner, PanelView } from '#modern/battle/BoardView.tsx';
 import { ExchangeControls } from '#modern/battle/CommandViews.tsx';
 import { damageMs, darkDamageMs, type Effect } from '#modern/battle/effects.ts';
 import { EffectsView } from '#modern/battle/EffectsView.tsx';
 import { digits, StatBar } from '#modern/battle/parts.tsx';
+import type { Panel } from '#modern/battle/panels.ts';
 import type { HandCard, Place } from '#modern/battle/hand.ts';
 import { HandView, Tile, TradeCard } from '#modern/battle/HandView.tsx';
 import { StatRow } from '#modern/battle/RosterView.tsx';
@@ -86,8 +88,19 @@ effect(() => {
   wordStyle.textContent = !mod.isOn || !wordFile('') ? '' : [
     ...Object.entries(buttons).flatMap(([selector, name]) => Object.entries(looks).map(([look, state]) => rule(selector + state, '> *', `${name}_${look}`, `${name}_up`))),
     ...Object.entries(labels).map(([selector, name]) => rule(selector, ':is(strong, .fit:only-child)', name)),
-    ':root[data-layout="desktop"] .open-rooms .new-room { border: 0; }',
+    rule('.lobby-shuffle:disabled', '> *', 'freefight/team_shuffle_button_disabled'),
+    // These pictures have their own edges, and the arrow is not a rectangle.
+    ':root[data-layout="desktop"] :is(.open-rooms .new-room, .lobby .lobby-shuffle) { border: 0; }',
+    ':root[data-layout="desktop"] .lobby .lobby-shuffle { opacity: 1 !important; } :root[data-layout="desktop"] .lobby .lobby-shuffle::before { content: none; }',
   ].join('');
+});
+/** The buttons of the teams, in the order of the page. */
+const teamStyle = document.head.appendChild(document.createElement('style'));
+effect(() => {
+  const looks = { up: '', over: ':hover:not(:disabled)', down: '[data-held]:not(:disabled)' };
+  const places = ['.lobby-side:first-child .team-button', ...[2, 3, 4, 5].map((place) => `.lobby-side:last-child .team-button:nth-child(${place})`)];
+  teamStyle.textContent = !mod.isOn ? '' : places.flatMap((place, team) => ['', '_selected'].flatMap((selected) => Object.entries(looks).map(([look, state]) =>
+    `:root[data-layout="desktop"] ${place}${selected && '[aria-pressed="true"]'}${state} { background-image: url("${images}/component/freefight/entry_toggle/${team ? `team${team}` : 'single'}${selected}_${look}.png"); }`))).join('\n');
 });
 const Digits = ({ kind, value }: { kind: string; value: number }) => <>
   {[...String(value)].map((digit, index) => <img key={index} decoding="sync" src={`${game}/effect/${kind}_${digit}.png`} alt={digit} />)}
@@ -226,12 +239,19 @@ const Ground = () => layout.value !== 'desktop' || mode.value?.index === GameMod
     <p>{mod.text('howTo')}</p><u>{mod.text('elements')}</u><div class="flash-elements"><Elements /></div>
   </>}</section>;
 
+/** The sum left out how often an attack hits, which its card tells. */
+function withoutHitRate(panel: Panel): Panel {
+  if (panel.kind !== 'attack' || !panel.items[0]) return panel;
+  const [first, ...others] = panel.items;
+  return { ...panel, hitRate: 0, items: [Object.create(first, { hitRate: { value: 0 } }), ...others] };
+}
+
 /** Whose answer everybody waits for. */
 const Thinking = ({ battle }: { battle: Battle }) => {
   const { board, command, isOver, self } = battle, cards = board.cards.value;
   if (layout.value !== 'desktop' || isOver.value || command.phase.value) return null;
   const side = cards[board.attackSide].length ? board.targetSide : board.attackSide, fighter = board.badges.value[side]?.fighter;
-  return fighter && fighter !== self && !cards[side].length ? <div class="flash-thinking" data-side={side}>{mod.text('thinking')}</div> : null;
+  return fighter && fighter !== self && !cards[side].length ? <div class="flash-thinking" data-side={side}><span>{mod.text('thinking')}</span></div> : null;
 };
 
 /** Every window had a button to close it, and showed what is chosen. */
@@ -249,10 +269,39 @@ const Credits = () => layout.value === 'desktop' ? <div class="flash-credits">
 
 const sound = (name: string) => `/flash/assets/sounds/${name}.mp3`;
 
+/** Sounds that the game has no name for. A browser refuses them before the first click on the page. */
+function playOld(name: string): void {
+  if (state.isMuted) return;
+  const audio = new Audio(sound(name));
+  audio.volume = state.volume / 100;
+  audio.play().catch(() => {});
+}
+type ButtonProps = Parameters<typeof Button>[0];
+/** What the names of the sounds of a button start with: one when the pointer reaches it, and one when it is pressed. */
+const soundOf = ({ class: name = '', ...props }: ButtonProps): string => /\bteam-button\b/.test(name) ? 'entry_toggle'
+  : /\bmain-action\b/.test(name) && !/\b(lobby-shuffle|reset-button)\b/.test(name) ? 'entry'
+  : /\bbible-category\b/.test(name) ? 'book_tab' : 'aria-pressed' in props ? 'toggle' : 'button';
+/** Cards and names had no sound to reach them, and the volume was one slider. */
+const silent = /\b(fighter-aim|moon-aim|flash-pray|bible-tile|picker-card|volume-bar)\b/;
+const pressSounds = ['entry_toggle', 'entry', 'toggle'];
+function soundingButton(props: ButtonProps): ButtonProps {
+  const kind = soundOf(props), { action, disabled, class: name = '' } = props;
+  return {
+    ...props,
+    ...props.sound === undefined && props.type !== 'submit' && pressSounds.includes(kind) && { sound: null, action: () => { playOld(`${kind}_down`); return action?.(); } },
+    ...!silent.test(name) && { onPointerEnter: ({ pointerType }: PointerEvent) => {
+      if (pointerType === 'mouse' && layout.peek() === 'desktop' && !disabled) playOld(`${kind === 'toggle' ? 'button' : kind}_over`);
+    } },
+  };
+}
+
 export default {
   views: [
     wrap(HandView, (Original) => (props) => layout.value === 'desktop' ? <FlashHand {...props} /> : <Original {...props} />),
     after(TradeCard, PrayCard),
+    wrap(Button, (Original) => (props) => <Original {...soundingButton(props)} />),
+    wrap(PanelView, (Original) => ({ panel, ...props }) => <Original {...props} panel={layout.value === 'desktop' ? withoutHitRate(panel) : panel} />),
+    wrap(Gauge, (Original) => (props) => <div class="flash-gauge" data-phase={props.battle.command.phase.value ?? undefined}><Original {...props} /></div>),
     before(BoardView, Thinking),
     after(BoardView, GameOver),
     before(ExchangeControls, ExchangeStart),
@@ -285,7 +334,7 @@ export default {
     [sounds.click]: sound('button_down'), [sounds.command]: sound('button_down'), [sounds.counterAttack]: sound('counter'), [sounds.dealDamage]: sound('damage'),
     [sounds.dealDarkDamage]: sound('damage_dark'), [sounds.die]: sound('dead'), [sounds.disease]: sound('disease'), [sounds.drawGame]: sound('game_draw'),
     [sounds.dream]: sound('illusion_item'), [sounds.exchange]: sound('exchange'), [sounds.gift]: sound('open_cover'), [sounds.hit]: sound('hit'),
-    [sounds.makeEntry]: sound('entry_down'), [sounds.miss]: sound('miss'), [sounds.moveCp]: sound('yen_absorb'), [sounds.phenomenon]: sound('mystery'),
+    [sounds.makeEntry]: sound('target'), [sounds.miss]: sound('miss'), [sounds.moveCp]: sound('yen_absorb'), [sounds.phenomenon]: sound('mystery'),
     [sounds.reference]: sound('book_tab_down'), [sounds.reflect]: sound('reflect'), [sounds.removeCurses]: sound('harm_remove'), [sounds.removeGuardian]: sound('assistant_remove'),
     [sounds.removeItems]: sound('item_remove'), [sounds.revive]: sound('revive'), [sounds.safe]: sound('no_change'), [sounds.selectItem]: sound('card'),
     [sounds.selfCurse]: sound('defense_harm'), [sounds.setGuardian]: sound('assistant_add'), [sounds.startGame]: sound('game_start'), [sounds.startTurn]: sound('client_turn'),
