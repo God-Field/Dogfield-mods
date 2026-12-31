@@ -41,6 +41,9 @@ describe('Flash look', {concurrency: 2}, () => {
     assert.ok(await page.locator('.hand img[src*="/flash/assets/images/card/trade/"]').count() >= 2, 'cards that were drawn again have their old pictures');
     await page.locator('.hand .hand-card-face').nth(3).click();
     await shoot(page, `look-battle-${name}`);
+    const weights = await page.locator('.hand-card-label, .bubble-title, .bubble-primary, .fighter-name, .name-badge, .board-panel').evaluateAll(texts => texts.map(text => getComputedStyle(text).fontWeight));
+    assert.deepEqual([...new Set(weights)], ['400'], 'all texts have the same weight');
+    if (name === 'phone') assert.match(await page.locator('.hand').evaluate(hand => getComputedStyle(hand, '::after').backgroundImage), /radial-gradient/, 'miracles have places');
     await page.locator('.command-button').click();
     await page.locator('.flash-effect').first().waitFor();
     await shoot(page, `look-effect-${name}`);
