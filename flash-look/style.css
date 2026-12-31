@@ -139,6 +139,7 @@
 :root:not([data-layout="desktop"]) .open-rooms > :is(.new-room, .open-room) { zoom: 1.28; }
 /* Phones keep their layout, but not the round corners. */
 :root:not([data-layout="desktop"]) {
+  & .miracles-button { --edge: 3px; }
   & :is(.top-bar, .bottom-bar) { background: url("/flash/assets/images/component/main/bar_top.png") 0 0 / auto 100%; }
   & :is(.mode-card, .training-count, .main-action, .text-field input) { border: 3px solid; border-color: #ffffffb0 #00000050 #00000050 #ffffffb0; border-radius: 0; font-weight: 400; &::before, &::after { border-radius: 0; } }
   & .main-action { border-color: #ffeecc #bb7733 #bb7733 #ffeecc; }
@@ -164,7 +165,14 @@
 .fighter-name { border-radius: 0; box-shadow: none; font-weight: 400; & .fighter-stat b { font-weight: 400; } }
 .board-panel { border-radius: 0; background: url("/flash/assets/images/component/game/command/value.png") 0 0 / 100% 100% !important; font-weight: 400; &:not([data-framed="true"]) { color: var(--text) !important; } &[data-framed="true"]::after { content: none; } }
 .offer-choice { border-radius: 40px 40px 0 0; background: linear-gradient(#f8c8d8, #ee99bb); color: white; font-weight: 400; -webkit-text-stroke: 5px #99556a; paint-order: stroke fill; &::after { content: none; } &[data-buying="false"] { border-radius: 0 0 40px 40px; } }
-.miracles-button { border-radius: 0 !important; background: #f4ede0; box-shadow: inset 0 0 0 2px #888888 !important; color: var(--brand); }
+/* Drawn like the button of the players list, the other one that shows a list: it stays pressed while the list is there. */
+.miracles-button {
+  --lit: #7ab5b5; --dim: #548c8c; --edge: 1px; justify-content: center; border-radius: 0 !important; background: #66aaaa; color: #eeffee;
+  box-shadow: inset var(--edge) var(--edge) var(--lit), inset calc(-1 * var(--edge)) calc(-1 * var(--edge)) var(--dim) !important; text-shadow: 1px 1px 2px #2b6363;
+  & .icon { display: none; } & .fit { text-align: center; } &::before { content: none; }
+  &[aria-pressed="true"] { --lit: #548c8c; --dim: #7ab5b5; }
+  &[data-held] { --lit: #2b6363; --dim: #4f8a8a; background: #347878; color: #b8d8c8; }
+}
 .ranking-row { border-radius: 0; font-weight: 400; }
 .command-alert { border: 10px solid; border-image: url("/flash/assets/images/component/alert.png") 10 fill; border-radius: 0; background: none !important; color: var(--text) !important; font-weight: 400; line-height: 50px !important; }
 .settings { color: var(--text); }
@@ -462,8 +470,9 @@
   & .fighter > .fighter-name + .fighter-miracles { left: calc(150 * var(--u)); }
   & .fighter > .fighter-name:not(.wide) { width: calc(150 * var(--u)); }
   & :is(.fighter, .name-badge) .team-icon:is([style*="team-0"], [style*="team-1"], [style*="team-2"]), & .fighter .team-icon:is([style*="team-3"], [style*="team-4"]) { visibility: hidden; }
-  & .miracles-button { top: 384px; left: 75px; width: 160px; height: 20px; border-radius: 0; background: #f4ede0; box-shadow: inset 0 0 0 1px #888888; font-size: 14px; line-height: 20px; }
-  & .miracles-button .icon { width: 14px; height: 14px; }
+  /* In the middle above the card that explains things. */
+  & .miracles-button { top: 381px; left: 94px; width: 160px; height: 20px; padding: 0 6px; font-size: 15px; line-height: 20px; }
+  & .miracles-button:hover:not([data-held]) { --lit: #a6e1e1; --dim: #7db5b5; background: #98dcdc; color: white; &[aria-pressed="true"] { --lit: #7db5b5; --dim: #a6e1e1; } }
   & .battle-preview { top: 403px; left: 694px; }
 
   /* The hand */
