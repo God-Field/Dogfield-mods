@@ -85,6 +85,29 @@ describe('Flash look', {concurrency: 2}, () => {
     assert.deepEqual(app.errors, []);
   });
 
+  for (const [name, window] of Object.entries({desktop, phone})) test(`who still has a turn in this round (${name})`, async t => {
+    const app = await open(t, window, {mods: await loadDefaults(undefined, 'flash-look'), speed: 4}), {page} = app;
+    page.setDefaultTimeout(8000);
+    const bright = () => page.locator('.fighter-name').evaluateAll(names => names.flatMap((name, index) => getComputedStyle(name).backgroundImage.includes('rgba(255, 255, 255, 0.75)') ? [index + 1] : []));
+    const path = await enterRoom(app, 'training'), {store} = app;
+    put(app, path, {attackTurnPlayerId: 2, players: [person(1, 'Prophet', {isBot: false}), person(2, 'Hera'), person(3, 'Zeus', {team: 1}), person(4, 'Odin'), person(5, 'Ares', {dead: true, hp: 0})]});
+    await page.locator('.fighter-name').first().waitFor();
+    await becomes(bright, [3, 4]);
+    await page.locator('.miracles-button').click();
+    await becomes(bright, [3, 4], 'also beside the miracles');
+    const advance = playerId => {
+      const {game} = structuredClone(store.get(path));
+      put(app, path, {attackTurnPlayerId: playerId, events: [{action: 'advanceGF', playerId}], gf: game.gf + 1});
+    };
+    advance(3);
+    await becomes(bright, [4]);
+    advance(4);
+    await becomes(bright, []);
+    advance(1);
+    await becomes(bright, [2, 3, 4], 'a new round');
+    assert.deepEqual(app.errors, []);
+  });
+
   for (const [name, window] of Object.entries({desktop, phone})) test(`the pages before a battle (${name})`, async t => {
     const app = await open(t, window, {mods: await loadDefaults(undefined, 'flash-look')}), {page} = app, isDesktop = name === 'desktop';
     page.setDefaultTimeout(8000);

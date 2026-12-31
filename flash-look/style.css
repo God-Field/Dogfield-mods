@@ -156,12 +156,27 @@
   --team-0-ground: url("/flash/assets/images/component/game/commander/single.png") 0 0 / 100% 100%; --team-1-ground: url("/flash/assets/images/component/game/commander/team1.png") 0 0 / 100% 100%; --team-2-ground: url("/flash/assets/images/component/game/commander/team2.png") 0 0 / 100% 100%;
   border-radius: 0 !important; box-shadow: none !important; font-weight: 400;
 }
+/*
+ * The picture has a hole in the shape of the team. Behind it is a mark, which is bright until the player had a turn in this round.
+ * Only battles have the marks, so elsewhere their size is zero.
+ */
 .fighter {
-  --team-0-ground: url("/flash/assets/images/component/game/status/single_up.png") 0 0 / 100% 100%; --team-1-ground: url("/flash/assets/images/component/game/status/team1_up.png") 0 0 / 100% 100%;
-  --team-2-ground: url("/flash/assets/images/component/game/status/team2_up.png") 0 0 / 100% 100%; --team-3-ground: url("/flash/assets/images/component/game/status/team3_up.png") 0 0 / 100% 100%; --team-4-ground: url("/flash/assets/images/component/game/status/team4_up.png") 0 0 / 100% 100%;
+  --team-0-ground: url("/flash/assets/images/component/game/status/single_up.png") 0 0 / 100% 100% no-repeat, linear-gradient(var(--shine, #0000) 0 0) 0 50% / var(--mark, 0 0) no-repeat, url("/flash/assets/images/component/game/status/single_ready.png") 0 50% / var(--mark, 0 0) no-repeat;
+  --team-1-ground: url("/flash/assets/images/component/game/status/team1_up.png") 0 0 / 100% 100% no-repeat, linear-gradient(var(--shine, #0000) 0 0) 0 50% / var(--mark, 0 0) no-repeat, url("/flash/assets/images/component/game/status/team1_ready.png") 0 50% / var(--mark, 0 0) no-repeat;
+  --team-2-ground: url("/flash/assets/images/component/game/status/team2_up.png") 0 0 / 100% 100% no-repeat, linear-gradient(var(--shine, #0000) 0 0) 0 50% / var(--mark, 0 0) no-repeat, url("/flash/assets/images/component/game/status/team2_ready.png") 0 50% / var(--mark, 0 0) no-repeat;
+  --team-3-ground: url("/flash/assets/images/component/game/status/team3_up.png") 0 0 / 100% 100% no-repeat, linear-gradient(var(--shine, #0000) 0 0) 0 50% / var(--mark, 0 0) no-repeat, url("/flash/assets/images/component/game/status/team3_ready.png") 0 50% / var(--mark, 0 0) no-repeat;
+  --team-4-ground: url("/flash/assets/images/component/game/status/team4_up.png") 0 0 / 100% 100% no-repeat, linear-gradient(var(--shine, #0000) 0 0) 0 50% / var(--mark, 0 0) no-repeat, url("/flash/assets/images/component/game/status/team4_ready.png") 0 50% / var(--mark, 0 0) no-repeat;
 }
-/* The picture leaves out the corner under the values, so only its left half is behind a name alone. */
-.fighter-name:not(.wide) { background-size: 200% 100%; }
+.roster .fighter { --mark: 6.667% 50%; &:has(.flash-waiting) { --shine: #ffffffbf; } & .flash-waiting { display: none; } }
+/* The picture leaves out the corner under the values, so only its left part is behind a name alone, as large as in the other rows. */
+.fighter-name:not(.wide) { background-size: calc(var(--status, 340) * var(--u)) 100%, calc(var(--status, 340) / 15 * var(--u)) 50%, calc(var(--status, 340) / 15 * var(--u)) 50%; }
+/* With the values under the names, the picture is only behind the name. */
+.roster[data-stacked="true"] .fighter-name {
+  background-position: 0 0, 0 calc(9 * var(--u)), 0 calc(9 * var(--u)); background-size: calc(440 * var(--u)) calc(36 * var(--u)), calc(29 * var(--u)) calc(18 * var(--u)), calc(29 * var(--u)) calc(18 * var(--u));
+  &.wide::before { position: absolute; z-index: -1; inset: calc(34 * var(--u)) 0 0; border: 1px solid #88999080; background: #dcece0; content: ""; }
+}
+/* These have the shape of their team in the picture. */
+:is(.fighter, .name-badge) .team-icon:is([style*="team-0"], [style*="team-1"], [style*="team-2"]), .fighter .team-icon:is([style*="team-3"], [style*="team-4"]) { visibility: hidden; }
 .fighter-name { border-radius: 0; box-shadow: none; font-weight: 400; & .fighter-stat b { font-weight: 400; } }
 .board-panel { border-radius: 0; background: url("/flash/assets/images/component/game/command/value.png") 0 0 / 100% 100% !important; font-weight: 400; &:not([data-framed="true"]) { color: var(--text) !important; } &[data-framed="true"]::after { content: none; } }
 .offer-choice { border-radius: 40px 40px 0 0; background: linear-gradient(#f8c8d8, #ee99bb); color: white; font-weight: 400; -webkit-text-stroke: 5px #99556a; paint-order: stroke fill; &::after { content: none; } &[data-buying="false"] { border-radius: 0 0 40px 40px; } }
@@ -452,6 +467,7 @@
 
   /* The players */
   & .roster { left: 670px; width: 350px; }
+  & .fighter { --status: 300; }
   & .fighters { justify-content: center; gap: 2px; height: 384px; padding: 0; }
   & .fighter { width: calc(350 * var(--u)); }
   & .fighter-name.wide { width: calc(300 * var(--u)); }
@@ -466,10 +482,10 @@
   & .fighter-gain { left: calc(240 * var(--u)); }
   & .fighter-curse { left: calc((150 + 30 * var(--place)) * var(--u)); }
   & .fighter-guardian { left: calc(300 * var(--u)); }
+  & .flash-guardian-hp { left: calc(300 * var(--u)); width: calc(50 * var(--u)); border-radius: 0; background: #ffffaad9; color: var(--text); font-weight: 400; }
   & .fighter :is(.fighter-fog, .fighter-confused, .fighter-aim) { width: calc(300 * var(--u)); border-radius: 0; }
   & .fighter > .fighter-name + .fighter-miracles { left: calc(150 * var(--u)); }
   & .fighter > .fighter-name:not(.wide) { width: calc(150 * var(--u)); }
-  & :is(.fighter, .name-badge) .team-icon:is([style*="team-0"], [style*="team-1"], [style*="team-2"]), & .fighter .team-icon:is([style*="team-3"], [style*="team-4"]) { visibility: hidden; }
   /* In the middle above the card that explains things. */
   & .miracles-button { top: 381px; left: 94px; width: 160px; height: 20px; padding: 0 6px; font-size: 15px; line-height: 20px; }
   & .miracles-button:hover:not([data-held]) { --lit: #a6e1e1; --dim: #7db5b5; background: #98dcdc; color: white; &[aria-pressed="true"] { --lit: #7db5b5; --dim: #a6e1e1; } }

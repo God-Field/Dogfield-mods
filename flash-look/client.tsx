@@ -1,5 +1,5 @@
-import { options, type ComponentChildren } from 'preact';
-import { useEffect, useLayoutEffect } from 'preact/hooks';
+import { createContext, options, type ComponentChildren } from 'preact';
+import { useContext, useEffect, useLayoutEffect } from 'preact/hooks';
 import { goBack } from '#modern/app/navigation.ts';
 import { DialogHost } from '#modern/app/Shell.tsx';
 import { dialog } from '#modern/app/store.ts';
@@ -13,14 +13,15 @@ import { digits, StatBar } from '#modern/battle/parts.tsx';
 import type { Panel } from '#modern/battle/panels.ts';
 import type { HandCard, Place } from '#modern/battle/hand.ts';
 import { HandView, Tile, TradeCard } from '#modern/battle/HandView.tsx';
-import { StatRow } from '#modern/battle/RosterView.tsx';
+import type { Fighter } from '#modern/battle/fighters.ts';
+import { FighterRow, NameRow, StatRow } from '#modern/battle/RosterView.tsx';
 import { Elements } from '#modern/bible/Explanations.tsx';
 import { ChatLog } from '#modern/chat/ChatViews.tsx';
 import { guardianImage } from '#modern/design/artwork.ts';
 import { layout } from '#modern/design/layout.ts';
 import { teamColors } from '#modern/design/teams.tsx';
 import { after, before, Button, effect, Fit, mode, modTools, ms, paced, signal, sounds, state, wrap, type ClientMod } from '#modern/mods/api.ts';
-import { CurseDarkcloud, curseTextColor, GameModePrivate, GameModeTraining, type Curse } from '#modern/platform.ts';
+import { CurseDarkcloud, curseTextColor, GameModePrivate, GameModeTraining, isModOn, type Curse } from '#modern/platform.ts';
 import { Entries } from '#modern/rooms/Lobby.tsx';
 import { PrivateBar, UserList } from '#modern/rooms/PrivateControls.tsx';
 import type { Room } from '#modern/rooms/room.ts';
@@ -248,6 +249,17 @@ function withoutHitRate(panel: Panel): Panel {
   return { ...panel, hitRate: 0, items: [Object.create(first, { hitRate: { value: 0 } }), ...others] };
 }
 
+/** Whose turn an event started, until the battle has a new state that tells it. */
+const turn = signal<{ state: unknown; id: number } | null>(null);
+/** Turns go by the order of the room, so who comes later still has one in this round. The rules of 2013 have an order of their own, and mark the players themselves. */
+function isWaiting(battle: Battle, fighter: Fighter): boolean {
+  const state = battle.shown.value, current = turn.value?.state === state ? turn.value.id : state?.attackTurnPlayerId;
+  return !isModOn('flash-2013') && !battle.isOver.value && current !== undefined && !fighter.dead.value && !fighter.isHidden && fighter.id > current;
+}
+
+/** For the names, which do not know the battle. style.css gives the players with this mark a bright one. */
+const Waiting = createContext(false);
+
 /** Whose answer everybody waits for. */
 const Thinking = ({ battle }: { battle: Battle }) => {
   const { board, command, isOver, self } = battle, cards = board.cards.value;
@@ -307,6 +319,8 @@ export default {
     before(BoardView, Thinking),
     after(BoardView, GameOver),
     before(ExchangeControls, ExchangeStart),
+    wrap(FighterRow, (Original) => (props) => <Waiting.Provider value={isWaiting(props.battle, props.fighter)}><Original {...props} /></Waiting.Provider>),
+    wrap(NameRow, (Original) => ({ children, ...props }) => <Original {...props}>{children}{useContext(Waiting) && <i class="flash-waiting" />}</Original>),
     wrap(StatRow, (Original) => (props) => <div class="flash-row" data-weak={props.fighter.stats.value.hp < 10}><Original {...props} /></div>),
     after(Home, Credits),
     after(RoomPage, Ground),
@@ -329,6 +343,12 @@ export default {
       </div> : <Original />;
     }),
   ],
+  events: {
+    advanceGF: (event, battle, next) => {
+      turn.value = { state: battle.shown.peek(), id: event.playerId };
+      return next();
+    },
+  },
   sounds: {
     [sounds.addCurse]: sound('harm_add'), [sounds.addItem]: sound('card'), [sounds.alert]: sound('alert'), [sounds.attackByGuardian]: sound('assistant'),
     [sounds.attackDyingly]: sound('dying_attack'), [sounds.attractDanger]: sound('mortar'), [sounds.block]: sound('block'), [sounds.boostCp]: sound('yen_increase'),
