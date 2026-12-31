@@ -4,8 +4,10 @@
   --page: #4aa090; --pink: #ff0099; --cream-yellow: #ffdd99; --tan: #dd9944;
 }
 .shell:is([data-view$="battle"], [data-view="private"], [data-view="training"], [data-view="matching"]) .backdrop:not([data-darkness], [data-fog]) { background-image: url("/flash/assets/images/component/game/background.jpg") !important; }
+/* The original picture has the logo in it. Phones have a logo of their own, and the game has the same picture without one. */
+:root:not([data-layout="desktop"]) .shell[data-view="home"] .backdrop { background-position: 40% 50%; }
 :root[data-layout="desktop"] .shell[data-view="home"] .backdrop { background-image: url("/flash/assets/images/component/offline/background.jpg") !important; }
-.shell:not([data-view$="battle"], [data-view="private"], [data-view="training"], [data-view="matching"]) .backdrop { background-image: url("/flash/assets/images/component/offline/entrance/background.jpg") !important; }
+.shell:not([data-view="home"], [data-view$="battle"], [data-view="private"], [data-view="training"], [data-view="matching"]) .backdrop { background-image: url("/flash/assets/images/component/offline/entrance/background.jpg") !important; }
 .backdrop[data-fog] { background-image: url("/flash/assets/images/component/game/fog.jpg") !important; }
 .main-action { border-color: #ffeecc #bb7733 #bb7733 #ffeecc; border-radius: 4px; background: linear-gradient(#ffe8b0, #ffb055); }
 .main-action::before { border-radius: 4px; }
@@ -27,6 +29,9 @@
 [data-kind="alias"], [data-kind="bot"] { color: var(--brand); }
 .board .board-target { top: 10px; height: 40px; rotate: none; background: url("/flash/assets/images/component/game/commander/target_arrow_right.png"); & .icon { display: none; } &[data-side="0"] { background-image: url("/flash/assets/images/component/game/commander/target_arrow_left.png"); } }
 .board-flash { height: 188px; border-radius: 0; background: #b5b50040; & > * { display: none; } }
+.flash-thinking { position: absolute; top: 60px; left: calc(20px + var(--side-x, 0px)); width: 300px; height: 290px; background: #008f6f40; color: #eeffee; font-size: 24px; line-height: 290px; text-align: center; & > span { animation: flash-blinks 2s step-end infinite; } &[data-side="1"] { --side-x: var(--half); } }
+:root[data-layout="portrait"] .flash-thinking { left: calc(10px + var(--side-x, 0px)); }
+:root:not([data-layout="desktop"]) .flash-thinking { font-size: 36px; }
 /* Only the own defense had this shadow. */
 .battle-arena:not(:has(.command-button)) .board-flash { display: none; }
 .flash-row, .flash-gauge { display: contents; }
@@ -143,7 +148,7 @@
 :root:not([data-layout="desktop"]) {
   & .miracles-button { --edge: 3px; }
   & .bottom-bar .bar-name { font-weight: 400 !important; }
-  & :is(.bar-title, .bar-button, .bar-button-face, .mode-name, .text-caption, .text-submit, .room-dialog, .room-dialog-action, .room-toolbar-name, .count-option, .settings-action, .setting-step, .mod-settings-update) { font-weight: 400; }
+  & :is(.bar-title, .bar-button, .bar-button-face, .mode-name, .text-caption, .text-submit, .room-dialog, .room-dialog-action, .room-toolbar-button, .room-toolbar-name, .count-option, .settings-action, .setting-step, .mod-settings-update) { font-weight: 400; }
   /* The five places for curses under the values, where the picture has no ground. */
   & .roster:not([data-stacked="true"]) {
     & .fighter-status::after, & .fighter:has(.fighter-rating)::after { position: absolute; top: calc(24 * var(--u)); left: calc(169 * var(--u)); width: calc(171 * var(--u)); height: calc(16 * var(--u)); border: 1px solid #88999080; background: repeating-linear-gradient(90deg, #dcece0 0 calc(33 * var(--u)), #88999080 0 calc(34 * var(--u))); content: ""; }
@@ -172,7 +177,59 @@
   & .fighter-stat small { font-size: calc(14 * var(--u)); }
   & .bible-category { border-bottom: 2px solid #ddffcc; background: linear-gradient(100deg, #7cc0b8, #3fa095); color: #20403a; font-weight: 400; &::after { content: none; } &[aria-current] { background: linear-gradient(100deg, #eeffff, #aaffff); color: #6a7a60; } }
 }
-.matching, .ranking { background: #d60a80; }
+/* The windows, buttons and pages of phones, in the manner of the old ones. */
+:root:not([data-layout="desktop"]) {
+  --orange-edge: #ffeecc #bb7733 #bb7733 #ffeecc;
+  & .home-form .text-submit, & .duel .main-action { border: 0; border-radius: 0; background: linear-gradient(#008f6f, #20a080 50%, #008f6f 50%); clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 34px 100%, 0 50%); color: var(--mint); &::after { content: none; } }
+  & .text-field { --input: #d9f2cf; & input { color: var(--text); } & input:is(:focus, :not(:placeholder-shown)) + .text-caption { background: var(--input); color: var(--text); } }
+  & .main-action:disabled { border-color: var(--orange-edge); background: linear-gradient(#ffe8b0, #ffb055); color: var(--text); opacity: .5; }
+  /* Windows */
+  & .dialog-host > :not(.mod-settings, .cup-overview) { border: 0; border-radius: 0; background: url("/flash/assets/images/component/freefight/room_create_dialog.png") 0 0 / 100% 100%; color: white; }
+  & .dialog-host > :is(.room-dialog, .abandon-dialog, .delete-account) { background-image: url("/flash/assets/images/component/alert.png"); color: var(--text); }
+  & .dialog-host > .password-form { background-image: url("/flash/assets/images/component/freefight/room_password_dialog.png"); }
+  & .dialog-host strong { color: inherit; font-weight: 400; }
+  & .language-picker .settings-action { height: 76px; }
+  & .dialog-host :is(.text-submit, .room-dialog-action, .settings-action, .count-option), & .abandon-dialog > button { border: 3px solid; border-color: var(--orange-edge); border-radius: 0; background: linear-gradient(#ffeebb, #ffaa55); color: var(--text); font-weight: 400; &::after { content: none; } }
+  & .room-lock { border: 3px solid #888888; border-radius: 0; background: #f4ede0; color: var(--text); font-weight: 400; &[aria-pressed="true"] { background: #d60a80; color: white; } }
+  & .mod-settings { border: 10px solid; border-image: url("/flash/assets/images/component/freefight/room_create_dialog.png") 10 fill; border-radius: 0; background: none; & :is(h2, h3, .setting) { font-weight: 400 !important; } }
+  & :is(.mod-settings-update, .setting-step, .setting-number input, .setting select, .picker-hand, .picker-clear) { border-radius: 0; }
+  & .setting input[type="checkbox"] { width: 1.5em; height: 1.5em; padding: 0; border: 0; border-radius: 0; background: url("/flash/assets/images/component/check_box_up.png") 0 0 / 100% 100%; &::before { content: none; } &:checked { background-image: url("/flash/assets/images/component/check_box_selected_up.png"); } }
+  /* Settings and the credits */
+  & :is(.settings-action, .settings-title) { border-radius: 0; }
+  & :is(.settings-control, .volume-control) { border-color: #888888; border-radius: 0; background: #f4ede0; font-weight: 400; }
+  & .credit > :last-child { color: var(--brand); font-weight: 400; }
+  /* Before a battle */
+  & .team-button:nth-child(-n+5) { align-self: center; width: var(--team-height); border: 0; background: none; &::before { content: none; } & > * { visibility: hidden; } }
+  & .team-button:disabled { filter: none; opacity: .5; }
+  /* The duel */
+  & .duel-summary { border: 3px solid #888888; border-radius: 0; background: #f4ede0; color: #555555; & > * { background: none; font-weight: 400; } & .duel-summary-score { color: var(--brand); } }
+  /* Battles */
+  & :is(.command-button, .fighter-fog, .fighter-confused, .fighter-aim, .fog-cover) { border-radius: 0; }
+  /* The people and the chat */
+  & .chat-log { background: linear-gradient(#eeffee, #ddffcc); & .chat-text { color: var(--text); &.team { color: #4444dd; } } & :is(.chat-sender, .chat-text) { text-shadow: none; } }
+  & :is(.chat-sender, .chat-text) { font-weight: 400; }
+  & .chat-field { --input: #d9f2cf; }
+  & .user-sheet { border-color: #4aa58c; border-radius: 0; background: #2f8d77; }
+  & .user-sheet-name { border-radius: 0; background: url("/flash/assets/images/component/user_button_up.png") 0 0 / 100% 100%; color: var(--brand); }
+  & :is(.user-sheet-actions button, .chat-field input) { border-radius: 0; }
+  /* The book */
+  & .bible-tile { background: linear-gradient(#eeffee, #ddffdd); }
+}
+:root[data-layout="portrait"] .bible-frame { background: linear-gradient(#eeffee, #ddffcc); &:has(.bible-content) { background: url("/flash/assets/images/component/game/background.jpg") center / cover; } }
+:root[data-layout="landscape"] {
+  & .shell[data-view="bible"] .shell-body { background: linear-gradient(#eeffee, #ddffcc); }
+  & .bible-content { margin: -8px; padding: 8px; background: url("/flash/assets/images/component/game/background.jpg") center / cover; }
+  & :is(.bar .bar-button, .room-toolbar-button) { border-radius: 0; background: #f4ede0; box-shadow: inset 0 0 0 2px #888888; }
+  & .bar .back { background: linear-gradient(#ffe8b0, #ffb055); box-shadow: inset 2px 2px #ffeecc, inset -2px -2px #bb7733; color: var(--text); }
+}
+/* The strip of a sideways phone is the bar, turned. */
+:root[data-layout][data-compact] {
+  & :is(.top-bar, .bottom-bar) { background: none; }
+  & .shell::before { position: absolute; top: 0; left: var(--bar); width: 100dvh; height: var(--bar); background: url("/flash/assets/images/component/main/bar_top.png") 0 0 / auto 100%; rotate: 90deg; transform-origin: 0 0; content: ""; }
+}
+:root[data-layout] .shell:is(:has(.duel, .ranking), [data-view="matching"]) .backdrop { background: url("/flash/assets/images/component/duel/background.jpg") center / cover !important; }
+.matching { background: #d60a80; }
+.ranking { border: solid #888888; border-width: 0 2px; background: #f4ede0; }
 :is(.cup-match, .cup-player, .cup-round > strong, .cup-panel, .cup-banner, .cup-overview) { border-radius: 0 !important; font-weight: 400; }
 .name-badge {
   --team-0-ground: url("/flash/assets/images/component/game/commander/single.png") 0 0 / 100% 100%; --team-1-ground: url("/flash/assets/images/component/game/commander/team1.png") 0 0 / 100% 100%; --team-2-ground: url("/flash/assets/images/component/game/commander/team2.png") 0 0 / 100% 100%;
@@ -201,6 +258,8 @@
 :is(.fighter, .name-badge) .team-icon:is([style*="team-0"], [style*="team-1"], [style*="team-2"]), .fighter .team-icon:is([style*="team-3"], [style*="team-4"]) { visibility: hidden; }
 .fighter-name { border-radius: 0; box-shadow: none; font-weight: 400; & .fighter-stat b { font-weight: 400; } }
 .board-panel { border-radius: 0; background: url("/flash/assets/images/component/game/command/value.png") 0 0 / 100% 100% !important; font-weight: 400; &:not([data-framed="true"]) { color: var(--text) !important; } &[data-framed="true"]::after { content: none; } }
+/* The pictures let the sky of the Apocalypse through, where no color can be read. */
+.shell:has(.backdrop[data-darkness]) .board-panel { background-color: #ddf3d5 !important; }
 .offer-choice { border-radius: 40px 40px 0 0; background: linear-gradient(#f8c8d8, #ee99bb); color: white; font-weight: 400; -webkit-text-stroke: 5px #99556a; paint-order: stroke fill; &::after { content: none; } &[data-buying="false"] { border-radius: 0 0 40px 40px; } }
 /* Drawn like the button of the players list, the other one that shows a list: it stays pressed while the list is there. */
 .miracles-button {
@@ -210,7 +269,7 @@
   &[aria-pressed="true"] { --lit: #548c8c; --dim: #7ab5b5; }
   &[data-held] { --lit: #2b6363; --dim: #4f8a8a; background: #347878; color: #b8d8c8; }
 }
-.ranking-row { border-radius: 0; font-weight: 400; }
+.ranking-row { border-radius: 0; background: white; font-weight: 400; &:nth-child(even) { background: #ebffeb; } & > :first-child { color: #ff0099; } }
 .command-alert { border: 10px solid; border-image: url("/flash/assets/images/component/alert.png") 10 fill; border-radius: 0; background: none !important; color: var(--text) !important; font-weight: 400; line-height: 50px !important; }
 .settings { color: var(--text); }
 .mod { --ground: #ddffcc !important; --ink-tone: var(--brand) !important; border-radius: 0; }
@@ -397,7 +456,6 @@
   }
 
   /* Royal Duel */
-  & .shell:is(:has(.duel, .ranking), [data-view="matching"]) .backdrop { background: url("/flash/assets/images/component/duel/background.jpg") !important; }
   & .duel { position: relative; display: block; height: 100%; padding: 0; }
   & .shell[data-view="matching"] .flash-ground { display: none; }
   & .shell[data-view="matching"] .back { left: 820px; width: 200px; }
@@ -430,8 +488,7 @@
 
   /* Looking for others, and the ranking */
   & .matching { top: 285px; left: 282px; width: 460px; border-radius: 6px; }
-  & .ranking { border: solid #888888; border-width: 0 2px; background: #f4ede0; }
-  & .ranking-row { background: white; font-size: 21px; &:nth-child(even) { background: #ebffeb; } & > :first-child { color: #ff0099; } }
+  & .ranking-row { font-size: 21px; }
 
   /* The board */
   & .board { --badge-left: 45px; --badge-top: 8px; --card-left: 15px; --card-top: 46px; --panel-left: 60px; --panel-top: 344px; }
@@ -441,7 +498,7 @@
   & .board-card { translate: var(--side-x) calc(.98 * var(--offset)); }
   & .board-guardian { top: 40px; }
   & .board-flash { top: 144px; }
-  & .flash-thinking { position: absolute; top: 46px; left: calc(15px + var(--side-x, 0px)); width: 300px; height: 286px; background: #008f6f40; color: #eeffee; font-size: 24px; line-height: 286px; text-align: center; & > span { animation: flash-blinks 2s step-end infinite; } &[data-side="1"] { --side-x: var(--half); } }
+  & .flash-thinking { top: 46px; left: calc(15px + var(--side-x, 0px)); height: 286px; line-height: 286px; }
   & .command-button { top: 40px; left: 10px; height: 340px; &::before { content: none; } }
   /* The panel shows through a hole in the button, which is also there for cards that have no sum. */
   & .command-button::after { position: absolute; top: 300px; left: 30px; width: 250px; height: 38px; background: url("/flash/assets/images/component/game/command/ok_button_up.png"); content: ""; }
@@ -461,8 +518,6 @@
   & .board-panel { width: 130px; height: 30px; font-size: 23px; line-height: 30px; }
   & .board-panel > img { display: none; }
   & .board-panel .fit { width: 126px; margin: 0 2px; }
-  /* The pictures let the sky of the Apocalypse through, where no color can be read. */
-  & .shell:has(.backdrop[data-darkness]) .board-panel { background-color: #ddf3d5 !important; }
   & .board-target { top: 3px; left: 300px; }
 
   /* The bar slides out under the left end of its cover. It is full while others play. */

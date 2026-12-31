@@ -101,9 +101,13 @@ effect(() => {
 const teamStyle = document.head.appendChild(document.createElement('style'));
 effect(() => {
   const looks = { up: '', over: ':hover:not(:disabled)', down: '[data-held]:not(:disabled)' };
+  const isDesktop = layout.value === 'desktop', folder = `${images}/component/freefight/entry_toggle`;
+  if (!isDesktop) looks.over = '[data-never]';
   const places = ['.lobby-side:first-child .team-button', ...[2, 3, 4, 5].map((place) => `.lobby-side:last-child .team-button:nth-child(${place})`)];
+  // The panel of the original has holes for the shapes. Phones have no panel, so every button brings its piece of it.
+  const hole = (team: number) => isDesktop ? '' : `, url("${images}/component_en/freefight/entry_dialog.png") ${team ? 35.366 + 19.512 * (team - 1) : 35.366}% ${team ? 50 : 5}% / 685.714% 385.714%`;
   teamStyle.textContent = !mod.isOn ? '' : places.flatMap((place, team) => ['', '_selected'].flatMap((selected) => Object.entries(looks).map(([look, state]) =>
-    `:root[data-layout="desktop"] ${place}${selected && '[aria-pressed="true"]'}${state} { background-image: url("${images}/component/freefight/entry_toggle/${team ? `team${team}` : 'single'}${selected}_${look}.png"); }`))).join('\n');
+    `:root[data-layout] ${place}${selected && '[aria-pressed="true"]'}${state} { background: url("${folder}/${team ? `team${team}` : 'single'}${selected}_${look}.png") 0 0 / 100% 100%${hole(team)}; }`))).join('\n');
 });
 const Digits = ({ kind, value }: { kind: string; value: number }) => <>
   {[...String(value)].map((digit, index) => <img key={index} decoding="sync" src={`${game}/effect/${kind}_${digit}.png`} alt={digit} />)}
@@ -263,7 +267,7 @@ const Waiting = createContext(false);
 /** Whose answer everybody waits for. */
 const Thinking = ({ battle }: { battle: Battle }) => {
   const { board, command, isOver, self } = battle, cards = board.cards.value;
-  if (layout.value !== 'desktop' || isOver.value || command.phase.value) return null;
+  if (isOver.value || command.phase.value) return null;
   const side = cards[board.attackSide].length ? board.targetSide : board.attackSide, fighter = board.badges.value[side]?.fighter;
   return fighter && fighter !== self && !cards[side].length ? <div class="flash-thinking" data-side={side}><span>{mod.text('thinking')}</span></div> : null;
 };

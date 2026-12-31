@@ -129,6 +129,7 @@ describe('Flash look', {concurrency: 2}, () => {
     await page.locator('.back').click();
     await page.locator('.home').waitFor();
     assert.equal(await page.locator('.home-logo').isVisible(), !isDesktop, 'the picture of the desktop has a logo of its own');
+    assert.match(await page.locator('.backdrop').evaluate(sky => getComputedStyle(sky).backgroundImage), isDesktop ? /component\/offline\/background\.jpg/ : /screens\/home\.webp/, 'the same picture, for phones without the logo');
     await shoot(page, `look-home-${name}`);
     await page.locator('input:visible').first().press('Enter');
     if (isDesktop) {
