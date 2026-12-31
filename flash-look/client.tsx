@@ -87,11 +87,13 @@ effect(() => {
   const looks = { up: '', over: ':hover', down: '[data-held]' };
   wordStyle.textContent = !mod.isOn || !wordFile('') ? '' : [
     ...Object.entries(buttons).flatMap(([selector, name]) => Object.entries(looks).map(([look, state]) => rule(selector + state, '> *', `${name}_${look}`, `${name}_up`))),
+    // The pictures have their own shapes, and one for each look.
+    ...Object.keys(buttons).map((selector) => `:root[data-layout="desktop"] ${selector} { border-radius: 0; clip-path: none; } :root[data-layout="desktop"] ${selector}::before { content: none; }\n`),
     ...Object.entries(labels).map(([selector, name]) => rule(selector, ':is(strong, .fit:only-child)', name)),
     rule('.lobby-shuffle:disabled', '> *', 'freefight/team_shuffle_button_disabled'),
     // These pictures have their own edges, and the arrow is not a rectangle.
     ':root[data-layout="desktop"] :is(.open-rooms .new-room, .lobby .lobby-shuffle) { border: 0; }',
-    ':root[data-layout="desktop"] .lobby .lobby-shuffle { opacity: 1 !important; } :root[data-layout="desktop"] .lobby .lobby-shuffle::before { content: none; }',
+    ':root[data-layout="desktop"] .lobby .lobby-shuffle { opacity: 1 !important; }',
   ].join('');
 });
 /** The buttons of the teams, in the order of the page. */

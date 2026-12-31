@@ -163,7 +163,7 @@
 .fighter-name:not(.wide) { background-size: 200% 100%; }
 .fighter-name { border-radius: 0; box-shadow: none; font-weight: 400; & .fighter-stat b { font-weight: 400; } }
 .board-panel { border-radius: 0; background: url("/flash/assets/images/component/game/command/value.png") 0 0 / 100% 100% !important; font-weight: 400; &:not([data-framed="true"]) { color: var(--text) !important; } &[data-framed="true"]::after { content: none; } }
-.offer-choice { border-radius: 40px 40px 0 0; background: linear-gradient(#f8c8d8, #ee99bb); color: white; font-weight: 400; -webkit-text-stroke: 5px #99556a; paint-order: stroke fill; &::after { content: none; } }
+.offer-choice { border-radius: 40px 40px 0 0; background: linear-gradient(#f8c8d8, #ee99bb); color: white; font-weight: 400; -webkit-text-stroke: 5px #99556a; paint-order: stroke fill; &::after { content: none; } &[data-buying="false"] { border-radius: 0 0 40px 40px; } }
 .miracles-button { border-radius: 0 !important; background: #f4ede0; box-shadow: inset 0 0 0 2px #888888 !important; color: var(--brand); }
 .ranking-row { border-radius: 0; font-weight: 400; }
 .command-alert { border: 10px solid; border-image: url("/flash/assets/images/component/alert.png") 10 fill; border-radius: 0; background: none !important; color: var(--text) !important; font-weight: 400; line-height: 50px !important; }
@@ -405,7 +405,7 @@
   & .command-button[data-held]::after { background-image: url("/flash/assets/images/component/game/command/ok_button_down.png"); }
   & .command-button[data-side="1"] { left: calc(10px + var(--half)); }
   & :is(.offer, .fx-purchase) { top: 0; left: 45px; &[data-side="1"] { left: calc(45px + var(--half)); } }
-  & .offer-choice { top: 238px; width: 240px; height: 60px; border-radius: 30px; font-size: 32px; font-weight: 400; line-height: 60px; &::after { content: none; } &[data-buying="true"] { top: 80px; } }
+  & .offer-choice { top: 238px; width: 240px; height: 60px; font-size: 32px; font-weight: 400; line-height: 60px; &::after { content: none; } &[data-buying="true"] { top: 80px; } }
   & .exchange-controls { top: 152px; left: 45px; & > .stat-bar { top: 115px; } }
   & .exchange-step { top: 98px !important; left: 90px; width: 30px; height: 25px; border-radius: 0; background: url("/flash/assets/images/component/game/exchange/up_arrow_up.png"); &::after { content: none; } & > * { opacity: 0; }
     &:hover { background-image: url("/flash/assets/images/component/game/exchange/up_arrow_over.png"); } &:is([data-amount="1"], [data-amount="-1"]) { margin-left: 30px; } }
